@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & & & & \multicolumn{3}{c}{AUROC, full trace} \\
+\cmidrule(lr){6-8}
+Model & Benchmark & Correct & Mixed & ICC & RQ2 across & RQ2 within & Centred within \\
+\midrule
+Llama-3.2 & GSM8K & 52\% & 86 & 0.38 & 0.78 & 0.73 & 0.73 \\
+Llama-3.2 & MATH-500 & 31\% & 81 & 0.32 & 0.82 & 0.69 & 0.69 \\
+Qwen-2.5 & GSM8K & 49\% & 86 & 0.44 & 0.80 & 0.63 & 0.65 \\
+Qwen-2.5 & MATH-500 & 32\% & 80 & 0.33 & 0.75 & 0.61 & 0.65 \\
+Qwen-3 & GSM8K & 89\% & 42 & 0.42 & 0.71 & 0.49 & 0.53 \\
+Qwen-3 & MATH-500 & 90\% & 50 & 0.47 & 0.66 & 0.51 & 0.54 \\
+DeepSeek-R1 & GSM8K & 80\% & 68 & 0.50 & 0.82 & 0.58 & 0.61 \\
+DeepSeek-R1 & MATH-500 & 91\% & 38 & 0.59 & 0.69 & 0.57 & 0.57 \\
+Granite-4.2 & GSM8K & 100\% & 7 & 0.37 & 0.66 & -- & -- \\
+Granite-4.2 & MATH-500 & 99\% & 6 & 0.51 & -- & -- & -- \\
+\bottomrule
+\end{tabular}

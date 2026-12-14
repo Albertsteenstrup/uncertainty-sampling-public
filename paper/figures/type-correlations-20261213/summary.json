@@ -1,0 +1,280 @@
+{
+ "written_at": "2026-12-14T22:19:32.044177+00:00",
+ "script": "scripts/analysis/type_correlations.py",
+ "source": "paper/figures/feature-maps-20261118/per-response-features.csv",
+ "source_sha256": "f58a1a235d112539048e5a289192f9b41b867e86ff4c649ec6441f84bc286c53",
+ "min_n": 30,
+ "runs": 60,
+ "runs_included": 57,
+ "runs_left_out": [
+  "deepseek-r1-distill-qwen-1.5b/gsm8k/topp0.95-t1.5 (n=15)",
+  "llama-3.2-1b/gsm8k/topp0.95-t1.5 (n=12)",
+  "llama-3.2-1b/math-500/topp0.95-t1.5 (n=6)"
+ ],
+ "responses_included": 22540,
+ "table": {
+  "committal|epistemic|mu_early|pearson": {
+   "median": 0.605,
+   "q25": 0.33,
+   "q75": 0.692,
+   "min": -0.522,
+   "max": 0.933,
+   "runs": 57
+  },
+  "committal|epistemic|mu_early|spearman": {
+   "median": 0.631,
+   "q25": 0.421,
+   "q75": 0.781,
+   "min": -0.368,
+   "max": 0.955,
+   "runs": 57
+  },
+  "committal|epistemic|mu_mid|pearson": {
+   "median": 0.622,
+   "q25": 0.232,
+   "q75": 0.783,
+   "min": -0.716,
+   "max": 0.936,
+   "runs": 57
+  },
+  "committal|epistemic|mu_mid|spearman": {
+   "median": 0.688,
+   "q25": 0.46,
+   "q75": 0.81,
+   "min": -0.418,
+   "max": 0.918,
+   "runs": 57
+  },
+  "committal|epistemic|mu_late|pearson": {
+   "median": 0.72,
+   "q25": 0.518,
+   "q75": 0.841,
+   "min": -0.163,
+   "max": 0.963,
+   "runs": 57
+  },
+  "committal|epistemic|mu_late|spearman": {
+   "median": 0.783,
+   "q25": 0.628,
+   "q75": 0.867,
+   "min": -0.173,
+   "max": 0.96,
+   "runs": 57
+  },
+  "committal|epistemic|slope|pearson": {
+   "median": 0.751,
+   "q25": 0.6,
+   "q75": 0.827,
+   "min": 0.239,
+   "max": 0.985,
+   "runs": 57
+  },
+  "committal|epistemic|slope|spearman": {
+   "median": 0.742,
+   "q25": 0.591,
+   "q75": 0.808,
+   "min": 0.291,
+   "max": 0.966,
+   "runs": 57
+  },
+  "committal|epistemic|r2|pearson": {
+   "median": 0.688,
+   "q25": 0.576,
+   "q75": 0.782,
+   "min": -0.146,
+   "max": 0.941,
+   "runs": 57
+  },
+  "committal|epistemic|r2|spearman": {
+   "median": 0.634,
+   "q25": 0.405,
+   "q75": 0.736,
+   "min": -0.348,
+   "max": 0.909,
+   "runs": 57
+  },
+  "distributional|epistemic|mu_early|pearson": {
+   "median": 0.432,
+   "q25": 0.109,
+   "q75": 0.579,
+   "min": -0.599,
+   "max": 0.824,
+   "runs": 57
+  },
+  "distributional|epistemic|mu_early|spearman": {
+   "median": 0.501,
+   "q25": 0.283,
+   "q75": 0.662,
+   "min": -0.647,
+   "max": 0.878,
+   "runs": 57
+  },
+  "distributional|epistemic|mu_mid|pearson": {
+   "median": 0.443,
+   "q25": -0.133,
+   "q75": 0.67,
+   "min": -0.853,
+   "max": 0.837,
+   "runs": 57
+  },
+  "distributional|epistemic|mu_mid|spearman": {
+   "median": 0.556,
+   "q25": 0.137,
+   "q75": 0.74,
+   "min": -0.902,
+   "max": 0.871,
+   "runs": 57
+  },
+  "distributional|epistemic|mu_late|pearson": {
+   "median": 0.565,
+   "q25": 0.148,
+   "q75": 0.762,
+   "min": -0.701,
+   "max": 0.915,
+   "runs": 57
+  },
+  "distributional|epistemic|mu_late|spearman": {
+   "median": 0.723,
+   "q25": 0.308,
+   "q75": 0.823,
+   "min": -0.586,
+   "max": 0.942,
+   "runs": 57
+  },
+  "distributional|epistemic|slope|pearson": {
+   "median": 0.601,
+   "q25": 0.357,
+   "q75": 0.704,
+   "min": -0.502,
+   "max": 0.924,
+   "runs": 57
+  },
+  "distributional|epistemic|slope|spearman": {
+   "median": 0.622,
+   "q25": 0.363,
+   "q75": 0.723,
+   "min": 0.003,
+   "max": 0.956,
+   "runs": 57
+  },
+  "distributional|epistemic|r2|pearson": {
+   "median": 0.533,
+   "q25": 0.395,
+   "q75": 0.695,
+   "min": -0.248,
+   "max": 0.858,
+   "runs": 57
+  },
+  "distributional|epistemic|r2|spearman": {
+   "median": 0.471,
+   "q25": 0.325,
+   "q75": 0.6,
+   "min": -0.309,
+   "max": 0.836,
+   "runs": 57
+  },
+  "distributional|committal|mu_early|pearson": {
+   "median": 0.93,
+   "q25": 0.891,
+   "q75": 0.96,
+   "min": -0.629,
+   "max": 0.982,
+   "runs": 57
+  },
+  "distributional|committal|mu_early|spearman": {
+   "median": 0.946,
+   "q25": 0.904,
+   "q75": 0.965,
+   "min": 0.111,
+   "max": 0.979,
+   "runs": 57
+  },
+  "distributional|committal|mu_mid|pearson": {
+   "median": 0.956,
+   "q25": 0.926,
+   "q75": 0.973,
+   "min": -0.881,
+   "max": 0.984,
+   "runs": 57
+  },
+  "distributional|committal|mu_mid|spearman": {
+   "median": 0.962,
+   "q25": 0.939,
+   "q75": 0.977,
+   "min": -0.812,
+   "max": 0.991,
+   "runs": 57
+  },
+  "distributional|committal|mu_late|pearson": {
+   "median": 0.964,
+   "q25": 0.922,
+   "q75": 0.975,
+   "min": -0.745,
+   "max": 0.986,
+   "runs": 57
+  },
+  "distributional|committal|mu_late|spearman": {
+   "median": 0.976,
+   "q25": 0.956,
+   "q75": 0.983,
+   "min": -0.431,
+   "max": 0.989,
+   "runs": 57
+  },
+  "distributional|committal|slope|pearson": {
+   "median": 0.919,
+   "q25": 0.873,
+   "q75": 0.949,
+   "min": -0.496,
+   "max": 0.988,
+   "runs": 57
+  },
+  "distributional|committal|slope|spearman": {
+   "median": 0.923,
+   "q25": 0.877,
+   "q75": 0.949,
+   "min": -0.254,
+   "max": 0.987,
+   "runs": 57
+  },
+  "distributional|committal|r2|pearson": {
+   "median": 0.898,
+   "q25": 0.842,
+   "q75": 0.937,
+   "min": 0.466,
+   "max": 0.968,
+   "runs": 57
+  },
+  "distributional|committal|r2|spearman": {
+   "median": 0.869,
+   "q25": 0.797,
+   "q75": 0.924,
+   "min": 0.291,
+   "max": 0.961,
+   "runs": 57
+  }
+ },
+ "by_model": {
+  "committal|epistemic": {
+   "deepseek-r1-distill-qwen-1.5b": 0.852,
+   "granite-4.2-3b": 0.129,
+   "llama-3.2-1b": 0.673,
+   "qwen2.5-0.5b": 0.728,
+   "qwen3-0.6b": 0.655
+  },
+  "distributional|epistemic": {
+   "deepseek-r1-distill-qwen-1.5b": 0.771,
+   "granite-4.2-3b": 0.022,
+   "llama-3.2-1b": 0.518,
+   "qwen2.5-0.5b": 0.577,
+   "qwen3-0.6b": 0.486
+  },
+  "distributional|committal": {
+   "deepseek-r1-distill-qwen-1.5b": 0.948,
+   "granite-4.2-3b": 0.93,
+   "llama-3.2-1b": 0.902,
+   "qwen2.5-0.5b": 0.93,
+   "qwen3-0.6b": 0.947
+  }
+ }
+}

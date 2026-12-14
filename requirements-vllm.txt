@@ -1,0 +1,4 @@
+# Generation backend. Installed separately: the scoring and analysis
+# environments do not need it, and vLLM pins CUDA-specific builds of torch.
+-r requirements.txt
+vllm>=0.18.2

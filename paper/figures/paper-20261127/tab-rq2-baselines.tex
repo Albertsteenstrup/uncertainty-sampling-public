@@ -1,0 +1,19 @@
+\begin{tabular}{ll@{\hspace{8pt}}cccc@{\hspace{12pt}}cccc}
+\toprule
+ & & \multicolumn{4}{c}{Greedy} & \multicolumn{4}{c}{T 0.6, top-$p$} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Model & Benchmark & LR & GB & SC & DC & LR & GB & SC & DC \\
+\midrule
+Llama-3.2 & GSM8K & \textbf{0.797} & 0.739 & 0.718 & 0.751 & \textbf{0.782} & 0.735 & 0.713 & 0.732 \\
+Llama-3.2 & MATH-500 & \textbf{0.793} & 0.749 & 0.655 & 0.724 & \textbf{0.817} & 0.756 & 0.714 & 0.780 \\
+Qwen-2.5 & GSM8K & 0.805 & 0.800 & \textbf{0.836} & 0.810 & 0.798 & 0.783 & \textbf{0.817} & 0.805 \\
+Qwen-2.5 & MATH-500 & 0.797 & 0.753 & 0.801 & \textbf{0.827} & 0.755 & 0.720 & 0.752 & \textbf{0.783} \\
+Qwen-3 & GSM8K & \textbf{0.757} & 0.717 & 0.747 & 0.725 & 0.711 & 0.630 & \textbf{0.769} & 0.731 \\
+Qwen-3 & MATH-500 & 0.643 & 0.552 & 0.699 & \textbf{0.725} & 0.663 & 0.676 & \textbf{0.707} & 0.631 \\
+DeepSeek-R1 & GSM8K & 0.770 & 0.721 & 0.778 & \textbf{0.804} & \textbf{0.816} & 0.770 & 0.757 & 0.797 \\
+DeepSeek-R1 & MATH-500 & 0.734 & 0.695 & \textbf{0.758} & 0.606 & 0.690 & 0.678 & \textbf{0.719} & 0.562 \\
+Granite-4.2 & GSM8K & 0.591 & 0.541 & \textbf{0.632} & 0.631 & 0.660 & 0.364 & \textbf{0.770} & 0.667 \\
+\midrule
+\multicolumn{2}{l}{Mean of 9 rows} & \textbf{0.743} & 0.696 & 0.736 & 0.734 & 0.744 & 0.679 & \textbf{0.746} & 0.721 \\
+\bottomrule
+\end{tabular}

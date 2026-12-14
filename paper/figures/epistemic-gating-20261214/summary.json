@@ -1,0 +1,11 @@
+{
+  "written_at": "2026-12-14T21:13:42.339235+00:00",
+  "script": "scripts/analysis/epistemic_committal_gating.py",
+  "protocol": "Same 49 estimable RQ2 cells, labels, folds and LogisticRegression(C=1) as rq2_classifiers.py; stride averaged across all k phase offsets",
+  "checked_against": [
+    "paper/figures/rq2-feature-groups-20261120/groups.csv",
+    "paper/figures/rq2-feature-groups-20261124-granite/groups.csv"
+  ],
+  "rows": 2842,
+  "seconds": 273.9
+}

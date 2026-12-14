@@ -1,0 +1,17 @@
+\begin{tabular}{llcccccc}
+\toprule
+& & greedy & T 0.6 & T 0.6 & T 1.0 & T 1.5 & T 1.5 \\
+Model & Benchmark & & top-$p$ & none & top-$p$ & min-$p$ & top-$p$ \\
+\midrule
+Llama-3.2 & GSM8K & 0.74$^{\circ}$ & 0.74 & 0.78$^{+}$ & 0.78$^{+\circ}$ & 0.80$^{+\circ}$ & {\scriptsize 10/2} \\
+Llama-3.2 & MATH-500 & 0.75 & 0.76$^{+\circ}$ & 0.81$^{+}$ & 0.74$^{\circ}$ & 0.78$^{+\circ}$ & {\scriptsize 4/2} \\
+Qwen-2.5 & GSM8K & 0.81$^{\circ}$ & 0.79$^{\circ}$ & 0.80$^{+\circ}$ & 0.80$^{+\circ}$ & 0.80$^{+\circ}$ & 0.40$^{-\circ}$ \\
+Qwen-2.5 & MATH-500 & 0.76$^{\circ}$ & 0.72$^{\circ}$ & 0.78$^{+\circ}$ & 0.76$^{+\circ}$ & 0.81$^{+\circ}$ & 0.66$^{\circ}$ \\
+Qwen-3 & GSM8K & 0.71$^{\circ}$ & 0.62$^{\circ}$ & 0.80$^{+\circ}$ & 0.66$^{\circ}$ & 0.57$^{\circ}$ & 0.73$^{\circ}$ \\
+Qwen-3 & MATH-500 & 0.55$^{\circ}$ & 0.69$^{+\circ}$ & 0.63$^{\circ}$ & 0.62$^{\circ}$ & 0.64$^{\circ}$ & 0.87$^{+}$ \\
+DeepSeek-R1 & GSM8K & 0.72$^{\circ}$ & 0.77$^{+\circ}$ & 0.80$^{+\circ}$ & 0.73$^{\circ}$ & 0.79$^{+\circ}$ & {\scriptsize 13/2} \\
+DeepSeek-R1 & MATH-500 & 0.70$^{\circ}$ & 0.69$^{\circ}$ & 0.67$^{\circ}$ & 0.68$^{\circ}$ & 0.82$^{+}$ & {\scriptsize 40/3} \\
+Granite-4.2 & GSM8K & 0.62$^{\circ}$ & 0.35$^{\circ}$ & 0.72$^{\circ}$ & 0.54$^{\circ}$ & 0.71 & {\scriptsize 297/3} \\
+Granite-4.2 & MATH-500 & {\scriptsize 328/0} & {\scriptsize 345/0} & {\scriptsize 347/0} & {\scriptsize 333/0} & {\scriptsize 317/1} & {\scriptsize 217/1} \\
+\bottomrule
+\end{tabular}

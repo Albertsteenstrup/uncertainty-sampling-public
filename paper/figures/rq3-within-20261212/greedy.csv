@@ -1,0 +1,301 @@
+model,dataset,class,measure,feature,questions,mean_percentile,lo,hi,verdict,rq1_d,rq1_verdict
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,distributional,mu_early,80,51.65013732584187,45.793773818002045,56.946704482039195,no detectable change,-0.1450158345899294,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,distributional,mu_mid,80,56.45999863616394,50.66030146521364,62.08168970424104,falls,-0.1585882319309837,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,distributional,mu_late,80,44.82845052182756,38.27182050454555,51.22459387292792,no detectable change,0.0603591178430385,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,distributional,slope,80,44.66862338576,38.78888171321821,51.26470074932346,no detectable change,0.1054334116841065,rises
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,distributional,r2,80,54.3391588493274,47.78598882667656,60.470868361079596,no detectable change,-0.1845889048437913,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,committal,mu_early,80,60.20855001300642,54.131970658254176,65.85539525514226,falls,-0.3437833739814417,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,committal,mu_mid,80,60.298537841463826,54.02340874198638,66.37651898736671,falls,-0.2549809181154952,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,committal,mu_late,80,46.97959819436189,40.64780545260619,53.17718104443993,no detectable change,0.0234154505477787,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,committal,slope,80,40.278024500037304,34.68415994053119,46.60661351517994,rises,0.2053806013847605,rises
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,committal,r2,80,57.808468105845535,51.041428310055544,63.9985253338292,falls,-0.2454607729684035,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,epistemic,mu_early,80,57.196493598242796,51.400962356733025,62.74560110362551,falls,-0.1582275881586621,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,epistemic,mu_mid,80,60.862133599458915,54.607936158120054,67.11219310509698,falls,-0.2445307413135086,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,epistemic,mu_late,80,46.049442874986326,39.83450138455945,52.09552584338874,no detectable change,0.0489216995929031,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,epistemic,slope,80,40.46298563473177,35.17897671276184,46.0992362317654,rises,0.0743649932567974,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,correct,epistemic,r2,80,54.91112881688139,48.93431128047687,61.040243044782876,no detectable change,-0.1961942289106399,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,distributional,mu_early,20,46.3080895215976,34.24423238603379,57.93112569664809,no detectable change,-0.0203088294900757,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,distributional,mu_mid,20,38.1973383278099,28.852023667015516,47.92532935506765,rises,0.0328952921528167,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,distributional,mu_late,20,48.70666984910069,37.09288092905954,60.371337659386825,no detectable change,-0.1095746403069023,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,distributional,slope,20,56.730636703664025,43.67681460636299,70.08141955812233,no detectable change,0.105468992530971,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,distributional,r2,20,49.645437994495026,37.391104921433666,61.4918833271598,no detectable change,-0.0230572102500868,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,committal,mu_early,20,60.555027089715665,48.74763326983814,71.68142808584294,no detectable change,-0.2851331123501447,falls
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,committal,mu_mid,20,39.371073142843215,30.880970915346786,48.98236430335679,rises,-0.0451695455574053,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,committal,mu_late,20,49.45861406406308,37.65523840756775,61.357916682907536,no detectable change,-0.1558241908061494,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,committal,slope,20,48.53062708506467,35.99226263532561,61.26710062531755,no detectable change,0.1930667839828796,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,committal,r2,20,55.54817764156503,43.00787830643201,67.51283951210108,no detectable change,-0.0799094334984912,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,epistemic,mu_early,20,60.232954130000294,48.516334706836865,70.07806323849903,no detectable change,-0.1093441527493849,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,epistemic,mu_mid,20,41.136216372513836,30.400362448293556,53.260139967387055,no detectable change,-0.1155586283935395,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,epistemic,mu_late,20,53.98642621949737,42.457748054191974,65.5238842313327,no detectable change,-0.1633185822153466,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,epistemic,slope,20,49.26033092560972,36.49177199298296,62.355909172948174,no detectable change,0.1642705138873842,no detectable change
+deepseek-r1-distill-qwen-1.5b,gsm8k,incorrect,epistemic,r2,20,55.72564322214024,43.652248799651105,66.89770986930367,no detectable change,-0.1007416735374321,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,correct,distributional,mu_early,70,42.3031311417217,36.35846914120011,48.37188367144971,rises,0.1333798014757249,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,distributional,mu_mid,70,34.494455672115855,28.760719577052832,40.550528762848685,rises,0.2124000033817611,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,distributional,mu_late,70,43.1223010468592,36.77537481676075,49.16285308733774,rises,0.2735270235082574,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,distributional,slope,70,46.18563861394639,39.995706756618084,52.64351481609657,no detectable change,0.1584104663911594,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,distributional,r2,70,56.22737266899631,49.86315327411015,62.470194714051594,no detectable change,-0.2101489404212691,falls
+deepseek-r1-distill-qwen-1.5b,math-500,correct,committal,mu_early,70,52.15199345261233,45.962109942134454,58.29893227739091,no detectable change,-0.0683035922780246,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,correct,committal,mu_mid,70,41.526201375951786,35.53185408750729,48.00478929864427,rises,0.0725269253739852,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,correct,committal,mu_late,70,45.466876809901215,38.82429403196595,51.61847743907559,no detectable change,0.1830688686412398,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,committal,slope,70,41.46932966748795,35.13806927924578,47.86497560563213,rises,0.2062108711117447,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,committal,r2,70,56.18233622430118,49.81504243636374,62.306505299997944,no detectable change,-0.2250094428249575,falls
+deepseek-r1-distill-qwen-1.5b,math-500,correct,epistemic,mu_early,70,57.2338637211471,51.3170910102463,63.28176017890644,falls,-0.1382035583144545,falls
+deepseek-r1-distill-qwen-1.5b,math-500,correct,epistemic,mu_mid,70,45.60860151892149,39.436073499855254,52.13239536548854,no detectable change,-0.0128268517150018,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,correct,epistemic,mu_late,70,48.069507738237576,41.556756653724555,54.33031720933973,no detectable change,0.1382305862840475,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,epistemic,slope,70,40.473444568300934,34.05877457684128,46.72112420262465,rises,0.2049802459719704,rises
+deepseek-r1-distill-qwen-1.5b,math-500,correct,epistemic,r2,70,57.01450349366081,50.830633416118424,63.30404595625559,falls,-0.2244485407256904,falls
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,distributional,mu_early,4,,,,not estimable,0.0956042255428881,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,distributional,mu_mid,4,,,,not estimable,0.2405480469100062,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,distributional,mu_late,4,,,,not estimable,0.4583115234368622,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,distributional,slope,4,,,,not estimable,0.2744874458936376,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,distributional,r2,4,,,,not estimable,-0.4843481490319161,falls
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,committal,mu_early,4,,,,not estimable,-0.1040475459748104,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,committal,mu_mid,4,,,,not estimable,0.1008439438866539,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,committal,mu_late,4,,,,not estimable,0.3435542124669331,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,committal,slope,4,,,,not estimable,0.3318837911723939,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,committal,r2,4,,,,not estimable,-0.4952077425840112,falls
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,epistemic,mu_early,4,,,,not estimable,-0.2258544173601983,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,epistemic,mu_mid,4,,,,not estimable,-0.1014940528304534,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,epistemic,mu_late,4,,,,not estimable,0.2436582622455729,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,epistemic,slope,4,,,,not estimable,0.2290286277442402,no detectable change
+deepseek-r1-distill-qwen-1.5b,math-500,incorrect,epistemic,r2,4,,,,not estimable,-0.6203804096405331,falls
+granite-4.2-3b,gsm8k,correct,distributional,mu_early,87,47.31108885683948,41.99854286909378,53.03276744851863,no detectable change,0.167444658042548,rises
+granite-4.2-3b,gsm8k,correct,distributional,mu_mid,87,30.816207251314896,25.36979147490876,36.413687165698576,rises,0.451563122724463,rises
+granite-4.2-3b,gsm8k,correct,distributional,mu_late,87,38.35708759922801,32.649039926623736,44.414243839675116,rises,0.3715169046595424,rises
+granite-4.2-3b,gsm8k,correct,distributional,slope,87,38.377171942205074,32.82007843344928,44.430258937584156,rises,0.0278155645779128,no detectable change
+granite-4.2-3b,gsm8k,correct,distributional,r2,87,62.496641658906285,55.58051547522553,68.71625012023192,falls,-0.2989351135289396,falls
+granite-4.2-3b,gsm8k,correct,committal,mu_early,87,56.71390506697177,51.35325761953807,62.345821252709136,falls,0.0209249921574333,no detectable change
+granite-4.2-3b,gsm8k,correct,committal,mu_mid,87,55.57063749140696,48.890522289002156,61.81896515629954,no detectable change,-0.1413105337791012,falls
+granite-4.2-3b,gsm8k,correct,committal,mu_late,87,47.33419046380122,41.42979591036796,53.543121412865304,no detectable change,0.1092577423637426,rises
+granite-4.2-3b,gsm8k,correct,committal,slope,87,41.906530534357316,36.25393112260345,47.85053005041438,rises,-0.0627704221810832,no detectable change
+granite-4.2-3b,gsm8k,correct,committal,r2,87,56.61886715720985,50.32350989392284,62.97858789526831,falls,-0.0328299833219443,no detectable change
+granite-4.2-3b,gsm8k,correct,epistemic,mu_early,87,58.63052707880294,51.96324880915399,65.11124378689034,falls,-0.037150915321595,no detectable change
+granite-4.2-3b,gsm8k,correct,epistemic,mu_mid,87,76.53774464119292,71.07724642746194,81.68103448275862,falls,-0.5975624584720028,falls
+granite-4.2-3b,gsm8k,correct,epistemic,mu_late,87,64.40001672760293,57.958904610844264,70.85251630941285,falls,-0.385430707803407,falls
+granite-4.2-3b,gsm8k,correct,epistemic,slope,87,57.87524593559076,51.61813969141555,63.92142034275654,falls,-0.1875544826710747,falls
+granite-4.2-3b,gsm8k,correct,epistemic,r2,87,57.25781816299058,50.84289569742156,63.398331521176345,falls,-0.1933965684461106,falls
+granite-4.2-3b,gsm8k,incorrect,distributional,mu_early,0,,,,not estimable,1.0824372465740957,rises
+granite-4.2-3b,gsm8k,incorrect,distributional,mu_mid,0,,,,not estimable,1.3229919032994748,rises
+granite-4.2-3b,gsm8k,incorrect,distributional,mu_late,0,,,,not estimable,1.4277807778981388,rises
+granite-4.2-3b,gsm8k,incorrect,distributional,slope,0,,,,not estimable,-0.0188183278386404,no detectable change
+granite-4.2-3b,gsm8k,incorrect,distributional,r2,0,,,,not estimable,-0.369857577128417,no detectable change
+granite-4.2-3b,gsm8k,incorrect,committal,mu_early,0,,,,not estimable,0.666537637487669,no detectable change
+granite-4.2-3b,gsm8k,incorrect,committal,mu_mid,0,,,,not estimable,0.3817458296361273,no detectable change
+granite-4.2-3b,gsm8k,incorrect,committal,mu_late,0,,,,not estimable,1.0406110641528048,rises
+granite-4.2-3b,gsm8k,incorrect,committal,slope,0,,,,not estimable,0.0668251752033217,no detectable change
+granite-4.2-3b,gsm8k,incorrect,committal,r2,0,,,,not estimable,-0.2674723043640362,no detectable change
+granite-4.2-3b,gsm8k,incorrect,epistemic,mu_early,0,,,,not estimable,-0.2113076358112257,no detectable change
+granite-4.2-3b,gsm8k,incorrect,epistemic,mu_mid,0,,,,not estimable,-1.1618137934780266,falls
+granite-4.2-3b,gsm8k,incorrect,epistemic,mu_late,0,,,,not estimable,-0.5799689591457101,no detectable change
+granite-4.2-3b,gsm8k,incorrect,epistemic,slope,0,,,,not estimable,0.2903534704430273,no detectable change
+granite-4.2-3b,gsm8k,incorrect,epistemic,r2,0,,,,not estimable,-0.198772478086223,no detectable change
+granite-4.2-3b,math-500,correct,distributional,mu_early,67,48.73654740534798,41.86032922002728,55.54022604071046,no detectable change,0.0888875986858014,rises
+granite-4.2-3b,math-500,correct,distributional,mu_mid,67,34.039989810786494,28.35192407790024,40.35012880126669,rises,0.2622719305094751,rises
+granite-4.2-3b,math-500,correct,distributional,mu_late,67,41.45026577870902,34.94955620085856,47.82387289551451,rises,0.2802097944730318,rises
+granite-4.2-3b,math-500,correct,distributional,slope,67,36.39859386488853,30.48483716521233,42.81873066761851,rises,0.0918337119037208,no detectable change
+granite-4.2-3b,math-500,correct,distributional,r2,67,60.31572097697878,53.678073553862525,66.8381471140107,falls,-0.3325606368423688,falls
+granite-4.2-3b,math-500,correct,committal,mu_early,67,55.535536618299105,48.234671715693345,62.83799632412196,no detectable change,-0.0585539899628374,no detectable change
+granite-4.2-3b,math-500,correct,committal,mu_mid,67,53.614099141409056,47.316081452455926,60.280699304308925,no detectable change,-0.04286960901277,no detectable change
+granite-4.2-3b,math-500,correct,committal,mu_late,67,49.83916673559568,43.39362839957763,55.95816277599544,no detectable change,0.0766863748508067,no detectable change
+granite-4.2-3b,math-500,correct,committal,slope,67,39.43640500839448,33.15701282243686,45.99034086652307,rises,0.0949442310909176,rises
+granite-4.2-3b,math-500,correct,committal,r2,67,55.35048939269769,48.4746868584052,62.344491955713174,no detectable change,-0.1546675844108294,falls
+granite-4.2-3b,math-500,correct,epistemic,mu_early,66,56.91919191919192,49.52462121212121,63.550189393939384,no detectable change,-0.1037111327455331,falls
+granite-4.2-3b,math-500,correct,epistemic,mu_mid,66,70.68181818181819,64.24210858585859,76.97616792929293,falls,-0.1422130891412961,falls
+granite-4.2-3b,math-500,correct,epistemic,mu_late,66,58.75631313131313,51.23090277777778,65.86095328282826,falls,-0.2552392508789178,falls
+granite-4.2-3b,math-500,correct,epistemic,slope,66,52.71998834498834,45.677848193473196,59.9493371212121,no detectable change,-0.0422672900931704,no detectable change
+granite-4.2-3b,math-500,correct,epistemic,r2,66,46.9760101010101,39.40025252525253,54.648674242424235,no detectable change,-0.0275555882897457,no detectable change
+granite-4.2-3b,math-500,incorrect,distributional,mu_early,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,distributional,mu_mid,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,distributional,mu_late,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,distributional,slope,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,distributional,r2,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,committal,mu_early,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,committal,mu_mid,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,committal,mu_late,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,committal,slope,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,committal,r2,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,epistemic,mu_early,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,epistemic,mu_mid,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,epistemic,mu_late,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,epistemic,slope,0,,,,not estimable,,not estimable
+granite-4.2-3b,math-500,incorrect,epistemic,r2,0,,,,not estimable,,not estimable
+llama-3.2-1b,gsm8k,correct,distributional,mu_early,52,30.92035574880092,24.436313961141686,37.52018778628262,rises,-0.0157652105610164,no detectable change
+llama-3.2-1b,gsm8k,correct,distributional,mu_mid,52,35.26586518804406,26.953186172236748,43.53490550159126,rises,0.261080904206921,rises
+llama-3.2-1b,gsm8k,correct,distributional,mu_late,52,43.11117762362277,35.53023108614306,50.85739969715912,no detectable change,0.1821844559385869,rises
+llama-3.2-1b,gsm8k,correct,distributional,slope,52,52.37280199433867,45.908267623887916,58.729096075865066,no detectable change,0.1618673290983201,rises
+llama-3.2-1b,gsm8k,correct,distributional,r2,52,50.868646994098754,44.211163406079365,57.25406178480596,no detectable change,-0.27033422530842,falls
+llama-3.2-1b,gsm8k,correct,committal,mu_early,52,43.03969425093572,35.01199988631938,50.985064686111556,no detectable change,-0.218452065376417,falls
+llama-3.2-1b,gsm8k,correct,committal,mu_mid,52,41.564839864435456,32.919452945820765,50.03146108586107,no detectable change,0.1637605561921389,rises
+llama-3.2-1b,gsm8k,correct,committal,mu_late,52,46.89244145665072,39.084831949673514,54.48078124727804,no detectable change,0.1194573983534451,no detectable change
+llama-3.2-1b,gsm8k,correct,committal,slope,52,45.11290732860462,38.713942661498436,51.68929818332541,no detectable change,0.2196490907506698,rises
+llama-3.2-1b,gsm8k,correct,committal,r2,52,53.34718510610532,46.875798871654574,59.23828627181905,no detectable change,-0.2711845040376184,falls
+llama-3.2-1b,gsm8k,correct,epistemic,mu_early,52,73.10234183073675,66.71544305096253,79.03863101655621,falls,-0.2014230419929925,falls
+llama-3.2-1b,gsm8k,correct,epistemic,mu_mid,52,55.053206377414575,46.594757979839436,63.216770983063,no detectable change,0.0661010947699818,no detectable change
+llama-3.2-1b,gsm8k,correct,epistemic,mu_late,52,55.257204368569084,46.83033246627469,63.256161686625816,no detectable change,0.0610018743497493,no detectable change
+llama-3.2-1b,gsm8k,correct,epistemic,slope,52,35.10297315254473,27.6860486831249,42.94988464679556,rises,0.2101385729828633,rises
+llama-3.2-1b,gsm8k,correct,epistemic,r2,52,58.38393244079037,50.631582400749416,66.20281696723342,falls,-0.2699798901478981,falls
+llama-3.2-1b,gsm8k,incorrect,distributional,mu_early,47,28.99499725147361,21.958061776849743,36.750985292584346,rises,0.1114068252848882,no detectable change
+llama-3.2-1b,gsm8k,incorrect,distributional,mu_mid,47,34.27127774039493,25.680533433716544,43.253389600944374,rises,0.2737088996916859,rises
+llama-3.2-1b,gsm8k,incorrect,distributional,mu_late,47,35.74948662894869,27.668498460469,45.21974695715021,rises,0.2193616615998871,rises
+llama-3.2-1b,gsm8k,incorrect,distributional,slope,47,51.58257750295345,43.74399723622697,60.05195866686696,no detectable change,-0.0173112055686001,no detectable change
+llama-3.2-1b,gsm8k,incorrect,distributional,r2,47,53.29279215939531,44.6671166047095,61.75856051240621,no detectable change,-0.1189447795838418,no detectable change
+llama-3.2-1b,gsm8k,incorrect,committal,mu_early,47,44.25800916380275,36.00312503293114,52.97874765548584,no detectable change,-0.1028759838846726,no detectable change
+llama-3.2-1b,gsm8k,incorrect,committal,mu_mid,47,40.09322485173881,31.070684272448847,49.578571814250836,rises,0.1589996110572323,rises
+llama-3.2-1b,gsm8k,incorrect,committal,mu_late,47,41.52094119546724,33.51302193394857,50.56373732492565,no detectable change,0.1706288125676049,rises
+llama-3.2-1b,gsm8k,incorrect,committal,slope,47,47.622886438475454,39.259900185564234,56.21708432212871,no detectable change,0.0463492855556505,no detectable change
+llama-3.2-1b,gsm8k,incorrect,committal,r2,47,55.43967300939354,47.43767281671709,63.438090346261475,no detectable change,-0.1669754917416957,falls
+llama-3.2-1b,gsm8k,incorrect,epistemic,mu_early,47,68.37661979408502,60.15356759027625,75.93405732688706,falls,-0.1392269702260549,no detectable change
+llama-3.2-1b,gsm8k,incorrect,epistemic,mu_mid,47,54.76277095109143,45.197021633942484,64.34904786299376,no detectable change,0.0425495818614359,no detectable change
+llama-3.2-1b,gsm8k,incorrect,epistemic,mu_late,47,54.15844264942406,46.440352830498064,62.328021490986856,no detectable change,0.058871971210553,no detectable change
+llama-3.2-1b,gsm8k,incorrect,epistemic,slope,47,45.05679420527342,36.40227454516019,53.77866343999136,no detectable change,0.0255332006647782,no detectable change
+llama-3.2-1b,gsm8k,incorrect,epistemic,r2,47,52.97345831102264,44.7610280668347,61.25388519868105,no detectable change,-0.1556520431188073,no detectable change
+llama-3.2-1b,math-500,correct,distributional,mu_early,29,30.009108134160712,21.107927328541656,39.69477496582131,rises,-0.0627844226159285,no detectable change
+llama-3.2-1b,math-500,correct,distributional,mu_mid,29,36.80014033579368,27.08103178442997,47.03715763847204,rises,0.0779446301483272,no detectable change
+llama-3.2-1b,math-500,correct,distributional,mu_late,29,43.29141733033609,32.77735011647936,53.802924869691005,no detectable change,-0.0136148073447977,no detectable change
+llama-3.2-1b,math-500,correct,distributional,slope,29,59.0881655877442,49.255631118225146,67.94933175879207,no detectable change,-0.0068179379013479,no detectable change
+llama-3.2-1b,math-500,correct,distributional,r2,29,44.98458789377049,35.65304707853383,54.51107797670275,no detectable change,-0.124834057539066,no detectable change
+llama-3.2-1b,math-500,correct,committal,mu_early,29,39.229947103613085,28.67771854910643,49.89548782104354,rises,-0.1687333414091738,no detectable change
+llama-3.2-1b,math-500,correct,committal,mu_mid,29,40.42640935446745,30.736111784135375,50.530428468359354,no detectable change,-0.008904602757016,no detectable change
+llama-3.2-1b,math-500,correct,committal,mu_late,29,47.108450775635035,37.54378429390274,56.80887203975355,no detectable change,-0.0814377515571594,no detectable change
+llama-3.2-1b,math-500,correct,committal,slope,29,53.151471436382806,44.068622722822624,62.088409992245005,no detectable change,-0.0176786145319401,no detectable change
+llama-3.2-1b,math-500,correct,committal,r2,29,43.69139886713414,34.386943720206,52.83395311178105,no detectable change,-0.1204061522684571,no detectable change
+llama-3.2-1b,math-500,correct,epistemic,mu_early,29,66.74738539787846,56.09627904568053,76.86073297058925,falls,-0.2191481245626872,falls
+llama-3.2-1b,math-500,correct,epistemic,mu_mid,29,54.034432400658076,42.66679078450192,64.781949736948,no detectable change,0.0031648136152727,no detectable change
+llama-3.2-1b,math-500,correct,epistemic,mu_late,29,60.04147882647887,52.931228433989055,67.70740066555489,falls,-0.2067056908034417,no detectable change
+llama-3.2-1b,math-500,correct,epistemic,slope,29,44.81077928427346,33.63479885678915,55.34099015659791,no detectable change,-0.0663233798623098,no detectable change
+llama-3.2-1b,math-500,correct,epistemic,r2,29,48.95381066679258,41.23290831324067,56.93507879897957,no detectable change,-0.1262558159859046,no detectable change
+llama-3.2-1b,math-500,incorrect,distributional,mu_early,54,36.20984919176888,29.171341760404946,43.706632371874825,rises,0.0810056288986711,no detectable change
+llama-3.2-1b,math-500,incorrect,distributional,mu_mid,54,35.072699408421414,27.901339348085294,42.71212656886657,rises,0.2312675051603365,rises
+llama-3.2-1b,math-500,incorrect,distributional,mu_late,54,41.40320987512494,33.65186968336518,49.2673287069702,rises,0.2246325182571269,rises
+llama-3.2-1b,math-500,incorrect,distributional,slope,54,50.45604137420863,43.012126970076004,58.13214125098726,no detectable change,0.1265246764304252,no detectable change
+llama-3.2-1b,math-500,incorrect,distributional,r2,54,51.40443128581622,44.059793490116085,58.769422099712706,no detectable change,-0.0187623998380847,no detectable change
+llama-3.2-1b,math-500,incorrect,committal,mu_early,54,49.62046590116602,42.473964062148745,56.86856789986435,no detectable change,-0.1158462168234198,no detectable change
+llama-3.2-1b,math-500,incorrect,committal,mu_mid,54,41.28257795307476,33.51273845324885,49.125616121777306,rises,0.1096945697877912,no detectable change
+llama-3.2-1b,math-500,incorrect,committal,mu_late,54,45.790544769905395,38.05142150996845,53.909907591260186,no detectable change,0.1116820599127202,no detectable change
+llama-3.2-1b,math-500,incorrect,committal,slope,54,44.6785748611353,36.59571392264924,52.6744064096258,no detectable change,0.1733966070837415,rises
+llama-3.2-1b,math-500,incorrect,committal,r2,54,52.563869999561426,44.87363887160979,60.069287095378314,no detectable change,-0.0982692255495798,no detectable change
+llama-3.2-1b,math-500,incorrect,epistemic,mu_early,54,70.93454892813182,64.09324871180172,78.08357121794153,falls,-0.1877747378202111,falls
+llama-3.2-1b,math-500,incorrect,epistemic,mu_mid,54,59.170973638857426,51.599180734353645,66.81806433688811,falls,-0.0777709379292255,no detectable change
+llama-3.2-1b,math-500,incorrect,epistemic,mu_late,54,55.273355488470266,47.02990240805261,63.72121999101108,no detectable change,-0.0822211691750234,no detectable change
+llama-3.2-1b,math-500,incorrect,epistemic,slope,54,44.077478959018286,35.042290553971775,52.973069512443715,no detectable change,-0.0105440319875807,no detectable change
+llama-3.2-1b,math-500,incorrect,epistemic,r2,54,52.22002469312403,43.56914971440369,60.56108439844091,no detectable change,-0.094153511156346,no detectable change
+qwen2.5-0.5b,gsm8k,correct,distributional,mu_early,52,46.32961619841117,39.68680646218185,53.08926050120079,no detectable change,0.0520508882091264,no detectable change
+qwen2.5-0.5b,gsm8k,correct,distributional,mu_mid,52,49.383489987453,42.1572800254169,56.90702490882322,no detectable change,0.0039448966544059,no detectable change
+qwen2.5-0.5b,gsm8k,correct,distributional,mu_late,52,38.958814232349155,33.01653404990161,45.15679410109054,rises,0.1176665781015619,no detectable change
+qwen2.5-0.5b,gsm8k,correct,distributional,slope,52,45.98963971216794,38.95259438137504,53.32027177617174,no detectable change,-0.0008151390788883,no detectable change
+qwen2.5-0.5b,gsm8k,correct,distributional,r2,52,54.044729802987725,46.226551934075964,61.07665309082192,no detectable change,0.0045962025764683,no detectable change
+qwen2.5-0.5b,gsm8k,correct,committal,mu_early,52,48.32952138340417,42.010751529512675,55.003839676435796,no detectable change,-0.0399755131278872,no detectable change
+qwen2.5-0.5b,gsm8k,correct,committal,mu_mid,52,53.0466077205721,45.46570584966973,60.923679786113105,no detectable change,-0.0500516879581088,no detectable change
+qwen2.5-0.5b,gsm8k,correct,committal,mu_late,52,39.98966398444346,33.455863454840305,46.62214599848321,rises,0.0857406207998699,no detectable change
+qwen2.5-0.5b,gsm8k,correct,committal,slope,52,45.210923978932854,38.43911258385823,52.35744134774932,no detectable change,0.0652072745187947,no detectable change
+qwen2.5-0.5b,gsm8k,correct,committal,r2,52,52.731911068015265,45.23602039990334,59.29857239580083,no detectable change,-0.0072801533969497,no detectable change
+qwen2.5-0.5b,gsm8k,correct,epistemic,mu_early,52,54.34081642853847,48.06016002381872,60.79909180704568,no detectable change,-0.1926934341470736,falls
+qwen2.5-0.5b,gsm8k,correct,epistemic,mu_mid,52,56.54533037437565,48.9406262996245,64.38400787513848,no detectable change,-0.1000756003243366,no detectable change
+qwen2.5-0.5b,gsm8k,correct,epistemic,mu_late,52,46.49732985019474,39.41519733073636,53.664659346059935,no detectable change,0.0129805859584898,no detectable change
+qwen2.5-0.5b,gsm8k,correct,epistemic,slope,52,43.24681490763528,36.822280543253285,49.7491018018405,rises,0.1229695432917397,rises
+qwen2.5-0.5b,gsm8k,correct,epistemic,r2,52,49.895307082227994,42.779816346959706,56.93338477762832,no detectable change,-0.0228945929713712,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,distributional,mu_early,46,43.59222514991243,34.74069162350581,51.96500726785328,no detectable change,0.0586509534440753,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,distributional,mu_mid,46,34.69272071920397,27.31194086451171,42.01176192391942,rises,0.1539263303611331,rises
+qwen2.5-0.5b,gsm8k,incorrect,distributional,mu_late,46,45.58880676074373,37.61682059153554,53.98812596276931,no detectable change,0.1883595209694958,rises
+qwen2.5-0.5b,gsm8k,incorrect,distributional,slope,46,54.12438257871004,46.279318950371476,62.013123393265076,no detectable change,0.1186322757357821,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,distributional,r2,46,52.12826906560792,44.53451111345496,59.55805362712686,no detectable change,-0.1321799685280374,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,committal,mu_early,46,49.732639363568396,40.130766416502794,58.575060378117826,no detectable change,-0.1296038535119141,falls
+qwen2.5-0.5b,gsm8k,incorrect,committal,mu_mid,46,38.95956401878421,31.031278790397728,46.79880551308976,rises,0.0486262052346694,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,committal,mu_late,46,46.35807226021373,38.388772532496695,54.44118383525351,no detectable change,0.1335033226338892,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,committal,slope,46,50.59400074583669,42.39649652386609,58.80633986443647,no detectable change,0.1631902524303854,rises
+qwen2.5-0.5b,gsm8k,incorrect,committal,r2,46,53.088795656782665,45.59876703627742,60.371834274888634,no detectable change,-0.1705308694192171,falls
+qwen2.5-0.5b,gsm8k,incorrect,epistemic,mu_early,46,54.148733702559824,44.51030755234195,62.93872107681264,no detectable change,-0.2573150968337573,falls
+qwen2.5-0.5b,gsm8k,incorrect,epistemic,mu_mid,46,45.22351973765591,36.910441516259354,53.71138603243564,no detectable change,-0.0686817057350912,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,epistemic,mu_late,46,47.85340953351573,38.921628232645986,56.771896296945826,no detectable change,0.0130980242426832,no detectable change
+qwen2.5-0.5b,gsm8k,incorrect,epistemic,slope,46,48.15187904795598,39.39097477238562,56.75688971219981,no detectable change,0.1962970032249907,rises
+qwen2.5-0.5b,gsm8k,incorrect,epistemic,r2,46,53.144873040708625,45.22602578320191,61.30987749558383,no detectable change,-0.1673082201000892,no detectable change
+qwen2.5-0.5b,math-500,correct,distributional,mu_early,35,39.33240919205199,30.00840820871825,48.57983835679013,rises,0.1369628913335658,no detectable change
+qwen2.5-0.5b,math-500,correct,distributional,mu_mid,35,40.94206841799787,32.62361120385792,49.46901976459579,rises,0.0655157979734553,no detectable change
+qwen2.5-0.5b,math-500,correct,distributional,mu_late,35,40.8661717431425,33.079943402643345,48.72725262504698,rises,0.3207750411731408,rises
+qwen2.5-0.5b,math-500,correct,distributional,slope,35,49.72355767893543,42.64394784505729,56.684487221112256,no detectable change,0.0644904113494653,no detectable change
+qwen2.5-0.5b,math-500,correct,distributional,r2,35,54.1547254830249,46.69216746193945,61.72338594315034,no detectable change,-0.0328188663901958,no detectable change
+qwen2.5-0.5b,math-500,correct,committal,mu_early,35,44.9561104395443,35.71572714557465,53.95144545128322,no detectable change,0.0568418839286378,no detectable change
+qwen2.5-0.5b,math-500,correct,committal,mu_mid,35,43.54170444133394,34.701707724488756,52.4884588963706,no detectable change,0.0203413235973885,no detectable change
+qwen2.5-0.5b,math-500,correct,committal,mu_late,35,41.84193452430093,33.83726431808616,50.155936883791654,no detectable change,0.2654406074466817,rises
+qwen2.5-0.5b,math-500,correct,committal,slope,35,46.37416016227838,38.417901784574795,54.337179502817534,no detectable change,0.0651983463927353,no detectable change
+qwen2.5-0.5b,math-500,correct,committal,r2,35,55.54928114687974,46.70312926666186,64.01775383642286,no detectable change,-0.0843373033607179,no detectable change
+qwen2.5-0.5b,math-500,correct,epistemic,mu_early,35,54.88791157485774,45.596604892116396,63.9857322975295,no detectable change,0.0372614489997821,no detectable change
+qwen2.5-0.5b,math-500,correct,epistemic,mu_mid,35,47.61273598562053,39.37439321257881,56.69557428352041,no detectable change,0.0469353536915524,no detectable change
+qwen2.5-0.5b,math-500,correct,epistemic,mu_late,35,49.54511766441823,41.023988480192834,58.24301804508237,no detectable change,0.0854811238428652,no detectable change
+qwen2.5-0.5b,math-500,correct,epistemic,slope,35,46.00696525686408,38.49642490925648,53.591727097423835,no detectable change,-0.0416892431899433,no detectable change
+qwen2.5-0.5b,math-500,correct,epistemic,r2,35,51.86420526747215,42.669518076071576,60.65193774089233,no detectable change,-0.0900587920763245,no detectable change
+qwen2.5-0.5b,math-500,incorrect,distributional,mu_early,55,51.04104470923569,42.835313312029285,58.72922670413296,no detectable change,0.1267140847478515,rises
+qwen2.5-0.5b,math-500,incorrect,distributional,mu_mid,55,39.768174886924115,32.2795426293174,47.16837021317349,rises,0.0635666321895303,no detectable change
+qwen2.5-0.5b,math-500,incorrect,distributional,mu_late,55,41.91503633448235,33.403906666452876,50.09154546397605,no detectable change,0.0918214446434884,no detectable change
+qwen2.5-0.5b,math-500,incorrect,distributional,slope,55,40.820540741350385,33.363385763133834,47.76749783154626,rises,0.0199437989954392,no detectable change
+qwen2.5-0.5b,math-500,incorrect,distributional,r2,55,53.61397009033958,44.97151110407565,62.48734057899266,no detectable change,-0.0210015220505719,no detectable change
+qwen2.5-0.5b,math-500,incorrect,committal,mu_early,55,57.3727388941213,49.9077076639501,64.59484437893045,no detectable change,0.0292513866632347,no detectable change
+qwen2.5-0.5b,math-500,incorrect,committal,mu_mid,55,43.652893817003,35.81951157978978,51.248139367603265,no detectable change,0.0034757626944483,no detectable change
+qwen2.5-0.5b,math-500,incorrect,committal,mu_late,55,44.196155561770716,35.86188444459564,52.0982667693045,no detectable change,0.0382850192270256,no detectable change
+qwen2.5-0.5b,math-500,incorrect,committal,slope,55,39.90337560706485,32.05259549627323,47.59733196398803,rises,0.0340757930624117,no detectable change
+qwen2.5-0.5b,math-500,incorrect,committal,r2,55,56.21242165876553,47.84087474350006,64.61295455844389,no detectable change,-0.0734262573946449,no detectable change
+qwen2.5-0.5b,math-500,incorrect,epistemic,mu_early,55,61.53018778267449,54.257301356790485,68.2705641976202,falls,-0.0645447367727232,no detectable change
+qwen2.5-0.5b,math-500,incorrect,epistemic,mu_mid,55,49.981856517550156,41.77265164240451,58.07061140830708,no detectable change,-0.0860570454020699,no detectable change
+qwen2.5-0.5b,math-500,incorrect,epistemic,mu_late,55,48.55508204061146,39.66382215582186,56.5373639297838,no detectable change,-0.0240539686288072,no detectable change
+qwen2.5-0.5b,math-500,incorrect,epistemic,slope,55,38.70442443352112,31.13028729746351,47.0043477990157,rises,0.016868406130685,no detectable change
+qwen2.5-0.5b,math-500,incorrect,epistemic,r2,55,57.5742033490712,48.63018653571177,65.9087272810524,no detectable change,-0.0723770118140347,no detectable change
+qwen3-0.6b,gsm8k,correct,distributional,mu_early,72,40.97332406227688,34.99193736250304,47.13731484033062,rises,0.1956430842932949,rises
+qwen3-0.6b,gsm8k,correct,distributional,mu_mid,72,48.364916906915106,41.80499721441726,54.77110137591528,no detectable change,0.2010509081779689,rises
+qwen3-0.6b,gsm8k,correct,distributional,mu_late,72,39.82677386124016,33.35946577723383,46.46071115682602,rises,0.1791800421671727,rises
+qwen3-0.6b,gsm8k,correct,distributional,slope,72,49.41981472644167,43.01859319844728,56.10856807262709,no detectable change,0.0412002624891845,no detectable change
+qwen3-0.6b,gsm8k,correct,distributional,r2,72,49.47553372905113,42.64555695297967,56.56135563426744,no detectable change,0.0060188114561761,no detectable change
+qwen3-0.6b,gsm8k,correct,committal,mu_early,72,49.253679260496774,43.1235706193251,55.77682422362574,no detectable change,-0.0113318991704297,no detectable change
+qwen3-0.6b,gsm8k,correct,committal,mu_mid,72,58.95444945493354,52.346640463495746,65.57115666246602,falls,-0.0538726387604873,no detectable change
+qwen3-0.6b,gsm8k,correct,committal,mu_late,72,46.15176375355642,39.71504410851775,52.97371604873925,no detectable change,0.0403014754956874,no detectable change
+qwen3-0.6b,gsm8k,correct,committal,slope,72,48.02314155851545,41.89529175384495,54.67960001855123,no detectable change,0.1122482358508406,no detectable change
+qwen3-0.6b,gsm8k,correct,committal,r2,72,48.363916552378036,41.94231304625697,54.60454876023138,no detectable change,-0.0203977699637825,no detectable change
+qwen3-0.6b,gsm8k,correct,epistemic,mu_early,72,57.85074886242646,50.81049437452572,64.63731882246387,falls,-0.1100939002336681,no detectable change
+qwen3-0.6b,gsm8k,correct,epistemic,mu_mid,72,68.14340519600579,61.65287601846355,74.4735160117758,falls,-0.4084409501531925,falls
+qwen3-0.6b,gsm8k,correct,epistemic,mu_late,72,49.44669025770898,42.64785363792137,56.57991693146962,no detectable change,-0.1032105092408446,no detectable change
+qwen3-0.6b,gsm8k,correct,epistemic,slope,72,41.549956289897864,35.458537298672965,48.27463635221862,rises,0.1938747461600941,rises
+qwen3-0.6b,gsm8k,correct,epistemic,r2,72,53.598195557060876,46.63888637975521,60.816218819775635,no detectable change,-0.1082283325224114,no detectable change
+qwen3-0.6b,gsm8k,incorrect,distributional,mu_early,10,54.72454278612338,34.831303504718015,74.82068075782149,no detectable change,0.1352907105526157,no detectable change
+qwen3-0.6b,gsm8k,incorrect,distributional,mu_mid,10,36.36652300103692,19.62321811443274,54.813470236191705,no detectable change,0.746586091973932,rises
+qwen3-0.6b,gsm8k,incorrect,distributional,mu_late,10,36.28307320544289,20.378890488442373,55.5907943331852,no detectable change,0.3402362480088082,rises
+qwen3-0.6b,gsm8k,incorrect,distributional,slope,10,40.44881734564338,26.919566784617146,56.532414670195486,no detectable change,0.0341667957603503,no detectable change
+qwen3-0.6b,gsm8k,incorrect,distributional,r2,10,63.26908267886042,42.962844766362515,81.70642790778403,no detectable change,-0.2289805272453862,no detectable change
+qwen3-0.6b,gsm8k,incorrect,committal,mu_early,10,74.94926260180497,53.71387987012987,92.95308441558439,falls,-0.147923009933438,no detectable change
+qwen3-0.6b,gsm8k,incorrect,committal,mu_mid,10,47.05036378449394,27.874212616479568,67.43555557776357,no detectable change,0.4675372576329493,rises
+qwen3-0.6b,gsm8k,incorrect,committal,mu_late,10,42.488103630992185,25.800668381759486,60.97712070335589,no detectable change,0.2084553748660818,no detectable change
+qwen3-0.6b,gsm8k,incorrect,committal,slope,10,36.42826443889764,20.862520419831743,56.08745336318089,no detectable change,0.1667007799988766,no detectable change
+qwen3-0.6b,gsm8k,incorrect,committal,r2,10,65.34629006267159,41.59761317691742,84.52224561994609,no detectable change,-0.3202924288313014,falls
+qwen3-0.6b,gsm8k,incorrect,epistemic,mu_early,10,63.89277511743135,48.51287622674736,80.20673563724411,no detectable change,-0.1150790173315109,no detectable change
+qwen3-0.6b,gsm8k,incorrect,epistemic,mu_mid,10,51.56586676302059,25.661042854650944,77.65765724654835,no detectable change,0.2631214243601611,no detectable change
+qwen3-0.6b,gsm8k,incorrect,epistemic,mu_late,10,51.35459037817528,27.578048170383074,74.73045617904107,no detectable change,0.3383386039394526,rises
+qwen3-0.6b,gsm8k,incorrect,epistemic,slope,10,41.43354971433001,26.12160805828858,55.43392540462416,no detectable change,0.0411891522310745,no detectable change
+qwen3-0.6b,gsm8k,incorrect,epistemic,r2,10,61.17518623578745,42.16208997670063,77.74776854501427,no detectable change,-0.4919343727024571,falls
+qwen3-0.6b,math-500,correct,distributional,mu_early,55,45.0162107808886,38.51933812135106,51.56250571364545,no detectable change,0.1778638087700564,rises
+qwen3-0.6b,math-500,correct,distributional,mu_mid,55,49.25999015651095,40.663135241373666,57.58094933780497,no detectable change,0.1855097503739932,rises
+qwen3-0.6b,math-500,correct,distributional,mu_late,55,47.245163797241524,39.30064232478922,54.808701905098275,no detectable change,0.1911835666119619,rises
+qwen3-0.6b,math-500,correct,distributional,slope,55,51.48342382829322,43.94106761020499,58.71340084412635,no detectable change,0.0269682983983101,no detectable change
+qwen3-0.6b,math-500,correct,distributional,r2,55,50.14418455841845,42.66801086447594,57.575546993148876,no detectable change,0.0457606547474778,no detectable change
+qwen3-0.6b,math-500,correct,committal,mu_early,55,54.48283041778263,47.25962264499564,61.28922955979413,no detectable change,0.0045864971138087,no detectable change
+qwen3-0.6b,math-500,correct,committal,mu_mid,55,58.589720799585784,49.796647015952395,67.05387979021258,no detectable change,-0.0032554485801626,no detectable change
+qwen3-0.6b,math-500,correct,committal,mu_late,55,54.398774106237695,47.2983924201591,61.68445350366173,no detectable change,0.0659187009783599,no detectable change
+qwen3-0.6b,math-500,correct,committal,slope,55,50.21406483607791,42.46917402596305,57.70148663323891,no detectable change,0.0296504594895847,no detectable change
+qwen3-0.6b,math-500,correct,committal,r2,55,49.99125440151965,43.020918585217764,57.34068292520624,no detectable change,0.035860948144713,no detectable change
+qwen3-0.6b,math-500,correct,epistemic,mu_early,55,62.32574636525301,54.33417487278288,69.83416763084516,falls,-0.22472928071045,falls
+qwen3-0.6b,math-500,correct,epistemic,mu_mid,55,67.82664903297159,60.6137376544935,74.66983148191504,falls,-0.2609640739510541,falls
+qwen3-0.6b,math-500,correct,epistemic,mu_late,55,54.708261393418375,46.212257909313486,63.14777736347904,no detectable change,-0.0181980106591046,no detectable change
+qwen3-0.6b,math-500,correct,epistemic,slope,55,48.21288791901215,40.43446452886349,56.210915894572416,no detectable change,0.0822581948178746,no detectable change
+qwen3-0.6b,math-500,correct,epistemic,r2,55,49.55881092917799,40.83530005165573,57.57376557188296,no detectable change,-0.0876664719041211,no detectable change
+qwen3-0.6b,math-500,incorrect,distributional,mu_early,3,,,,not estimable,0.1542782063468405,no detectable change
+qwen3-0.6b,math-500,incorrect,distributional,mu_mid,3,,,,not estimable,0.0919479870375065,no detectable change
+qwen3-0.6b,math-500,incorrect,distributional,mu_late,3,,,,not estimable,0.3600320379732817,no detectable change
+qwen3-0.6b,math-500,incorrect,distributional,slope,3,,,,not estimable,0.291818814399337,no detectable change
+qwen3-0.6b,math-500,incorrect,distributional,r2,3,,,,not estimable,-0.3548773660322905,no detectable change
+qwen3-0.6b,math-500,incorrect,committal,mu_early,3,,,,not estimable,-0.0311944828164537,no detectable change
+qwen3-0.6b,math-500,incorrect,committal,mu_mid,3,,,,not estimable,-0.148131233461096,no detectable change
+qwen3-0.6b,math-500,incorrect,committal,mu_late,3,,,,not estimable,0.1247575952495811,no detectable change
+qwen3-0.6b,math-500,incorrect,committal,slope,3,,,,not estimable,0.2131915932629609,no detectable change
+qwen3-0.6b,math-500,incorrect,committal,r2,3,,,,not estimable,-0.2400024550102956,no detectable change
+qwen3-0.6b,math-500,incorrect,epistemic,mu_early,3,,,,not estimable,-0.2908408304669825,no detectable change
+qwen3-0.6b,math-500,incorrect,epistemic,mu_mid,3,,,,not estimable,-0.2025371310635355,no detectable change
+qwen3-0.6b,math-500,incorrect,epistemic,mu_late,3,,,,not estimable,0.0730394870760779,no detectable change
+qwen3-0.6b,math-500,incorrect,epistemic,slope,3,,,,not estimable,0.0894691425694327,no detectable change
+qwen3-0.6b,math-500,incorrect,epistemic,r2,3,,,,not estimable,-0.2799253989332947,no detectable change

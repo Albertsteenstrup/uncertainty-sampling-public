@@ -1,0 +1,15 @@
+# Scoring and analysis. Generation additionally needs requirements-vllm.txt.
+torch>=2.4
+transformers>=4.51.0
+# The CUDA scoring loader uses device_map="auto".
+accelerate>=1.1.0
+datasets>=2.19
+huggingface-hub>=0.23
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+statsmodels>=0.14
+scikit-learn>=1.4
+matplotlib>=3.8
+tqdm>=4.66
+packaging>=23
