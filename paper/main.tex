@@ -151,7 +151,7 @@ In the main experiments, we do not leave out tokens to save compute, so the prof
 In every setting, the scoring pass uses the model's own next-token distribution at temperature 1 and without truncation, as \citet{grunefeldTracingUncertaintyLanguage2026} define the three types \citep[the same principle as in][]{aichbergerImprovingUncertaintyEstimation2025}.
 
 Each response is split into a trace and an answer with model-specific rules (Appendix~\ref{app:prompts}), using a 3,072-token trace limit (plus 1,024 answer tokens for the reasoning models; Section~\ref{sec:setup}) and rerunning any model and setting at 4,096 trace tokens when more than a quarter of its traces hit the limit and count as truncated.
-Table~\ref{tab:truncation} in Appendix~\ref{app:outcomes} lists which runs were rerun and the resulting truncation rate for every model, benchmark and setting, and Figure~\ref{fig:outcomes} shows all response outcomes.
+Figure~\ref{fig:outcomes} in Appendix~\ref{app:outcomes} shows the response outcomes and truncation counts for every model, benchmark and setting after any rerun.
 We analyse completed traces only, excluding every trace that reaches the token limit (Appendix~\ref{app:reproduction} notes how this differs from \citealt{grunefeldTracingUncertaintyLanguage2026}, who keep forced-end responses with an answer).
 
 \subsection{Per-Token Uncertainty}
@@ -603,22 +603,14 @@ At a cut-off of 300 tokens, logistic regression reaches 0.794 for Llama-3.2, 0.8
 
 \subsection{Response Outcomes}
 \label{app:outcomes}
-Figure~\ref{fig:outcomes} gives the outcome counts across all 60 combinations of model, benchmark and setting, and Table~\ref{tab:truncation} reports the token limit and final truncation rate of each run; only completed traces with a label enter RQ1 and RQ2.
+Figure~\ref{fig:outcomes} gives the outcome counts across all 60 combinations of model, benchmark and setting; only completed traces with a label enter RQ1 and RQ2.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-outcomes.pdf}
-\caption{Outcome of the 500 responses of each model, benchmark and setting (T: temperature). Only the correct and incorrect responses enter the analysis, and a number inside a part gives its count where it fits.}
+\caption{Outcome of the 500 responses of each model, benchmark and setting after any rerun (T: temperature). Only the correct and incorrect responses enter the analysis, and a number inside a part gives its count where it fits.}
 \label{fig:outcomes}
 \end{figure*}
-
-\begin{table*}[t]
-\centering
-\small
-\input{\figdir/tab-truncation}
-\caption{Truncation rate (share of the 500 responses reaching the token limit after any rerun) and trace token limit for every model, benchmark and setting (T: temperature). Plain entries used the 3,072-token trace limit; bold starred entries ($^{*}$) exceeded 25\% truncation at 3,072 tokens and were rerun at a 4,096-token trace limit (24 of 60 runs). $^{\dagger}$Reasoning models receive 1,024 additional tokens for the final answer (4,096 or 5,120 total tokens).}
-\label{tab:truncation}
-\end{table*}
 
 \FloatBarrier
 \subsection{RQ1: Token Choice and Question-Mix Control}

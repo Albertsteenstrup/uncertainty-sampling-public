@@ -187,55 +187,6 @@ def fig_outcomes(o):
     fig.savefig(OUT / "fig-outcomes.pdf", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
-    reasoning = {"qwen3-0.6b", "deepseek-r1-distill-qwen-1.5b", "granite-4.2-3b"}
-    rerun_4096 = {
-        (m, d, st)
-        for m in MODELS for d in DATASETS for st in BY_NUMBER
-        if (m in reasoning and d == "math-500")
-        or (st == "topp0.95-t1.5" and not (m == "qwen3-0.6b" and d == "gsm8k"))
-    }
-    assert len(rerun_4096) == 24
-    for p in sorted((ROOT / "data").glob("production-*/*/*_metadata.json")):
-        if "partial" in str(p):
-            continue
-        md = json.loads(p.read_text())
-        mt = md.get("vllm_sampling_params", {}).get("max_tokens")
-        if mt is None:
-            continue
-        run = p.parent.name
-        for m in MODELS:
-            if run.startswith(m + "_"):
-                rest = run[len(m) + 1:]
-                for d in DATASETS:
-                    if rest.startswith(d + "_"):
-                        st = rest[len(d) + 1:]
-                        if st in SNUM:
-                            expected = (4096 if (m, d, st) in rerun_4096 else 3072) + (1024 if m in reasoning else 0)
-                            assert mt == expected, (run, mt, expected)
-
-    tbl = [
-        "\\begin{tabular}{ll" + "c" * 6 + "}",
-        "\\toprule",
-        "& & greedy & T 0.6 & T 0.6 & T 1.0 & T 1.5 & T 1.5 \\\\",
-        "Model & Benchmark & & top-$p$ & none & top-$p$ & min-$p$ & top-$p$ \\\\",
-        "\\midrule",
-    ]
-    for m in MODELS:
-        mlab = f"{MLAB[m]}$^{{\\dagger}}$" if m in reasoning else MLAB[m]
-        for d in DATASETS:
-            cells = []
-            for st in BY_NUMBER:
-                r = o[(o.model == m) & (o.benchmark == DLAB[d]) & (o.setting == st)].iloc[0]
-                pct = 100.0 * float(r.token_limit_share)
-                if (m, d, st) in rerun_4096:
-                    cells.append(f"\\textbf{{{pct:.1f}\\%}}$^{{*}}$")
-                else:
-                    cells.append(f"{pct:.1f}\\%")
-            tbl.append(f"{mlab} & {DLAB[d]} & " + " & ".join(cells) + " \\\\")
-    tbl += ["\\bottomrule", "\\end{tabular}"]
-    (OUT / "tab-truncation.tex").write_text("\n".join(tbl) + "\n")
-    NUM["outcomes"]["rerun_4096_count"] = len(rerun_4096)
-
 
 def rq2():
     pv = with_granite("rq2-pr-verdicts-20261123", "rq2-pr-verdicts-20261124-granite", "pr_verdicts.csv")

@@ -1038,8 +1038,7 @@
    "DeepSeek-R1|MATH-500": 43,
    "Granite-4.2|GSM8K": 300,
    "Granite-4.2|MATH-500": 218
-  },
-  "rerun_4096_count": 24
+  }
  },
  "rq2": {
   "rule": "paired bootstrap over 500 question ids, 10,000 resamples; as well or better = 5th percentile of (setting - greedy) above -0.05; worse = 95th percentile below -0.05; else inconclusive",
