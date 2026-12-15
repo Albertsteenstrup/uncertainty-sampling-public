@@ -620,6 +620,7 @@ def rq3_curves(C, variant):
 def draw_curves(ax, curves, show_legend=True):
     xpos = {c: np.log10(c) for c in RQ3_CUTS}
     xpos["full"] = np.log10(3072) + 0.45
+    full_labels = []
     for sc, lab, col in RQ3_LINES:
         pts = curves[sc]
         cut = [p for p in pts if p[0] != "full"]
@@ -627,15 +628,29 @@ def draw_curves(ax, curves, show_legend=True):
         for k, ls, mk in ((1, "-", "o"), (2, "--", "s")):
             ax.plot([xpos[p[0]] for p in cut], [p[k] for p in cut], ls=ls, color=col, lw=0.9, marker=mk, ms=1.8,
                     mfc=col if k == 1 else "white", mew=0.5)
-            if full:
+            if full and np.isfinite(full[0][k]):
                 ax.plot([xpos["full"]], [full[0][k]], mk, color=col, ms=2.6, mfc=col if k == 1 else "white", mew=0.6)
+                full_labels.append((full[0][k], col))
+    full_labels.sort(key=lambda t: t[0], reverse=True)
+    ys = [y for y, _ in full_labels]
+    min_sep = 0.029
+    for _ in range(40):
+        for i in range(len(ys) - 1):
+            gap = ys[i] - ys[i + 1]
+            if gap < min_sep:
+                shift = 0.5 * (min_sep - gap)
+                ys[i] += shift
+                ys[i + 1] -= shift
+    for (y_true, col), y_lab in zip(full_labels, ys):
+        ax.plot([xpos["full"] + 0.06, xpos["full"] + 0.16], [y_true, y_lab], color=col, lw=0.45, alpha=0.65)
+        ax.text(xpos["full"] + 0.18, y_lab, f"{y_true:.2f}", color=col, fontsize=5.8, va="center", ha="left")
     ax.axhline(0.5, color="black", lw=0.5, ls=":")
     ax.axvline(xpos[300], color="#666666", lw=0.7, ls="--", zorder=0)
     ax.axvline(np.log10(3072) + 0.22, color="#bbb", lw=0.5)
     ticks = [10, 100, 300, 1000]
     ax.set_xticks([xpos[t] for t in ticks] + [xpos["full"]])
     ax.set_xticklabels(["10", "100", "300", "1,000", "full"])
-    ax.set_xlim(np.log10(10) - 0.12, xpos["full"] + 0.15)
+    ax.set_xlim(np.log10(10) - 0.12, xpos["full"] + 0.56)
     ax.set_ylim(0.4, 0.9)
     ax.set_xlabel("cut-off (trace tokens)")
     ax.set_ylabel("AUROC")
@@ -801,7 +816,15 @@ def rq3():
             else:
                 auc += " & -- & --"
             lines.append(f"{MLAB[m]} & {DLAB[d]} & {100 * c.correct_share:.0f}\\% & {int(c.mixed_questions)} & {a.icc.median():.2f} & {auc} \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}"]
+    r2_med = A[A.model.isin(FOUR) & (A.score == "lr_across") & (A.cutoff == "full") & (A.variant == "all")].across.median()
+    w_rq2 = full[full.score == "lr_across"].within.median()
+    w_cen = full[full.score == "lr_within"].within.median()
+    lines += [
+        "\\midrule",
+        f"\\multicolumn{{2}}{{l}}{{Median (4 models)}} & & & & {r2_med:.2f} & {w_rq2:.2f} & {w_cen:.2f} \\\\",
+        "\\bottomrule",
+        "\\end{tabular}",
+    ]
     (OUT / "tab-rq3.tex").write_text("\n".join(lines) + "\n")
 
 
