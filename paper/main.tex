@@ -344,7 +344,7 @@ Because correct greedy and correct sampled traces come from partly different que
 Controlling for the exact same question using the 64 repeated samples at temperature 0.6 (Section~\ref{sec:method_rq3}) rules out a pure question-mix effect at that setting: the median shift within a question matches RQ1 in direction for all 15 features on correct traces and 14 of 15 on incorrect traces (Figure~\ref{fig:rq1_within} in Appendix~\ref{app:results}).
 
 For RQ1, the answer is that a sampled profile is not a noisy copy of the greedy profile but a shifted one, for correct and incorrect traces alike, and more so at higher temperature.
-A sampled profile therefore cannot be compared directly with a greedy reference, so RQ2 trains a classifier within each setting.
+Because these shifts alter the level and shape of the profile, a classifier fitted on greedy traces cannot be applied directly to sampled traces; RQ2 therefore trains within each setting to test whether the shifted profile still predicts correctness.
 
 \subsection{RQ2: Correctness Prediction}
 \label{sec:results_rq2}
