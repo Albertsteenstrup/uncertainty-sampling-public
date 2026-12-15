@@ -350,7 +350,7 @@ A sampled profile therefore cannot be compared directly with a greedy reference,
 \label{sec:results_rq2}
 \paragraph{Logistic regression is never detectably worse than on greedy traces by AUROC, and neither is it by precision-recall gain up to temperature 1.0.}
 RQ2 asks whether the profile still predicts correctness under sampling as well as under greedy decoding.
-As shown in Table~\ref{tab:rq2_baselines} (and Figures~\ref{fig:rq2_gb} and~\ref{fig:rq2_pr_gb} in Appendix~\ref{app:results}), logistic regression achieves better results than gradient boosting, so we report the main comparisons for logistic regression here.
+As shown in Table~\ref{tab:rq2_baselines} (and Figure~\ref{fig:rq2_gb} in Appendix~\ref{app:results}), logistic regression achieves better results than gradient boosting, so we report the main comparisons for logistic regression here.
 By AUROC, logistic regression is not detectably worse than on greedy traces in any of the 40 comparisons, one for each estimable model, benchmark and sampling setting (Figure~\ref{fig:rq2_verdicts}, left and middle).
 Of the 40, 12 are ``as well or better'' (filled markers) and 28 are inconclusive (hollow markers).
 The 28 inconclusive comparisons reflect sample size rather than a drop under sampling: 500 questions per benchmark leave single-setting intervals too wide to settle a 0.05 margin (and under the stricter planned rule, all 40 are inconclusive; Appendix~\ref{app:results}).
@@ -425,7 +425,7 @@ Although a classifier fitted within each sampling setting still predicts correct
 Evaluating $\UC$ and $\UE$ at the most likely token instead of the drawn token keeps the exact greedy definition under greedy decoding, removes this drop under sampling, and costs the same single backward pass per token.
 
 \paragraph{Consequences for test-time methods.}
-At standard sampling temperatures (0.6 and 1.0), profile-based ranking remains usable even from the first 300 tokens, whereas at temperature 1.5 heavy truncation removes most traces and the only detectable drops appear (by precision-recall gain; Figures~\ref{fig:rq2_pr} and~\ref{fig:rq2_pr_gb} in Appendix~\ref{app:results}).
+At standard sampling temperatures (0.6 and 1.0), profile-based ranking remains usable even from the first 300 tokens, whereas at temperature 1.5 heavy truncation removes most traces and the only detectable drops appear (by precision-recall gain; Figure~\ref{fig:rq2_pr} in Appendix~\ref{app:results}).
 \citet{grunefeldTracingUncertaintyLanguage2026} treated the profile as a proof of concept under greedy decoding and compared it only with Self-Certainty, where the two-channel profile beat Self-Certainty on most models, without benchmarking DeepConf or weighing the per-token backward-pass cost of $\UE$.
 In our trace-channel setting under sampling (Section~\ref{sec:results_rq2}, Table~\ref{tab:rq2_baselines}), Self-Certainty and DeepConf achieve comparable AUROC across questions using only a forward pass and no training.
 When $\UE$ is needed at test time, the upper bound $\UE \le 2\sigma^2 \UC^2$ allows skipping most backward passes without retraining: computing $\UE$ only at tokens with $\UC \ge 0.05$ (or $\UC \ge 0.10$) and zero-filling skipped tokens cuts backward passes by about 66\% (73\%) with negligible drop-in AUROC loss, and outperforms stride skipping at equal compute (Appendix~\ref{app:gating}).
@@ -663,7 +663,7 @@ Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six s
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-rq2-pr.pdf}
-\caption{As Figure~\ref{fig:rq2_verdicts}, showing precision-recall gain of logistic regression with incorrect traces as the positive class (red-filled marker: ``worse'', interval wholly below $-0.05$). The grey band gives the precision-recall gain verdicts of logistic regression with correct or incorrect traces as the positive class.}
+\caption{As Figure~\ref{fig:rq2_verdicts}, showing precision-recall gain of logistic regression with incorrect traces as the positive class (red-filled marker: ``worse'', interval wholly below $-0.05$). The grey band gives the AUROC verdicts and the precision-recall gain verdicts with correct traces as the positive class.}
 \label{fig:rq2_pr}
 \end{figure*}
 
@@ -676,9 +676,9 @@ Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six s
 \label{tab:rq2_auroc}
 \end{table*}
 
-\FloatBarrier
+\clearpage
 \paragraph{Gradient boosting.}
-Figures~\ref{fig:rq2_gb} and~\ref{fig:rq2_pr_gb} repeat the RQ2 analysis for gradient boosting, which leads to the same answer to RQ2 but with lower overall AUROC than logistic regression.
+Figure~\ref{fig:rq2_gb} repeats Figure~\ref{fig:rq2_verdicts} for gradient boosting, which leads to the same answer to RQ2 but with lower overall AUROC than logistic regression.
 Across all 49 estimable combinations of model, benchmark and setting, logistic regression beats gradient boosting in 38 of 49 (mean advantage 0.044), and Self-Certainty or DeepConf scores at least as high as gradient boosting in 42 of 49.
 Under greedy decoding and top-$p$ at temperature 0.6, gradient boosting averages 0.696 and 0.679 against 0.743 and 0.744 for logistic regression, and never scores highest among the four methods (Table~\ref{tab:rq2_baselines}).
 Relative to greedy decoding, gradient boosting is not detectably worse except for Qwen-2.5 on GSM8K with top-$p$ at temperature 1.5, by AUROC (0.40) and by precision-recall gain with either class as the positive one, where 91\% of responses reach the token limit (Figure~\ref{fig:outcomes}).
@@ -691,14 +691,6 @@ Compared with logistic regression, gradient boosting has more ``as well or bette
 \label{fig:rq2_gb}
 \end{figure*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{\figdir/fig-rq2-pr-gb.pdf}
-\caption{As Figure~\ref{fig:rq2_pr}, for gradient boosting.}
-\label{fig:rq2_pr_gb}
-\end{figure*}
-
-\FloatBarrier
 \subsection{RQ3: Per-Model Values, Single Features and Worked Example}
 \label{app:rq3}
 

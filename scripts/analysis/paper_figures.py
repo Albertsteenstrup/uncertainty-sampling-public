@@ -332,16 +332,16 @@ def rq2():
     NUM["rq2"]["gb_full_worse"] = [f"{MLAB[r.model]}|{r.dataset}|{r.setting}|{r.metric}|{r.positive}" for r in
                                   au2[(au2.method == "gb") & (au2.cutoff == "full") & (au2.v90 == "worse")].itertuples()]
 
-    def draw_pr(meth, pg_full, fname):
+    def draw_pr(meth, au_full, pg_full, fname):
         inc = pg_full[pg_full.positive == "wrong"]
         lo = min(-0.4, np.floor(inc[inc.v90 != "not estimable"].q05.min() * 10) / 10)
         hi_pt = float(inc[inc.v90 != "not estimable"].difference.max())
         if hi_pt > 0.31:
             yt = [round(float(t), 1) for t in np.arange(lo, 0.45, 0.2)]
-            BAND, Y_COR, Y_INC, TOP = 0.45, 0.495, 0.555, 0.595
+            BAND, Y_COR, Y_AU, TOP = 0.45, 0.495, 0.555, 0.595
         else:
             yt = [round(float(t), 1) for t in np.arange(lo, 0.35, 0.1)]
-            BAND, Y_COR, Y_INC, TOP = 0.32, 0.358, 0.408, 0.440
+            BAND, Y_COR, Y_AU, TOP = 0.32, 0.358, 0.408, 0.440
         yt = [0.0 if abs(t) < 1e-9 else t for t in yt]
         PRMARK = {"as well or better": ("^", 2.6, "#2f7d3c"), "inconclusive": (".", 2.4, "#8a8a8a"), "worse": ("v", 3.2, "#b22222")}
         fig, axes = plt.subplots(1, 3, figsize=(6.3, 1.9), gridspec_kw={"width_ratios": [1, 1, 0.95], "wspace": 0.36})
@@ -364,27 +364,30 @@ def rq2():
                     ax.plot([x, x], [r.q05, min(r.q95, BAND - 0.005)], color=MCOL[m], lw=1.1 if (ok or worse) else 0.8,
                             alpha=1 if (ok or worse) else 0.75)
                     ax.plot(x, r.difference, MMARK[m], ms=3.5 if worse else 3.2, color=MCOL[m], mfc=mfc, mew=0.8 if worse else 0.7)
-                    for pos, y in (("correct", Y_COR), ("wrong", Y_INC)):
-                        q = pg_full[(pg_full.model == m) & (pg_full.dataset == d) & (pg_full.setting == st) & (pg_full.positive == pos)]
-                        if len(q) and q.v90.iloc[0] in PRMARK:
-                            mk, ms, col = PRMARK[q.v90.iloc[0]]
-                            ax.plot(x, y, mk, ms=ms, color=col, mew=0)
+                    q_cor = pg_full[(pg_full.model == m) & (pg_full.dataset == d) & (pg_full.setting == st) & (pg_full.positive == "correct")]
+                    if len(q_cor) and q_cor.v90.iloc[0] in PRMARK:
+                        mk, ms, col = PRMARK[q_cor.v90.iloc[0]]
+                        ax.plot(x, Y_COR, mk, ms=ms, color=col, mew=0)
+                    q_au = au_full[(au_full.model == m) & (au_full.dataset == d) & (au_full.setting == st)]
+                    if len(q_au) and q_au.v90.iloc[0] in PRMARK:
+                        mk, ms, col = PRMARK[q_au.v90.iloc[0]]
+                        ax.plot(x, Y_AU, mk, ms=ms, color=col, mew=0)
             ax.set_xticks(range(len(SAMPLED)))
             ax.set_xticklabels([SLAB[s] for s in SAMPLED])
             ax.set_xlim(-0.55, len(SAMPLED) - 0.45)
             ax.set_ylim(lo, TOP)
-            ax.set_yticks(yt + [Y_COR, Y_INC])
+            ax.set_yticks(yt + [Y_COR, Y_AU])
             ax.set_title(DLAB[d], pad=3)
             ax.tick_params(axis="x", length=0)
         axes[0].text(0.02, 0.035, "red: below the margin;\nan interval wholly here = worse", transform=axes[0].transAxes,
                      ha="left", va="bottom", fontsize=5.2, color="#a33", linespacing=0.95, zorder=1)
         axes[0].set_ylabel("precision-recall gain (incorrect),\nsetting $-$ greedy", fontsize=6.2, linespacing=1.05)
-        axes[0].set_yticklabels([f"$-${-t:.1f}" if t < 0 else f"{t:.1f}" for t in yt] + ["correct", "incorrect"])
+        axes[0].set_yticklabels([f"$-${-t:.1f}" if t < 0 else f"{t:.1f}" for t in yt] + ["correct", "AUROC"])
         for lab in axes[0].get_yticklabels()[-2:]:
             lab.set_fontsize(5.2)
         axes[1].set_yticklabels([])
         prh = [plt.Line2D([], [], marker=mk, color=col, lw=0, ms=ms + 0.4, label=v) for v, (mk, ms, col) in PRMARK.items()]
-        fig.legend(handles=prh, title="precision-recall gain (grey band):", title_fontsize=5.5, fontsize=5.5, loc="upper center",
+        fig.legend(handles=prh, title="grey band (AUROC and correct-positive gain):", title_fontsize=5.5, fontsize=5.5, loc="upper center",
                    ncol=3, frameon=False, handlelength=0.8, columnspacing=0.8,
                    bbox_to_anchor=((axes[0].get_position().x0 + axes[1].get_position().x1) / 2, axes[0].get_position().y0 - 0.15))
         handles = [plt.Line2D([], [], marker=MMARK[m], color=MCOL[m], lw=0.8, ms=3.2, label=MLAB[m]) for m in MODELS]
@@ -417,8 +420,7 @@ def rq2():
         fig.savefig(OUT / fname, bbox_inches="tight", pad_inches=0.02)
         plt.close(fig)
 
-    draw_pr("lr", pg, "fig-rq2-pr.pdf")
-    draw_pr("gb", gpg, "fig-rq2-pr-gb.pdf")
+    draw_pr("lr", full, pg, "fig-rq2-pr.pdf")
 
     feats = pd.read_csv(F / "feature-maps-20261118/per-response-features.csv").drop_duplicates()
     counts = feats[feats.question_id < 500].groupby(["model", "dataset", "setting", "correct"]).size().to_dict()
