@@ -1,5 +1,6 @@
 TECTONIC = tectonic -X compile
-DEPS = preamble.tex references.bib references-pending.bib acl.sty acl_natbib.bst
+FIGURES = $(wildcard figures/paper-20261127/*.pdf figures/paper-20261127/*.tex) figures/summary-20261203/fig-summary.pdf
+DEPS = preamble.tex references.bib references-pending.bib acl.sty acl_natbib.bst $(FIGURES)
 
 all: main.pdf
 

@@ -1,0 +1,841 @@
+{
+ "protocol": "multibox_label_correction_v1",
+ "judge_protocol": "final_answer_judgment_v1",
+ "pinned_model": "openai/gpt-6-luna-20260922",
+ "rule": "wrong -> correct only when the judge finds one stated final answer equivalent to the reference; otherwise the v2 label stays",
+ "label_files": {
+  "logs/production-judge-20261113-full-response/final-labels.json": "0481250a0c12eb60782b1c1ccabcc33724751dab4cca1799119a1c322db69b52",
+  "logs/production-judge-20261113-deepseek/final-labels.json": "fa1769af491d7572cfdbe6298390bba35008c9f03a8bdbafef61a455f59c587c"
+ },
+ "plan_sha256": "d98bb0f7dd15a197be6ba61da5497053e1c26f893da42f24dd8acebca5588230",
+ "written_at": "2026-11-18T07:02:36.195161+00:00",
+ "counts": {
+  "flipped_to_correct": 23,
+  "kept_wrong": 22
+ },
+ "rows": [
+  {
+   "id": "06c3e0078f9259358cc6e973ca22510ebe48ff9caf58ec67522676df076b8814",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_greedy",
+   "question_id": 25,
+   "reference_answer": "1,-2",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2 and 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "5a43d0a5ed4511dd1b0ed95c312f371f4be21e975d45aa8cf79591b1e5499926",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_greedy",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The roots are 3, 5, and 7.",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "d89fda1f5e9c9a2ef55aa722e4b40a8ead53e77234c9a627d2e1d5bcb641d51a",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_greedy",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "1",
+    "-2"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "1, -2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "a06cd3406071b72e4fa37c2f9cb5f7e6563f4f2c2576176871298371daecc220",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_minp0.1-t1.5",
+   "question_id": 284,
+   "reference_answer": "3 \\pm 2 \\sqrt{2}",
+   "boxed_answers": [
+    "3 + 2\\sqrt{2}",
+    "3 - 2\\sqrt{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3 + 2√2 and 3 − 2√2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "728e61d573e34a0a7042d99b76f285e3cac003485ece7a08471ed4177e247142",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_minp0.1-t1.5",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2 and 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "43a93687ae73526e7dcc53660b3d6398104873067ad444300be00b3d9862c571",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_nocut-t0.6",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The roots are 3, 5, and 7.",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "afba4e216c63e245796c2bce3ed1043b55a84b653bed0a5ac451d67c3411956d",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_nocut-t0.6",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "1",
+    "-2"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "1 and -2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "5feb5677fa47dc384f5cf091e7bc604c0916cf0a8f27ef03451e184b00514cfa",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_topp0.95-t0.6",
+   "question_id": 25,
+   "reference_answer": "1,-2",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The integers are -2 and 1.",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "b222cad127da08e301dbbf78b5edfa81e0f649c72b57d8bc07d2f5d7acc607eb",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_topp0.95-t0.6",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The roots are 3, 5, and 7.",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "dfddfee762b6e0a0bed99cea394bbc3fa1a60d7d2ee691569e9207c6d3e22f4a",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_topp0.95-t0.6",
+   "question_id": 284,
+   "reference_answer": "3 \\pm 2 \\sqrt{2}",
+   "boxed_answers": [
+    "3 + 2\\sqrt{2}",
+    "3 - 2\\sqrt{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3 + 2√2 and 3 − 2√2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "9449dbc069505a4488827cf4de5e0dd64b0e9083445821f4194f3dba3060d351",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_topp0.95-t0.6",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "1",
+    "-2"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "1, -2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "48205e7fdd4e675131fec0d59f14e844181634baaf55059adccd8c2573bdeeeb",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_topp0.95-t1.0",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The roots are 3, 5, and 7.",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "fce70ad1cda8dad1b4a116498a6d7a90b79b1b630adbc1164b041d6212f8d03e",
+   "source_key": "deepseek-r1-distill-qwen-1.5b_math-500_topp0.95-t1.0",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "1",
+    "-2"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "1 and -2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "4aea12c371d46c846c1a6d0fbdfe135eafb1afbe09bc78ebaa970b9c7c3a1068",
+   "source_key": "llama-3.2-1b_math-500_greedy",
+   "question_id": 100,
+   "reference_answer": "145^\\circ",
+   "boxed_answers": [
+    "200^\\circ",
+    "200"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "200°",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "229dd419958b4f879d8cbdd2660c8741abac91f17e063003f3a523f36e262ec8",
+   "source_key": "llama-3.2-1b_math-500_minp0.1-t1.5",
+   "question_id": 11,
+   "reference_answer": "\\frac{3}{56}",
+   "boxed_answers": [
+    "p(8) = \\frac{8}{64 - 1}",
+    "p(8) = \\frac{8}{63}",
+    "p(8) = 8/63"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(p(8)=\\frac{8}{63}\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "d8b4e68df0c979a005f50be40f3796313b12db4d3a8c51f4331f19447927684c",
+   "source_key": "llama-3.2-1b_math-500_minp0.1-t1.5",
+   "question_id": 43,
+   "reference_answer": "70 \\sqrt{2}",
+   "boxed_answers": [
+    "20 + \\sqrt{900 + 225}",
+    "25"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "20 + √1125 (the response also claims √1125 = 25)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "c497aca736a819d2d7e228ff0c368e7bacda36a975434c9169fa6ae9e71e44dd",
+   "source_key": "llama-3.2-1b_math-500_minp0.1-t1.5",
+   "question_id": 233,
+   "reference_answer": "30^\\circ",
+   "boxed_answers": [
+    "(0^\\circ,180^\\circ)",
+    "(0,180)"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "(0,180) degrees",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "a372a242be12b981906f07d4299137404ba947f394c20590c166526abeef3aa9",
+   "source_key": "llama-3.2-1b_math-500_minp0.1-t1.5",
+   "question_id": 339,
+   "reference_answer": "2k",
+   "boxed_answers": [
+    "\\frac{k}{2}",
+    "a+b+c+d+e+f",
+    "1+(-2k)+(\\frac{k}{2})+2k^2+k^2+\\frac{k}{2} =  1 - k + \\frac{13}{2} k = \\frac{5}{2} +\\frac{13}{2}k"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{5}{2}+\\frac{13}{2}k\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "9123558bdfe89fa5e177c2cf1108ef9b788313ea7fe2f7145ba7613daf1af146",
+   "source_key": "llama-3.2-1b_math-500_minp0.1-t1.5",
+   "question_id": 467,
+   "reference_answer": "15\\mbox{ cm}^2",
+   "boxed_answers": [
+    "52.5 \\text{ cm}^2",
+    "52.5"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "52.5 cm²",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "f458a8ddb196b7a369337c8a0825d901b99d85b865b5cc360c7c1e76d078af05",
+   "source_key": "llama-3.2-1b_math-500_nocut-t0.6",
+   "question_id": 168,
+   "reference_answer": "19",
+   "boxed_answers": [
+    "8.888\\ldots",
+    "9"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "n = 9",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "fb9bc3f15e6fd38805d84539b19c727718c433c32f4467efe4af468b1a5e0ba0",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t0.6",
+   "question_id": 30,
+   "reference_answer": "52_8",
+   "boxed_answers": [
+    "84_8",
+    "144_8"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "8a75c0ccf2abd520e606603ff92d2997e2a65c9dc0e2fd246f2fafdfd157d3b2",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t0.6",
+   "question_id": 100,
+   "reference_answer": "145^\\circ",
+   "boxed_answers": [
+    "400^\\circ",
+    "400"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "400°",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "961c37a5706f72f1f7293c06ac632c748c56d16da99e63fbc9e065a9f775526b",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t0.6",
+   "question_id": 156,
+   "reference_answer": "30^\\circ",
+   "boxed_answers": [
+    "71.57^\\circ",
+    "71.57"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "71.57°",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "c5d1eb9bc835a1f2e57e63178c63dcd37b556384b866729ba39a0a5ac7745e6d",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t1.0",
+   "question_id": 95,
+   "reference_answer": "-4",
+   "boxed_answers": [
+    "-4",
+    "-\\frac{7}{12}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "c7e82f05dd11f339c8e2c68a171f44673062515b08017187b04b55ce53046cf4",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t1.0",
+   "question_id": 230,
+   "reference_answer": "\\frac{16}{5}",
+   "boxed_answers": [
+    "16 - \\frac{5}{4}",
+    "\\frac{63}{4}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{63}{4}\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "ae9e649b8d75c090d621603101a673dccad5ca99821101f6c61883dbe3a07567",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t1.0",
+   "question_id": 286,
+   "reference_answer": "\\frac{17}{21}",
+   "boxed_answers": [
+    "131070",
+    "\\frac{3n^2 + 7n}{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "3cc1ecca5d7b4df96c7b9d54aa5692e4b296db3f8696b85529d6082a9de12cb9",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t1.0",
+   "question_id": 287,
+   "reference_answer": "36",
+   "boxed_answers": [
+    "boxed",
+    "180"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "180 seconds",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "9d8c0789c13bcaabf6daaed1a24164123a09b5fb9efa2223538775b9470e56df",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t1.0",
+   "question_id": 382,
+   "reference_answer": "\\frac{20000}{\\pi}",
+   "boxed_answers": [
+    "0",
+    "4 \\cdot 2"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\boxed{4\\cdot 2}=8",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "ce0b9b84506602b75fea0a90cc16e4a7f355430b91012f97561f008e7cfc50eb",
+   "source_key": "llama-3.2-1b_math-500_topp0.95-t1.0",
+   "question_id": 448,
+   "reference_answer": "44",
+   "boxed_answers": [
+    "1",
+    "17"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "17",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "23432797b001645f1b0867a6ecedcfb059cf6bee0521afc3932a34ce44061d7c",
+   "source_key": "qwen2.5-0.5b_math-500_topp0.95-t1.5",
+   "question_id": 113,
+   "reference_answer": "8000",
+   "boxed_answers": [
+    "401^2 - 1 - 100",
+    "401^2 - 100"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "401^2 - 100",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "60cb7c6674b8df42937c47a4286cf7a70260fffa8f75744211c68a7dcd46b60c",
+   "source_key": "qwen3-0.6b_math-500_greedy",
+   "question_id": 25,
+   "reference_answer": "1,-2",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2, 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "d39b5a1516c02cafe1c5b5199fad9c8df2b5f7c5f4d24abc9fd7b832ae632359",
+   "source_key": "qwen3-0.6b_math-500_greedy",
+   "question_id": 238,
+   "reference_answer": "-4",
+   "boxed_answers": [
+    "-4",
+    "1",
+    "-5"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The values not in the domain are \\(-4, 1, -5\\).",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "9ae0d5a3890e80da6645ad610709d1f9ae7dc3c5da1086fc297d1690cbd6a044",
+   "source_key": "qwen3-0.6b_math-500_greedy",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2, 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "54ee9542cf8635f7bb28bae9d250583784f1fc140d39c0b037ad2c11235155fb",
+   "source_key": "qwen3-0.6b_math-500_minp0.1-t1.5",
+   "question_id": 238,
+   "reference_answer": "-4",
+   "boxed_answers": [
+    "-5",
+    "-4",
+    "-1",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The response concludes that the excluded values are -5, -4, -1, and 1.",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "170979f19b53092fc3adf2c050075da39d6ff764f8e81b8eaf53fa62fde80720",
+   "source_key": "qwen3-0.6b_math-500_minp0.1-t1.5",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2, 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "d2c816b3f9f6c73eb144226786aa8bb79f2fccc5fcee1b941a8bfa2eab99607f",
+   "source_key": "qwen3-0.6b_math-500_nocut-t0.6",
+   "question_id": 25,
+   "reference_answer": "1,-2",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2, 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "7f9237b6fc31d84fe2387ffb4bcd3d10cfbfb5fe0a6577d0d8b1a03696915285",
+   "source_key": "qwen3-0.6b_math-500_nocut-t0.6",
+   "question_id": 284,
+   "reference_answer": "3 \\pm 2 \\sqrt{2}",
+   "boxed_answers": [
+    "3 + 2\\sqrt{2}",
+    "3 - 2\\sqrt{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3 + 2√2, 3 − 2√2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "25922c8738ef56785dbf520c248c20d884425440a37b25695aebc0b3c3015de7",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t0.6",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3, 5, 7",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "1585b70708d4c5eda6f53931061c63af19fa7033be13fe0cc30738944909498b",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t0.6",
+   "question_id": 284,
+   "reference_answer": "3 \\pm 2 \\sqrt{2}",
+   "boxed_answers": [
+    "3 + 2\\sqrt{2}",
+    "3 - 2\\sqrt{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3 + 2√2, 3 − 2√2",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "66a21ec3e842f4319bff644b62d735a34e7b7d48765043883941fa77ead3785e",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t1.0",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3, 5, 7",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "1fc91f8247479aeb1a8925dd224f8e474e9dd12642fd359cd5dc66a9198f4bee",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t1.0",
+   "question_id": 238,
+   "reference_answer": "-4",
+   "boxed_answers": [
+    "-5",
+    "-4",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\{-5,-4,1\\}\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "a3d5853ef419901ee4777c1f20089c84d6e4b19c248353ab579b209b6b2d1b6b",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t1.0",
+   "question_id": 372,
+   "reference_answer": "90^\\circ",
+   "boxed_answers": [
+    "100^\\circ",
+    "100"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "100°",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "87d02f42b6f13f2daa50ff37728284839073ac8ad94726aa242e30dd52e7caae",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t1.0",
+   "question_id": 456,
+   "reference_answer": "-2,1",
+   "boxed_answers": [
+    "-2",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-2 and 1",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "4ab068d405519635ae63797ff19ab28b29a64899016aec0b4a8a3caa0b4f6a80",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t1.5",
+   "question_id": 36,
+   "reference_answer": "3, 5, 7",
+   "boxed_answers": [
+    "3",
+    "5",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "3, 5, and 7",
+   "equivalent": true,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged_final_text_multibox",
+   "new_is_correct": true
+  },
+  {
+   "id": "cb90aa2a7c6ded34f3c590964705661c749eb91c678a38603171c2845276b2bf",
+   "source_key": "qwen3-0.6b_math-500_topp0.95-t1.5",
+   "question_id": 288,
+   "reference_answer": "7",
+   "boxed_answers": [
+    "|\\vec{P}_2 - \\vec{P}_1| = a \\times \\|\\vec{d2}\\|",
+    "\\text{Distance between the lines} = a \\times (||||Others stable parameters. elegidUser_builtin_scalar on regiónಸ)"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  }
+ ]
+}

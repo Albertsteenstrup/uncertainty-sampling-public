@@ -1,0 +1,557 @@
+{
+ "protocol": "multibox_label_correction_v1",
+ "judge_protocol": "final_answer_judgment_v1",
+ "pinned_model": "openai/gpt-6-luna-20260922",
+ "rule": "wrong -> correct only when the judge finds one stated final answer equivalent to the reference; otherwise the v2 label stays",
+ "label_files": {
+  "logs/repeats-judge-20261118/qwen25/final-labels.json": "3ed3aea2eeb7fb8ddadb83bb30ef6afb5a5233cc0ef9e151245498733b2539c5"
+ },
+ "plan_sha256": "851ddbab9c71e09fb0bd5b63b765c26690562674bc57ccb14d85dad6974fdded",
+ "written_at": "2026-11-18T15:08:13.561150+00:00",
+ "counts": {
+  "kept_wrong": 30
+ },
+ "rows": [
+  {
+   "id": "b22cf8b269cc8d00183852681f2fd1620193513a76145b5f0985c89dfd82b7fb",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 114000,
+   "reference_answer": "-5",
+   "boxed_answers": [
+    "-1",
+    "5"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "233e434ae56b3d38d9cfa32378244e06300805f5fd5634fb399fa2454624cd73",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 138041,
+   "reference_answer": "\\frac{1}{3}",
+   "boxed_answers": [
+    "\\frac{645}{625}",
+    "\\frac{127}{1250}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{127}{1250}\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "e30519496eb3782b27ab7451eca49b6e8cec48ba65d205a0915af4971101d7a3",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 147024,
+   "reference_answer": "16",
+   "boxed_answers": [
+    "\\frac{2\\sqrt{2}}{2}",
+    "\\sqrt{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The minimum value is \\(\\sqrt{2}\\).",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "5a54820e10f60abcbae9991307989a348a95fc1f4ea46ffde15cce0de9d011f2",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 216028,
+   "reference_answer": "6",
+   "boxed_answers": [
+    "\\frac{56}{24}",
+    "\\frac{7}{3}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{7}{3}\\) Ink",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "c01eda8ec8e2b3fb8e119eb9a8dfbb0d49e1ca0db288fcfe09950050ab1cad2d",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 216055,
+   "reference_answer": "6",
+   "boxed_answers": [
+    "\\frac{392}{3}",
+    "130.67"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{392}{3}\\) Trinkets (approximately 130.67 Trinkets)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "64dbc3ea1fa9ff77d7f96987911d170b4eac1f74fc6429fb75815d455d8d8fdc",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 243000,
+   "reference_answer": "3",
+   "boxed_answers": [
+    "3",
+    "4"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "3 or 4 units",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "c9e1e217eaa6f1d0085f753207ffe8fd08ce075f38fa23de0ee5dfa8885b04fc",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 243036,
+   "reference_answer": "3",
+   "boxed_answers": [
+    "3",
+    "4"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "999332233037f46b13d3142ea9223496d87ef2eeacde6b8cf7f4648ae00c04bd",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 243037,
+   "reference_answer": "3",
+   "boxed_answers": [
+    "3",
+    "4"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "3 or 4",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "f6346771cd33330dcc5f15a95aec3ec9d3bf1e5546f9b4502ad214310ea762d1",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 243047,
+   "reference_answer": "3",
+   "boxed_answers": [
+    "3",
+    "4"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "The response concludes that the possible lengths are 3 and 4.",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "0b474cc28a6e7a99c15e052009baf7e0cd02115bd9bb269a57946a2d5c586072",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 264019,
+   "reference_answer": "1\\frac{4}{5}",
+   "boxed_answers": [
+    "5\\sqrt{2}",
+    "5 + \\frac{5\\sqrt{2}}{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(5\\sqrt{2}\\) (or \\(5+\\frac{5\\sqrt{2}}{2}\\))",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "f2f27059c7cb77ddfb20f59e6280f03fb8df54dbfc287a038cc976216134b8e4",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 290023,
+   "reference_answer": "4",
+   "boxed_answers": [
+    "4",
+    "3.5"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "r = 4 and r = 3.5",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "584dfeb50ad4239912c90ae6b7a5af748fc8b557dda797f5dadc4911d989302f",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 329002,
+   "reference_answer": "4",
+   "boxed_answers": [
+    "4",
+    "(0, 1) \\text{ and } (1, 1)"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "89450b64397506f35456233c9c2fe76054f851838bf5dfcc1b0dec7a3a6cf73f",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 342033,
+   "reference_answer": "2",
+   "boxed_answers": [
+    "2",
+    "3"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "2 or 3",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "d3abbb693fe339c07bac7593a143bfc14d473ccd613cc23789249570d641d837",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 342055,
+   "reference_answer": "2",
+   "boxed_answers": [
+    "6",
+    "7"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "6 or 7",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "a013d2e806630dde068f615d08b742e5a462efe3f8ab8dc85995c6756b43fe66",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 361032,
+   "reference_answer": "16 \\sqrt{3}",
+   "boxed_answers": [
+    "2h",
+    "2"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "2",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "6fb909cd93cc4485904ca8fc983da0a1254ec6819f48656c6a253c634eb81daf",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 361047,
+   "reference_answer": "16 \\sqrt{3}",
+   "boxed_answers": [
+    "2a\\sqrt{2}",
+    "4"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "4",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "33834e346607dd85cf2113de87dd63ec0ad0ecc7ef6d7286f3a0894d879e08ba",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 390035,
+   "reference_answer": "12",
+   "boxed_answers": [
+    "\\frac{\\sqrt{11}}{4}",
+    "15"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "15",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "6e15684fe285482e881b0240a6bc6c33b2b20f20a881625c269f9e008bc086c0",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 393047,
+   "reference_answer": "\\frac 34",
+   "boxed_answers": [
+    "\\frac{200}{150}",
+    "\\frac{4}{3}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The ratio is \\(\\frac{4}{3}\\).",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "6c98c6864a210acea652c081d73bf55b24ec7b335115cc047743d2e945f7f2ea",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 427026,
+   "reference_answer": "29",
+   "boxed_answers": [
+    "0.29",
+    "153"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "9210340c488049543e354bf27d2c0dd7046652f41fd004e3ce3fdd2b0ce8782b",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451000,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{15975}{10000}",
+    "\\frac{51}{32}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{51}{32}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "ddb10b08ba33f26bab143b2693e9d6e1a77e912539a291d512fc03e89931e97c",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451002,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{5325}{1000}",
+    "\\frac{213}{40}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{213}{40}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "d7e249be60a5922f8173644388f1cfa9d22bff80a86d426ea9c905232cddfaff",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451019,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{5325}{1000}",
+    "\\frac{213}{40}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{213}{40}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "7a28d7a51496b6a940e8b2709b306d41d62047852d6eb248813cb72ce67c6055",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451021,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{47925}{10000}",
+    "\\frac{47925 \\div 5}{10000 \\div 5} = \\frac{9585}{2000}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{9585}{2000}\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "ab654a572845201b2fa95369d1cea9187b7b98b3581ffde7cec42db0f56645d9",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451029,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{15975}{10000}",
+    "\\frac{637}{400}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{637}{400}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "88aa07e45bb2e3e4909acc04714e9b3054342950c3c62995e85ede081cfe3c0e",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451038,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{1500}{1000} + \\frac{975}{1000} = \\frac{2475}{1000}",
+    "\\frac{123}{60}",
+    "\\frac{41}{20}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{123}{60}\\) or \\(\\frac{41}{20}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "d26505b84da8db0f0eb220af16a6d3fcb3b37dbe1c0b484b1884f8f13994af46",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451040,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{15975}{1000}",
+    "\\frac{637}{40}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{637}{40}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "b8a5875a98570cdf0f4a989a8224522c4f324d08b9270e6eda8ae3a6ffb6bdee",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451044,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{15975}{10000}",
+    "\\frac{637}{400}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\frac{637}{400}\\) inches",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "171a7b557447adeef9dae47771e4b0b9dc93659fe0f677fc3bce5a85ab6dc377",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 451052,
+   "reference_answer": "\\frac{639}{40}",
+   "boxed_answers": [
+    "\\frac{15975}{10000}",
+    "\\frac{637}{400}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\frac{637}{400}",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "72c680ff1c8d0ade161f9617642f89577b0e6d09dead63d47c94bff875e55933",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 462033,
+   "reference_answer": "59",
+   "boxed_answers": [
+    "126.69",
+    "0.69"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "$0.69 left",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "713ecaa74809be5e6c363970374d7c5db97ea5a9819bc888b4eeb8672f000dcb",
+   "source_key": "qwen2.5-0.5b_math-500_repeats-topp0.95-t0.6",
+   "question_id": 478014,
+   "reference_answer": "\\frac{2}{1005}",
+   "boxed_answers": [
+    "1 + i - 1 + i - i - 1 + i - i",
+    "1"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "1",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  }
+ ]
+}
