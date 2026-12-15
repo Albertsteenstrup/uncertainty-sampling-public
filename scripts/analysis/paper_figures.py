@@ -420,35 +420,33 @@ def rq2():
     draw_pr("lr", pg, "fig-rq2-pr.pdf")
     draw_pr("gb", gpg, "fig-rq2-pr-gb.pdf")
 
-    mark = {"as well or better": "$^{+}$", "inconclusive": "", "worse": "$^{-}$", "not estimable": ""}
     feats = pd.read_csv(F / "feature-maps-20261118/per-response-features.csv").drop_duplicates()
     counts = feats[feats.question_id < 500].groupby(["model", "dataset", "setting", "correct"]).size().to_dict()
-    gb_res = res[(res.method == "gb") & (res.cutoff == "full") & (res.traces == "all")]
     gbfull = bv[(bv.classifier == "gb") & (bv.cutoff == "full") & bv.difference.notna()]
 
-    def write_auroc_table(res_df, full_df, base_df, out_name):
-        tbl = ["\\begin{tabular}{ll" + "c" * 6 + "}", "\\toprule",
-               "& & greedy & T 0.6 & T 0.6 & T 1.0 & T 1.5 & T 1.5 \\\\",
-               "Model & Benchmark & & top-$p$ & none & top-$p$ & min-$p$ & top-$p$ \\\\", "\\midrule"]
-        for m in MODELS:
-            for d in DATASETS:
-                cells = []
-                for st in BY_NUMBER:
-                    r = res_df[(res_df.model == m) & (res_df.dataset == d) & (res_df.setting == st)]
-                    if not len(r) or not bool(r.estimable.iloc[0]):
-                        c = counts.get((m, d, st, 1), 0), counts.get((m, d, st, 0), 0)
-                        cells.append(f"{{\\scriptsize {c[0]}/{c[1]}}}")
-                        continue
-                    v = full_df[(full_df.model == m) & (full_df.dataset == d) & (full_df.setting == st)]
-                    b = base_df[(base_df.model == m) & (base_df.dataset == d) & (base_df.setting == st)]
-                    circ = "$^{\\circ}$" if len(b) and bool((b.auroc_baseline >= b.auroc_classifier).any()) else ""
-                    cells.append(f"{r.auroc_mean.iloc[0]:.2f}{mark[v.v90.iloc[0]] if len(v) else ''}{circ}".replace("}$$^{", ""))
-                tbl.append(f"{MLAB[m]} & {DLAB[d]} & " + " & ".join(cells) + " \\\\")
-        tbl += ["\\bottomrule", "\\end{tabular}"]
-        (OUT / out_name).write_text("\n".join(tbl) + "\n")
-
-    write_auroc_table(lr, full, bfull, "tab-rq2-auroc.tex")
-    write_auroc_table(gb_res, gfull, gbfull, "tab-rq2-gb-auroc.tex")
+    hdr = {"greedy": "Greedy", "topp0.95-t0.6": "T 0.6, top-$p$", "nocut-t0.6": "T 0.6, none",
+           "topp0.95-t1.0": "T 1.0, top-$p$", "minp0.1-t1.5": "T 1.5, min-$p$", "topp0.95-t1.5": "T 1.5, top-$p$"}
+    tbl = ["\\begin{tabular}{ll" + "@{\\hspace{9pt}}cc" * 6 + "}", "\\toprule",
+           "& & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{hdr[st]}}}" for st in BY_NUMBER) + " \\\\",
+           "".join(f"\\cmidrule(lr){{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(6)),
+           "Model & Benchmark & " + " & ".join(["LR & Base"] * 6) + " \\\\", "\\midrule"]
+    for m in MODELS:
+        for d in DATASETS:
+            cells = []
+            for st in BY_NUMBER:
+                b = bfull[(bfull.model == m) & (bfull.dataset == d) & (bfull.setting == st)]
+                if not len(b):
+                    c = counts.get((m, d, st, 1), 0), counts.get((m, d, st, 0), 0)
+                    cells.append(f"\\multicolumn{{2}}{{c}}{{\\scriptsize {c[0]}/{c[1]}}}")
+                    continue
+                lv = round(float(b.auroc_classifier.iloc[0]), 3)
+                bv_max = round(float(b.auroc_baseline.max()), 3)
+                hi = max(lv, bv_max)
+                cells.append((f"\\textbf{{{lv:.3f}}}" if lv == hi else f"{lv:.3f}") + " & " +
+                             (f"\\textbf{{{bv_max:.3f}}}" if bv_max == hi else f"{bv_max:.3f}"))
+            tbl.append(f"{MLAB[m]} & {DLAB[d]} & " + " & ".join(cells) + " \\\\")
+    tbl += ["\\bottomrule", "\\end{tabular}"]
+    (OUT / "tab-rq2-auroc.tex").write_text("\n".join(tbl) + "\n")
 
     lines = ["\\begin{tabular}{ll@{\\hspace{8pt}}cccc@{\\hspace{12pt}}cccc}", "\\toprule",
              " & & \\multicolumn{4}{c}{Greedy} & \\multicolumn{4}{c}{T 0.6, top-$p$} \\\\",

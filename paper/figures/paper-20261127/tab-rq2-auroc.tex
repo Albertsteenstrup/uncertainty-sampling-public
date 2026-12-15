@@ -1,17 +1,18 @@
-\begin{tabular}{llcccccc}
+\begin{tabular}{ll@{\hspace{9pt}}cc@{\hspace{9pt}}cc@{\hspace{9pt}}cc@{\hspace{9pt}}cc@{\hspace{9pt}}cc@{\hspace{9pt}}cc}
 \toprule
-& & greedy & T 0.6 & T 0.6 & T 1.0 & T 1.5 & T 1.5 \\
-Model & Benchmark & & top-$p$ & none & top-$p$ & min-$p$ & top-$p$ \\
+& & \multicolumn{2}{c}{Greedy} & \multicolumn{2}{c}{T 0.6, top-$p$} & \multicolumn{2}{c}{T 0.6, none} & \multicolumn{2}{c}{T 1.0, top-$p$} & \multicolumn{2}{c}{T 1.5, min-$p$} & \multicolumn{2}{c}{T 1.5, top-$p$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Model & Benchmark & LR & Base & LR & Base & LR & Base & LR & Base & LR & Base & LR & Base \\
 \midrule
-Llama-3.2 & GSM8K & 0.80 & 0.78 & 0.81$^{+}$ & 0.79$^{\circ}$ & 0.82$^{+\circ}$ & {\scriptsize 10/2} \\
-Llama-3.2 & MATH-500 & 0.80 & 0.82$^{+}$ & 0.80$^{\circ}$ & 0.78 & 0.76$^{\circ}$ & {\scriptsize 4/2} \\
-Qwen-2.5 & GSM8K & 0.81$^{\circ}$ & 0.80$^{+\circ}$ & 0.80$^{+\circ}$ & 0.83$^{+}$ & 0.79$^{\circ}$ & 0.78 \\
-Qwen-2.5 & MATH-500 & 0.80$^{\circ}$ & 0.75$^{\circ}$ & 0.77$^{\circ}$ & 0.76$^{\circ}$ & 0.74$^{\circ}$ & 0.83$^{\circ}$ \\
-Qwen-3 & GSM8K & 0.76 & 0.72$^{\circ}$ & 0.79$^{\circ}$ & 0.75$^{\circ}$ & 0.62 & 0.78$^{\circ}$ \\
-Qwen-3 & MATH-500 & 0.64$^{\circ}$ & 0.66$^{\circ}$ & 0.74$^{+}$ & 0.69 & 0.64$^{\circ}$ & 0.83$^{+\circ}$ \\
-DeepSeek-R1 & GSM8K & 0.77$^{\circ}$ & 0.82$^{+}$ & 0.84$^{+}$ & 0.79$^{+\circ}$ & 0.81$^{+}$ & {\scriptsize 13/2} \\
-DeepSeek-R1 & MATH-500 & 0.73$^{\circ}$ & 0.70$^{\circ}$ & 0.68$^{\circ}$ & 0.78$^{\circ}$ & 0.82 & {\scriptsize 40/3} \\
-Granite-4.2 & GSM8K & 0.62$^{\circ}$ & 0.61$^{\circ}$ & 0.71$^{\circ}$ & 0.70 & 0.68 & {\scriptsize 297/3} \\
-Granite-4.2 & MATH-500 & {\scriptsize 328/0} & {\scriptsize 345/0} & {\scriptsize 347/0} & {\scriptsize 333/0} & {\scriptsize 317/1} & {\scriptsize 217/1} \\
+Llama-3.2 & GSM8K & \textbf{0.797} & 0.751 & \textbf{0.782} & 0.732 & \textbf{0.816} & 0.771 & 0.791 & \textbf{0.794} & 0.807 & \textbf{0.808} & \multicolumn{2}{c}{\scriptsize 10/2} \\
+Llama-3.2 & MATH-500 & \textbf{0.793} & 0.724 & \textbf{0.817} & 0.780 & 0.795 & \textbf{0.799} & \textbf{0.780} & 0.752 & 0.754 & \textbf{0.788} & \multicolumn{2}{c}{\scriptsize 4/2} \\
+Qwen-2.5 & GSM8K & 0.805 & \textbf{0.836} & 0.798 & \textbf{0.817} & 0.799 & \textbf{0.804} & \textbf{0.832} & 0.821 & 0.789 & \textbf{0.796} & \textbf{0.794} & 0.791 \\
+Qwen-2.5 & MATH-500 & 0.797 & \textbf{0.827} & 0.755 & \textbf{0.783} & 0.769 & \textbf{0.820} & 0.750 & \textbf{0.807} & 0.738 & \textbf{0.816} & 0.783 & \textbf{0.903} \\
+Qwen-3 & GSM8K & \textbf{0.757} & 0.747 & 0.711 & \textbf{0.769} & 0.777 & \textbf{0.796} & 0.745 & \textbf{0.779} & \textbf{0.624} & 0.623 & 0.769 & \textbf{0.796} \\
+Qwen-3 & MATH-500 & 0.643 & \textbf{0.725} & 0.663 & \textbf{0.707} & \textbf{0.735} & 0.719 & \textbf{0.698} & 0.662 & 0.607 & \textbf{0.787} & 0.827 & \textbf{0.857} \\
+DeepSeek-R1 & GSM8K & 0.770 & \textbf{0.804} & \textbf{0.816} & 0.797 & \textbf{0.841} & 0.799 & 0.790 & \textbf{0.795} & \textbf{0.810} & 0.802 & \multicolumn{2}{c}{\scriptsize 13/2} \\
+DeepSeek-R1 & MATH-500 & 0.734 & \textbf{0.758} & 0.690 & \textbf{0.719} & 0.673 & \textbf{0.751} & 0.747 & \textbf{0.805} & \textbf{0.809} & 0.753 & \multicolumn{2}{c}{\scriptsize 40/3} \\
+Granite-4.2 & GSM8K & 0.591 & \textbf{0.632} & 0.660 & \textbf{0.770} & 0.702 & \textbf{0.812} & \textbf{0.696} & 0.667 & \textbf{0.645} & 0.572 & \multicolumn{2}{c}{\scriptsize 297/3} \\
+Granite-4.2 & MATH-500 & \multicolumn{2}{c}{\scriptsize 328/0} & \multicolumn{2}{c}{\scriptsize 345/0} & \multicolumn{2}{c}{\scriptsize 347/0} & \multicolumn{2}{c}{\scriptsize 333/0} & \multicolumn{2}{c}{\scriptsize 317/1} & \multicolumn{2}{c}{\scriptsize 217/1} \\
 \bottomrule
 \end{tabular}

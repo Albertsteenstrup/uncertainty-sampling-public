@@ -648,10 +648,10 @@ With 500 questions per benchmark, all 40 estimable AUROC comparisons of logistic
 Figure~\ref{fig:rq2_sensitivity} (left) shows how the verdicts vary across interval widths (80\%, 90\%, 95\%) in a shared-question bootstrap, alongside gradient boosting and the 300-token cut-off.
 To estimate the average effect after inspecting the per-setting intervals, we averaged the 40 sampling-minus-greedy differences within each of 10,000 question resamples; for all three measures, the pooled 90\% interval lies wholly above $-0.05$ (Figure~\ref{fig:rq2_sensitivity}, right).
 
-\paragraph{Precision-recall gain and full logistic regression table.}
+\paragraph{Precision-recall gain and all-setting AUROC table.}
 Figure~\ref{fig:rq2_pr} mirrors Figure~\ref{fig:rq2_verdicts} using precision-recall gain with incorrect traces as the positive class, showing that intervals stay near or above the $-0.05$ margin up to temperature 1.0 and drop clearly below it only at temperature 1.5 (red-filled markers for Qwen-3 on GSM8K and Qwen-2.5 on MATH-500 under min-$p$; the grey band marks the third full-trace drop, Qwen-2.5 on GSM8K under top-$p$ with correct traces positive).
 On GSM8K (Figure~\ref{fig:rq2_pr}, right), early precision-recall gain tracks the greedy curve closely at temperatures 0.6 and 1.0 and trails it under min-$p$ at temperature 1.5; the 300-token verdict bars in Figure~\ref{fig:rq2_sensitivity} (left) likewise show 0 worse verdicts by AUROC and 3 by precision-recall gain (including Qwen-2.5 on MATH-500 at temperature 1.0).
-Table~\ref{tab:rq2_auroc} lists the full-trace AUROC of logistic regression across all 60 combinations of model, benchmark and setting, marking where it is ``as well or better'' than greedy decoding ($^{+}$), where Self-Certainty or DeepConf scores at least as high ($^{\circ}$, 31 of 49 estimable cells), and the correct and incorrect counts of the 11 non-estimable cells.
+Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six settings, comparing the full-trace AUROC of logistic regression directly against the higher of Self-Certainty and DeepConf (with the training-free baseline scoring higher in 31 of 49 estimable cells) and reporting the correct and incorrect counts of the 11 non-estimable cells.
 
 \begin{figure*}[t]
 \centering
@@ -669,9 +669,10 @@ Table~\ref{tab:rq2_auroc} lists the full-trace AUROC of logistic regression acro
 
 \begin{table*}[t]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
 \input{\figdir/tab-rq2-auroc}
-\caption{AUROC of logistic regression on the full trace across all six settings, mean over five folds (T: temperature; Table~\ref{tab:rq2_baselines} pools all five folds, so values differ slightly). $^{+}$: ``as well or better'' than greedy decoding. $^{\circ}$: Self-Certainty or DeepConf scores at least as high. Where the AUROC is not estimable, the entry gives the numbers of correct and incorrect traces (for example 10/2).}
+\caption{Full-trace AUROC of logistic regression (LR) alongside the higher of Self-Certainty and DeepConf (Base) across all six settings, pooled over the five folds (T: temperature). Bold marks the higher of the two in each estimable cell (Base is higher in 31 of 49). Where AUROC is not estimable, the entry gives the numbers of correct and incorrect completed traces (for example 10/2).}
 \label{tab:rq2_auroc}
 \end{table*}
 
