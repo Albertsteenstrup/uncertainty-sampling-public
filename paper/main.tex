@@ -624,11 +624,12 @@ We added this decomposition after observing the RQ1 results; it covers $\UC$ onl
 \end{figure*}
 
 \paragraph{Controlling for question mix in RQ1.}
-Because correct greedy traces and correct sampled traces come from partly different subsets of the 500 questions, an across-question shift could partly reflect which questions finish correctly.
-Using the 64 repeated samples with top-$p$ at temperature 0.6 (Section~\ref{sec:method_rq3}), we compare each question's greedy trace only with same-correctness samples of that same question (for every question with at least 5 such samples).
-For each question, we compute the percentage of compared samples whose feature value exceeds the greedy trace (counting ties as half); under no shift this averages 50\%, and a 95\% bootstrap interval (2,000 resamples of the questions) wholly above or below 50\% marks a detectable shift.
-As shown in Figure~\ref{fig:rq1_within}, most samples exceed the greedy trace on entropy (right of 50\%) and fall below it on early and middle epistemic uncertainty (left of 50\%).
-The median within-question shift matches RQ1's direction for all 15 features on correct traces and 14 of 15 on incorrect traces, confirming at temperature 0.6 that the RQ1 shifts come from sampling rather than from a different mix of questions.
+In RQ1, greedy and sampled traces of the same correctness can come from partly different subsets of the 500 questions, so an across-question shift could partly reflect which questions finish correctly.
+To control for the question, we use the 64 repeated samples at temperature 0.6 with top-$p$ (Section~\ref{sec:method_rq3}) and compare each question's greedy trace only against samples of the same question with the same correctness, whenever at least 5 such samples exist.
+For each question, we compute the share of those samples whose feature value exceeds the greedy trace, counting ties as half.
+Under no shift this share averages 50\%; we mark a shift as detectable when a 95\% question-bootstrap interval (2,000 resamples) excludes 50\%.
+In Figure~\ref{fig:rq1_within}, most samples exceed the greedy trace on entropy and fall below it on early and middle epistemic uncertainty.
+Across models and benchmarks, the median within-question shift matches RQ1's direction on all 15 features for correct traces and 14 of 15 for incorrect traces, confirming at temperature 0.6 that sampling shifts the profile of the same question rather than merely changing the mix of questions.
 
 \begin{figure}[t]
 \centering
