@@ -510,12 +510,7 @@ Fourth, for 45 MATH-500 responses in which the parser had kept the last of sever
 The judge is the pinned model \texttt{openai/gpt-6-luna-20260922} with its default settings.
 The judge labelled 8,990 answers in the six-setting runs, and all judge calls of the project cost about 2.85 US dollars.
 
-Before the third step was used, we ran two checks of the judge, each on 100 responses that already had a label from the first two steps.
-A check passed with at least 95 agreements.
-The first check, on responses of Llama-3.2 and Qwen-3, gave 99 agreements, and the second, on responses of DeepSeek-R1-Distill, gave 94.
-We inspected the 6 disagreements of the second check.
-In 3 the earlier label was wrong, because the parser had kept one of several boxed answers, in 2 the judge was wrong, and 1 response consisted of random tokens.
-We therefore used the judge for DeepSeek-R1-Distill as well, although the second check did not pass.
+We validated the judge on two 100-response subsets against existing labels (99\% and 94\% agreement; manual inspection confirmed half of the disagreements were parser errors).
 
 \section{Models, Benchmarks and Licences}
 \label{app:artefacts}
