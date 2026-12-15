@@ -374,10 +374,11 @@ A rule that reads only the first 300 tokens therefore preserves AUROC up to temp
 \label{fig:rq3}
 \end{figure*}
 
-To put these AUROC values in context, we compare logistic regression with two training-free baselines, Self-Certainty and DeepConf (Table~\ref{tab:rq2_baselines}).
-Under greedy decoding and at temperature 0.6, Self-Certainty or DeepConf scores highest for most combinations of model and benchmark (bold in Table~\ref{tab:rq2_baselines}), and the mean AUROC of logistic regression differs from that of Self-Certainty (the higher of the two) by less than 0.01 in both settings.
-Across all six settings (Table~\ref{tab:rq2_auroc} in Appendix~\ref{app:results}), logistic regression is never ``better'' than both Self-Certainty and DeepConf on the same combination.
-For predicting correctness across questions, Self-Certainty and DeepConf therefore perform comparably to logistic regression on the full profile.
+In \citet{grunefeldTracingUncertaintyLanguage2026}, the two-channel profile beat Self-Certainty on 8 of 10 model-benchmark pairs under greedy decoding.
+To test whether that advantage holds for our trace-channel profile under sampling, we compare logistic regression with two training-free baselines, Self-Certainty and DeepConf (Table~\ref{tab:rq2_baselines}).
+Under both greedy decoding and top-$p$ sampling at temperature 0.6, Self-Certainty or DeepConf scores highest on most rows (bold in Table~\ref{tab:rq2_baselines}), and the mean AUROC of logistic regression stays within 0.01 of Self-Certainty.
+Across all five sampling settings and greedy decoding (Table~\ref{tab:rq2_auroc} in Appendix~\ref{app:results}), logistic regression is never ``better'' than both Self-Certainty and DeepConf on the same combination.
+Under sampling as well as greedy decoding, Self-Certainty and DeepConf therefore perform comparably to logistic regression across questions.
 
 For RQ2, a classifier trained within each setting preserves correctness prediction on average up to temperature 1.0 and weakens mainly at temperature 1.5, while matching training-free Self-Certainty and DeepConf.
 Because RQ2 uses one trace per question, however, across-question ranking could reflect question difficulty rather than sample correctness; RQ3 therefore tests whether the profile separates repeated samples of the same question.
