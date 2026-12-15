@@ -626,15 +626,15 @@ We added this decomposition after observing the RQ1 results; it covers $\UC$ onl
 \paragraph{Controlling for question mix in RQ1.}
 In RQ1, greedy and sampled traces of the same correctness can come from partly different subsets of the 500 questions, so an across-question shift could partly reflect which questions finish correctly.
 To control for the question, we use the 64 repeated samples at temperature 0.6 with top-$p$ (Section~\ref{sec:method_rq3}) and compare each question's greedy trace only against samples of the same question with the same correctness, whenever at least 5 such samples exist.
-For each question, we compute the share of those samples whose feature value exceeds the greedy trace, counting ties as half.
-Under no shift this share averages 50\%; we mark a shift as detectable when a 95\% question-bootstrap interval (2,000 resamples) excludes 50\%.
+For each question, we compute the net percentage of those samples above minus below the greedy trace (ties contribute zero).
+Under no shift this difference averages 0; we mark a shift as detectable when a 95\% question-bootstrap interval (2,000 resamples) excludes 0.
 In Figure~\ref{fig:rq1_within}, most samples exceed the greedy trace on entropy and fall below it on early and middle epistemic uncertainty.
 Across models and benchmarks, the median within-question shift matches RQ1's direction on all 15 features for correct traces and 14 of 15 for incorrect traces, confirming at temperature 0.6 that sampling shifts the profile of the same question rather than merely changing the mix of questions.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{\figdir/fig-rq1-within.pdf}
-\caption{Within-question shift control for RQ1 (top-$p$ at temperature 0.6, 64 samples per question). Mean share of same-correctness samples of a question whose feature value exceeds the greedy trace (\%), with correct traces in the upper and incorrect traces in the lower half of each row (filled: GSM8K, hollow: MATH-500). Above 50\%, sampling raises the feature; faded markers have a 95\% interval that includes 50\%. The RQ1 column marks whether the median within-question shift matches RQ1's direction ($\checkmark$) or not ($\times$).}
+\caption{Within-question shift control for RQ1 (top-$p$ at temperature 0.6, 64 samples per question). Mean net percentage of same-correctness samples of a question above minus below the greedy trace, with correct traces in the upper and incorrect traces in the lower half of each row (filled: GSM8K, hollow: MATH-500). Above 0, sampling raises the feature; faded markers have a 95\% interval that includes 0. The RQ1 column marks whether the median within-question shift matches RQ1's direction ($\checkmark$) or not ($\times$).}
 \label{fig:rq1_within}
 \end{figure}
 

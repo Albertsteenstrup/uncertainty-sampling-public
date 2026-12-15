@@ -528,11 +528,11 @@ def shift_rows(ax, rows, G):
         ax.axhspan(i + 0.02, i + 0.48, color="#ebebeb", lw=0, zorder=0)
         if i < len(rows) - 1 and i not in (4, 9):
             ax.axhline(i + 0.5, color="#d8d8d8", lw=0.4, zorder=0)
-    ax.axvline(84, color="#cccccc", lw=0.5, zorder=1)
+    ax.axvline(65, color="#cccccc", lw=0.5, zorder=1)
     for i, (m, f) in enumerate(rows):
         sub = G[(G.measure == m) & (G.feature == f)]
         for r in sub.to_dict("records"):
-            v = 100.0 - r["mean_percentile"]
+            v = 100.0 - 2.0 * r["mean_percentile"]
             if not np.isfinite(v):
                 continue
             ax.plot(v, i + SHIFT_POS[(r["class"], r["dataset"])], MMARK[r["model"]], ms=2.4, color=MCOL[r["model"]],
@@ -542,18 +542,18 @@ def shift_rows(ax, rows, G):
             est = sub[(sub["class"] == cls) & (sub.verdict != "not estimable")]
             if len(est):
                 same = ((50 - est.mean_percentile.median()) * est.rq1_d.median()) > 0
-                ax.text(92, i + yoff, r"$\checkmark$" if same else r"$\times$",
+                ax.text(77, i + yoff, r"$\checkmark$" if same else r"$\times$",
                         fontsize=5.4, color="#2f7d3c" if same else "#b22222", ha="center", va="center", zorder=3)
     for y, lab in ((-0.24, "correct"), (0.24, "incorrect")):
-        ax.text(2, y, lab, fontsize=4.6, color="#555555", va="center", ha="left")
+        ax.text(-62, y, lab, fontsize=4.6, color="#555555", va="center", ha="left")
     for k in (4.5, 9.5):
         ax.axhline(k, color="black", lw=0.5)
     ax.set_ylim(14.6, -0.6)
     ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0, 100)
-    ax.set_xticks([0, 25, 50, 75, 92])
-    ax.set_xticklabels(["0", "25", "50", "75", "RQ1"])
-    ax.set_xlabel("samples above greedy (%)")
+    ax.set_xlim(-65, 89)
+    ax.set_xticks([-50, -25, 0, 25, 50, 77])
+    ax.set_xticklabels([r"$-50$", r"$-25$", "0", "+25", "+50", "RQ1"])
+    ax.set_xlabel("samples above minus below greedy (%)")
 
 
 RQ3W = F / "rq3-within-20261212"
@@ -678,7 +678,7 @@ def rq3():
 
     fig, ax = plt.subplots(figsize=(3.15, 3.05))
     shift_rows(ax, rows, G)
-    ax.axvline(50, color="black", lw=0.5)
+    ax.axvline(0, color="black", lw=0.5)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([PLAB[f] for _, f in rows])
     for k, m in enumerate(MEASURES):
