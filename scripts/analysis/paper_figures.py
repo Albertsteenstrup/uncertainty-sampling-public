@@ -424,29 +424,49 @@ def rq2():
     counts = feats[feats.question_id < 500].groupby(["model", "dataset", "setting", "correct"]).size().to_dict()
     gbfull = bv[(bv.classifier == "gb") & (bv.cutoff == "full") & bv.difference.notna()]
 
-    hdr = {"greedy": "Greedy", "topp0.95-t0.6": "T 0.6, top-$p$", "nocut-t0.6": "T 0.6, none",
-           "topp0.95-t1.0": "T 1.0, top-$p$", "minp0.1-t1.5": "T 1.5, min-$p$", "topp0.95-t1.5": "T 1.5, top-$p$"}
-    tbl = ["\\begin{tabular}{ll" + "@{\\hspace{9pt}}cc" * 6 + "}", "\\toprule",
-           "& & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{hdr[st]}}}" for st in BY_NUMBER) + " \\\\",
-           "".join(f"\\cmidrule(lr){{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(6)),
-           "Model & Benchmark & " + " & ".join(["LR & Base"] * 6) + " \\\\", "\\midrule"]
-    for m in MODELS:
-        for d in DATASETS:
+    shdr1 = ["", "T 0.6", "T 0.6", "T 1.0", "T 1.5", "T 1.5"]
+    shdr2 = ["greedy", "top-$p$", "none", "top-$p$", "min-$p$", "top-$p$"]
+
+    def fmt_pair(lv, bvm):
+        a, b = round(lv, 2), round(bvm, 2)
+        hi = max(a, b)
+        sa, sb = f"{a:.2f}"[1:], f"{b:.2f}"[1:]
+        return (f"\\textbf{{{sa}}}" if a == hi else sa) + "/" + (f"\\textbf{{{sb}}}" if b == hi else sb)
+
+    def make_bench_table(d, title, n_mean):
+        lines = [
+            "\\begin{tabular}{@{}lcccccc@{}}",
+            "\\toprule",
+            f" & \\multicolumn{{6}}{{c}}{{\\textbf{{{title}}} (LR / Base)}} \\\\",
+            "\\cmidrule(lr){2-7}",
+            " & " + " & ".join(shdr1) + " \\\\",
+            "Model & " + " & ".join(shdr2) + " \\\\",
+            "\\midrule",
+        ]
+        for m in MODELS:
             cells = []
             for st in BY_NUMBER:
                 b = bfull[(bfull.model == m) & (bfull.dataset == d) & (bfull.setting == st)]
                 if not len(b):
                     c = counts.get((m, d, st, 1), 0), counts.get((m, d, st, 0), 0)
-                    cells.append(f"\\multicolumn{{2}}{{c}}{{\\scriptsize {c[0]}/{c[1]}}}")
+                    cells.append(f"{c[0]}/{c[1]}")
                     continue
-                lv = round(float(b.auroc_classifier.iloc[0]), 3)
-                bv_max = round(float(b.auroc_baseline.max()), 3)
-                hi = max(lv, bv_max)
-                cells.append((f"\\textbf{{{lv:.3f}}}" if lv == hi else f"{lv:.3f}") + " & " +
-                             (f"\\textbf{{{bv_max:.3f}}}" if bv_max == hi else f"{bv_max:.3f}"))
-            tbl.append(f"{MLAB[m]} & {DLAB[d]} & " + " & ".join(cells) + " \\\\")
-    tbl += ["\\bottomrule", "\\end{tabular}"]
-    (OUT / "tab-rq2-auroc.tex").write_text("\n".join(tbl) + "\n")
+                cells.append(fmt_pair(float(b.auroc_classifier.iloc[0]), float(b.auroc_baseline.max())))
+            lines.append(f"{MLAB[m]} & " + " & ".join(cells) + " \\\\")
+        mcells = []
+        for st in BY_NUMBER:
+            if st == "topp0.95-t1.5":
+                mcells.append("--")
+                continue
+            g = bfull[(bfull.dataset == d) & (bfull.setting == st)]
+            lvs = [float(x.auroc_classifier.iloc[0]) for _, x in g.groupby("model")]
+            bvs = [float(x.auroc_baseline.max()) for _, x in g.groupby("model")]
+            mcells.append(fmt_pair(sum(lvs) / len(lvs), sum(bvs) / len(bvs)))
+        lines += ["\\midrule", f"Mean ({n_mean}) & " + " & ".join(mcells) + " \\\\", "\\bottomrule", "\\end{tabular}"]
+        return "\n".join(lines)
+
+    tbl = make_bench_table("gsm8k", "GSM8K", 5) + "\n\\hfill\n" + make_bench_table("math-500", "MATH-500", 4)
+    (OUT / "tab-rq2-auroc.tex").write_text(tbl + "\n")
 
     lines = ["\\begin{tabular}{ll@{\\hspace{8pt}}cccc@{\\hspace{12pt}}cccc}", "\\toprule",
              " & & \\multicolumn{4}{c}{Greedy} & \\multicolumn{4}{c}{T 0.6, top-$p$} \\\\",

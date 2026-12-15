@@ -670,9 +670,9 @@ Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six s
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{1.7pt}
 \input{\figdir/tab-rq2-auroc}
-\caption{Full-trace AUROC of logistic regression (LR) alongside the higher of Self-Certainty and DeepConf (Base) across all six settings, pooled over the five folds (T: temperature). Bold marks the higher of the two in each estimable cell (Base is higher in 31 of 49). Where AUROC is not estimable, the entry gives the numbers of correct and incorrect completed traces (for example 10/2).}
+\caption{Full-trace AUROC of logistic regression (LR) alongside the higher of Self-Certainty and DeepConf (Base) across all six settings, pooled over the five folds, shown as LR/Base without leading zeros (T: temperature). Bold marks the higher value in each cell (or both on a two-decimal tie; before rounding, Base is higher in 31 of 49 estimable cells). Mean averages the 5 estimable models on GSM8K and the 4 on MATH-500 (omitted for T 1.5, top-$p$, where only 2 models are estimable), with Base averaging each cell's higher baseline. Non-estimable cells give the numbers of correct and incorrect completed traces (for example 10/2).}
 \label{tab:rq2_auroc}
 \end{table*}
 
