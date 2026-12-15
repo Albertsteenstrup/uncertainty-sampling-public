@@ -183,7 +183,7 @@ To interpret RQ1, we separate two effects of sampling.
 Sampling moves the trace into other states, which can change all three types, and it can draw tokens other than the most likely one.
 Entropy $\UD$ sums over the whole vocabulary, so only the move into other states affects it.
 At a fixed state, drawing a token other than the most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma$ measures how strongly the parameters move the logits in the direction that changes the drawn token's probability.
-At a fixed state, low $\UC$ therefore forces $\UE$ to be small as well, whereas across states $\UE$ and $\UC$ still differ because $\gamma$ varies from token to token (Appendix~\ref{app:correlation}).
+At a fixed state, $\gamma$ cannot exceed the largest singular value of the logit Jacobian, so low $\UC$ forces $\UE$ to be small as well, whereas across states $\UE$ and $\UC$ still differ because $\gamma$ varies from token to token (Appendix~\ref{app:correlation}).
 
 \subsection{Uncertainty Trace Profile}
 \label{sec:profile}
