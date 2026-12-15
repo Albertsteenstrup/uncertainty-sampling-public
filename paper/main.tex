@@ -777,7 +777,7 @@ and therefore
 \end{proposition}
 \begin{proof}
 \emph{Gradient.}
-The gradient of $\log p(y)$ with respect to the logits is $e_y - p$, so the chain rule gives
+Since $\log p(y) = z_y - \log \sum_{v \in V} e^{z_v}$, differentiating with respect to $z$ gives $\nabla_z \log p(y) = e_y - p$, so the log-derivative rule and chain rule give
 \begin{equation*}
 \nabla_\theta\, p(y) = p(y)\, \nabla_\theta \log p(y) = p(y)\, J^\top (e_y - p).
 \end{equation*}
@@ -798,7 +798,7 @@ Inserting the gradient and the length into Equation~\ref{eq:ue} gives
 \end{align*}
 
 \emph{Bounds.}
-The shares $p(v) / (1 - p(y))$ of the other tokens are positive and sum to 1, so the sum of their squares satisfies $0 < \rho \le 1$.
+Writing $q_v = p(v)/(1 - p(y))$ for the other tokens' shares, each $q_v \in (0, 1]$ satisfies $0 < q_v^2 \le q_v$ and $\sum_{v \ne y} q_v = 1$, so $0 < \rho = \sum_{v \ne y} q_v^2 \le 1$.
 \end{proof}
 
 \subsection{Correlation between the Types}
