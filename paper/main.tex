@@ -729,17 +729,70 @@ The second sample counts five people and obtains 4.8, and its entropy peaks at 2
 \label{app:bounds}
 
 \subsection{Derivation of the Bounds}
-At a fixed state, let $p(v)$ be the next-token probability of token $v$, $p_{\max}$ the largest of these probabilities, and $f(q) = q(1-q)$, which rises on $[0, 0.5]$ and is symmetric around 0.5.
-If $p_{\max} \le 0.5$, every $p(v) \le p_{\max} \le 0.5$, so $f(p(v)) \le f(p_{\max})$.
-If $p_{\max} > 0.5$, every other token has $p(v) \le 1 - p_{\max} < 0.5$, so $f(p(v)) \le f(1 - p_{\max}) = f(p_{\max})$.
-The generated token therefore never has a higher committal uncertainty than the most likely token.
 
-For the epistemic bound, let $z$ be the vector of logits and $J = \partial z / \partial \theta$ their Jacobian with respect to the parameters, at $\hat\theta$.
-The softmax gives $\nabla_\theta p(y) = p(y)\,(e_y - p)^\top J$, where $p$ is the vector of all next-token probabilities and $e_y$ the vector with 1 at $y$ and 0 elsewhere.
-Then $\UE \le \sigma^2\, p(y)^2\, \lVert e_y - p \rVert^2$, where $\sigma$ is the largest singular value of $J$.
-Because $\lVert e_y - p \rVert^2 = (1 - p(y))^2 + \sum_{v \ne y} p(v)^2 \le 2\,(1 - p(y))^2$, it follows that $\UE \le 2\sigma^2 \UC^2$.
-The same sum is at least $(1 - p(y))^2$.
-With $\gamma = \lVert (e_y - p)^\top J \rVert / \lVert e_y - p \rVert \le \sigma$, the stretch of $J$ in the direction of $e_y - p$, it follows that $\gamma^2 \UC^2 \le \UE \le 2 \gamma^2 \UC^2$.
+\begin{proposition}[Committal uncertainty at a fixed state]
+At a fixed state with next-token distribution $p$ over vocabulary $V$ and maximum probability $p_{\max} = \max_{v \in V} p(v)$, every token $y \in V$ satisfies
+\begin{equation*}
+\UC(y) \le p_{\max}(1 - p_{\max}).
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Let $f(q) = q(1 - q)$ on $[0, 1]$, and let $y^* \in \arg\max_{v \in V} p(v)$ so that $p(y^*) = p_{\max}$.
+Because $f'(q) = 1 - 2q$, $f$ increases on $[0, 0.5]$ and is symmetric around $0.5$, meaning $f(1 - q) = f(q)$.
+We consider two cases.
+If $p_{\max} \le 0.5$, every token has $p(y) \le p_{\max} \le 0.5$, so monotonicity on $[0, 0.5]$ gives $f(p(y)) \le f(p_{\max})$.
+If $p_{\max} > 0.5$, equality holds for $y = y^*$; for any other token $y \ne y^*$, non-negativity and $\sum_{v \in V} p(v) = 1$ give
+\begin{equation*}
+p(y) \le \sum_{w \ne y^*} p(w) = 1 - p_{\max} < 0.5.
+\end{equation*}
+Monotonicity on $[0, 0.5]$ and symmetry around $0.5$ then yield $f(p(y)) \le f(1 - p_{\max}) = f(p_{\max})$.
+Hence $\UC(y) = f(p(y)) \le p_{\max}(1 - p_{\max})$.
+\end{proof}
+
+\begin{proposition}[Two-sided bound linking $\UE$ and $\UC$]
+Let $z(\theta) \in \mathbb{R}^{|V|}$ be the next-token logits for parameters $\theta \in \mathbb{R}^P$, with $p = \operatorname{softmax}(z)$, Jacobian $J = \partial z / \partial \theta\big|_{\theta=\hat\theta} \in \mathbb{R}^{|V| \times P}$ and largest singular value $\sigma = \lVert J \rVert_2$.
+For any drawn token $y \in V$ with standard basis vector $e_y \in \mathbb{R}^{|V|}$, define the directional Jacobian gain
+\begin{equation*}
+\gamma = \frac{\lVert J^\top (e_y - p) \rVert_2}{\lVert e_y - p \rVert_2} \le \sigma.
+\end{equation*}
+Then
+\begin{equation*}
+\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2 \le 2\sigma^2 \UC^2.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+We proceed in three steps.
+
+\emph{Step 1: Chain rule through softmax.}
+Differentiating $p(y) = e^{z_y} / \sum_{v \in V} e^{z_v}$ with respect to the logits gives $\partial p(y)/\partial z_y = p(y)(1 - p(y))$ and $\partial p(y)/\partial z_v = -p(y)p(v)$ for $v \ne y$, or in vector form $\nabla_z p(y) = p(y)(e_y - p)$.
+Applying the chain rule at $\hat\theta$ gives the parameter gradient
+\begin{equation*}
+\nabla_\theta p(y) = J^\top \nabla_z p(y) = p(y)\, J^\top (e_y - p).
+\end{equation*}
+
+\emph{Step 2: Factor out $\gamma$.}
+For finite logits, softmax assigns strictly positive probability to every token, so $0 < p(y) < 1$ and $\lVert e_y - p \rVert_2 > 0$.
+By Equation~\ref{eq:ue} and the definition of $\gamma$,
+\begin{equation*}
+\UE = \lVert \nabla_\theta p(y) \rVert_2^2 = \gamma^2\, p(y)^2\, \lVert e_y - p \rVert_2^2,
+\end{equation*}
+where $\gamma \le \lVert J^\top \rVert_2 = \lVert J \rVert_2 = \sigma$.
+
+\emph{Step 3: Bound $\lVert e_y - p \rVert_2^2$.}
+Separating coordinate $y$ from the remaining vocabulary terms gives
+\begin{equation*}
+\lVert e_y - p \rVert_2^2 = (1 - p(y))^2 + \sum_{v \ne y} p(v)^2.
+\end{equation*}
+Because every $p(v) \ge 0$, the remaining sum is non-negative and cannot exceed the square of its sum:
+\begin{equation*}
+0 \le \sum_{v \ne y} p(v)^2 \le \Bigl(\sum_{v \ne y} p(v)\Bigr)^2 = (1 - p(y))^2.
+\end{equation*}
+Adding $(1 - p(y))^2$ yields
+\begin{equation*}
+(1 - p(y))^2 \le \lVert e_y - p \rVert_2^2 \le 2\,(1 - p(y))^2.
+\end{equation*}
+Multiplying by $\gamma^2 p(y)^2$ and substituting $\UC = p(y)(1 - p(y))$ gives $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2$, and $\gamma \le \sigma$ gives the final upper bound $2\sigma^2 \UC^2$.
+\end{proof}
 
 \subsection{Correlation between the Types}
 \label{app:correlation}
