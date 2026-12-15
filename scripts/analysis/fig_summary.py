@@ -37,7 +37,7 @@ def main():
     fig.canvas.draw()
     lab = ax.get_xticklabels()[-1].get_window_extent()
     lx, ly = ax.transAxes.inverted().transform((lab.x0, lab.y0))
-    ax.text(lx - 0.05, ly, "temperature", transform=ax.transAxes, fontsize=6, ha="right", va="bottom")
+    ax.text(lx - 0.13, ly, "temperature", transform=ax.transAxes, fontsize=6, ha="right", va="bottom")
     ax.set_ylabel("shift from greedy\n(median Cohen's $d$)", fontsize=6, labelpad=1)
     ax.set_ylim(-0.6, 1.0)
     ax.set_title("RQ1: sampling\nshifts the profile", fontsize=6, pad=5)
@@ -46,14 +46,14 @@ def main():
     res = P.with_granite("rq2-classifiers-20261118b", "rq2-classifiers-20261124-granite", "results.csv")
     res["cutoff"] = res.cutoff.astype(str)
     lr = res[(res.method == "lr") & (res.cutoff == "full") & (res.traces == "all") & (res.estimable == True)]  # noqa: E712
-    gr = lr[lr.setting == "greedy"].set_index(["model", "dataset"]).auroc_mean
+    gr = lr[lr.setting == "greedy"].set_index(["model", "dataset"]).auroc_pooled
     pts = []
     for r in lr[lr.setting != "greedy"].itertuples():
         if (r.model, r.dataset) in gr.index:
-            pts.append((r.model, r.dataset, r.setting, float(gr[(r.model, r.dataset)]), float(r.auroc_mean)))
+            pts.append((r.model, r.dataset, r.setting, float(gr[(r.model, r.dataset)]), float(r.auroc_pooled)))
     ax = axes[1]
     ax.plot([0.55, 0.9], [0.55, 0.9], color="black", lw=0.5)
-    ax.fill_between([0.55, 0.9], [0.50, 0.85], [0.55, 0.9], color="#f4e3e3", lw=0, zorder=0)
+    ax.fill_between([0.55, 0.9], [0.50, 0.85], [0.55, 0.9], color="#e6f2e6", lw=0, zorder=0)
     for m, d, st, xg, ys in pts:
         ax.plot(xg, ys, P.MMARK[m], ms=2.2, color=P.MCOL[m], mfc=P.MCOL[m] if d == "gsm8k" else "white", mew=0.5)
     ax.set_xlim(0.55, 0.9)

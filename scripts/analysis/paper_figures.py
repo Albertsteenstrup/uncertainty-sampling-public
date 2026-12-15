@@ -252,8 +252,14 @@ def rq2():
     def draw(meth, full, pg, fname, curve_key):
         lo = min(-0.3, np.floor(full[full.v90 != "not estimable"].q05.min() * 10) / 10)
         step = 0.1 if lo >= -0.3 else 0.2
-        yt = [round(float(t), 1) for t in np.arange(lo, 0.25, step)]
-        BAND, Y_COR, Y_INC, TOP = 0.285, 0.315, 0.355, 0.38
+        hi_pt = float(full[full.v90 != "not estimable"].difference.max())
+        if hi_pt > 0.27:
+            yt = [round(float(t), 1) for t in np.arange(lo, 0.45, step)]
+            BAND, Y_COR, Y_INC, TOP = 0.43, 0.475, 0.53, 0.565
+        else:
+            yt = [round(float(t), 1) for t in np.arange(lo, 0.25, step)]
+            BAND, Y_COR, Y_INC, TOP = 0.285, 0.315, 0.355, 0.38
+        yt = [0.0 if abs(t) < 1e-9 else t for t in yt]
         PRMARK = {"as well or better": ("^", 2.6, "#2f7d3c"), "inconclusive": (".", 2.4, "#8a8a8a"), "worse": ("v", 3.2, "#b22222")}
         fig, axes = plt.subplots(1, 3, figsize=(6.3, 1.8), gridspec_kw={"width_ratios": [1, 1, 0.95], "wspace": 0.3})
         for ax, d in zip(axes[:2], DATASETS):
@@ -272,7 +278,11 @@ def rq2():
                     ok = r.v90 == "as well or better"
                     worse = r.v90 == "worse"
                     mfc = MCOL[m] if ok else ("#b22222" if worse else "white")
-                    ax.plot([x, x], [r.q05, min(r.q95, BAND - 0.005)], color=MCOL[m], lw=1.1 if (ok or worse) else 0.8, alpha=1 if (ok or worse) else 0.75)
+                    cap = BAND - 0.01
+                    clipped = r.q95 > cap
+                    ax.plot([x, x], [r.q05, cap if clipped else r.q95], color=MCOL[m], lw=1.1 if (ok or worse) else 0.8, alpha=1 if (ok or worse) else 0.75)
+                    if clipped:
+                        ax.plot(x, cap, "^", ms=2.3, color=MCOL[m], mew=0)
                     ax.plot(x, r.difference, MMARK[m], ms=3.5 if worse else 3.2, color=MCOL[m], mfc=mfc, mew=0.8 if worse else 0.7)
                     for pos, y in (("correct", Y_COR), ("wrong", Y_INC)):
                         q = pg[(pg.model == m) & (pg.dataset == d) & (pg.setting == st) & (pg.positive == pos)]
@@ -286,7 +296,7 @@ def rq2():
             ax.set_yticks(yt + [Y_COR, Y_INC])
             ax.set_title(DLAB[d], pad=3)
             ax.tick_params(axis="x", length=0)
-        axes[0].text(0.02, 0.035, "red: below the margin;\nan interval wholly here = worse", transform=axes[0].transAxes,
+        axes[0].text(0.02, 0.035, "red: below the margin;\nan interval entirely here = worse", transform=axes[0].transAxes,
                      ha="left", va="bottom", fontsize=5.2, color="#a33", linespacing=0.95, zorder=1)
         axes[0].set_ylabel("AUROC, setting $-$ greedy")
         axes[0].set_yticklabels([f"$-${-t:.1f}" if t < 0 else f"{t:.1f}" for t in yt] + ["correct", "incorrect"])
@@ -361,8 +371,12 @@ def rq2():
                     ok = r.v90 == "as well or better"
                     worse = r.v90 == "worse"
                     mfc = MCOL[m] if ok else ("#b22222" if worse else "white")
-                    ax.plot([x, x], [r.q05, min(r.q95, BAND - 0.005)], color=MCOL[m], lw=1.1 if (ok or worse) else 0.8,
+                    cap = BAND - 0.01
+                    clipped = r.q95 > cap
+                    ax.plot([x, x], [r.q05, cap if clipped else r.q95], color=MCOL[m], lw=1.1 if (ok or worse) else 0.8,
                             alpha=1 if (ok or worse) else 0.75)
+                    if clipped:
+                        ax.plot(x, cap, "^", ms=2.3, color=MCOL[m], mew=0)
                     ax.plot(x, r.difference, MMARK[m], ms=3.5 if worse else 3.2, color=MCOL[m], mfc=mfc, mew=0.8 if worse else 0.7)
                     q_cor = pg_full[(pg_full.model == m) & (pg_full.dataset == d) & (pg_full.setting == st) & (pg_full.positive == "correct")]
                     if len(q_cor) and q_cor.v90.iloc[0] in PRMARK:
@@ -379,7 +393,7 @@ def rq2():
             ax.set_yticks(yt + [Y_COR, Y_AU])
             ax.set_title(DLAB[d], pad=3)
             ax.tick_params(axis="x", length=0)
-        axes[0].text(0.02, 0.035, "red: below the margin;\nan interval wholly here = worse", transform=axes[0].transAxes,
+        axes[0].text(0.02, 0.035, "red: below the margin;\nan interval entirely here = worse", transform=axes[0].transAxes,
                      ha="left", va="bottom", fontsize=5.2, color="#a33", linespacing=0.95, zorder=1)
         axes[0].set_ylabel("precision-recall gain (incorrect),\nsetting $-$ greedy", fontsize=6.2, linespacing=1.05)
         axes[0].set_yticklabels([f"$-${-t:.1f}" if t < 0 else f"{t:.1f}" for t in yt] + ["correct", "AUROC"])
@@ -815,7 +829,7 @@ def rq3():
                 auc += f" & {f.loc['lr_across', 'within']:.2f} & {f.loc['lr_within', 'within']:.2f}"
             else:
                 auc += " & -- & --"
-            lines.append(f"{MLAB[m]} & {DLAB[d]} & {100 * c.correct_share:.0f}\\% & {int(c.mixed_questions)} & {a.icc.median():.2f} & {auc} \\\\")
+            lines.append(f"{MLAB[m]} & {DLAB[d]} & {100 * c.correct_share:.1f}\\% & {int(c.mixed_questions)} & {a.icc.median():.2f} & {auc} \\\\")
     r2_med = A[A.model.isin(FOUR) & (A.score == "lr_across") & (A.cutoff == "full") & (A.variant == "all")].across.median()
     w_rq2 = full[full.score == "lr_across"].within.median()
     w_cen = full[full.score == "lr_within"].within.median()
@@ -889,8 +903,9 @@ def example():
     ax.set_xlim(0, nb)
     ax.set_ylim(0, 3.7)
     ax.set_xlabel("trace token")
-    ax.set_ylabel("entropy $U_D$ (nats)")
-    ax.legend(loc="upper left", frameon=False, handlelength=1.3, borderaxespad=0.1, labelspacing=0.2)
+    ax.set_ylabel("entropy $U_{\\mathrm{D}}$ (nats)")
+    fig.legend(loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.54, 0.96), fontsize=5.8,
+               handlelength=1.2, columnspacing=0.9, labelspacing=0.2)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     fig.savefig(OUT / "fig-example.pdf", bbox_inches="tight", pad_inches=0.02)

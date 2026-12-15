@@ -31,9 +31,9 @@ A language model prompted or trained to reason writes a trace before its answer,
 However, they only test greedy decoding, whereas most models sample by default.
 We reproduce this analysis and evaluate five sampling settings across five small models on GSM8K and MATH-500.
 At each token we compute entropy, committal and epistemic uncertainty, summarised in a 15-feature trace profile.
-Sampling raises entropy along the trace and lowers early committal and epistemic uncertainty, driven mainly by temperature.
-By AUROC, where logistic regression outperforms gradient boosting, sampling is never detectably worse than greedy decoding across 40 comparisons and preserves AUROC on average.
-The same holds for precision-recall gain up to temperature 1.0 (not worse in 77 of 80 comparisons, with all 3 drops at temperature 1.5).
+Sampling raises entropy along the trace and lowers early committal and epistemic uncertainty; at temperature 0.6 the shift depends mainly on temperature rather than truncation.
+By AUROC, where logistic regression outperforms gradient boosting, sampling is never detectably worse than greedy decoding beyond our 0.05 margin across 40 comparisons and preserves AUROC on average.
+By precision-recall gain, it stays within that margin in 77 of 80 comparisons, with all 3 worse verdicts at temperature 1.5.
 Across questions, training-free Self-Certainty and DeepConf perform comparably to the profile.
 With 64 samples per question, however, the profile separates correct from incorrect samples of one question weakly (AUROC 0.60 against 0.77 across questions) and near chance early in the trace.
 Thus, under standard sampling, the uncertainty signal survives and mainly reflects question difficulty rather than which individual sample is incorrect.
@@ -45,7 +45,7 @@ Thus, under standard sampling, the uncertainty signal survives and mainly reflec
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/summary-20261203/fig-summary.pdf}
-\caption{Left (RQ1): median shift from greedy decoding over the 10 pairs of model and benchmark, correct traces, as Cohen's $d$; above zero, sampling raises the feature. Middle (RQ2): AUROC of logistic regression with sampling against greedy decoding, one marker per model, benchmark and setting (colours and symbols as in Figure~\ref{fig:rq2_verdicts}; filled: GSM8K, hollow: MATH-500); a marker in the shaded band is at most 0.05 below greedy, which counts as equal. Right (RQ3): AUROC of logistic regression across questions and within a question by the number of trace tokens seen (all completed traces, as in Figure~\ref{fig:rq3}b), median over four models and two benchmarks.}
+\caption{Left (RQ1): median shift from greedy decoding over the 10 pairs of model and benchmark, correct traces, as Cohen's $d$, for greedy, top-$p$ at temperatures 0.6 and 1.0, and min-$p$ at 1.5 (omitting no-cut at 0.6 and top-$p$ at 1.5); above zero, sampling raises the feature. Middle (RQ2): pooled AUROC of logistic regression with sampling against greedy decoding, one marker per model, benchmark and setting (colours and symbols as in Figure~\ref{fig:rq2_verdicts}; filled: GSM8K, hollow: MATH-500); above the diagonal, sampling beats greedy, and a marker in the shaded green band is at most 0.05 below greedy, which counts as equal. Right (RQ3): pooled AUROC of logistic regression across questions and within a question by the number of trace tokens seen (all completed traces, as in Figure~\ref{fig:rq3}b), median over four models and two benchmarks.}
 \label{fig:summary}
 \end{figure}
 
@@ -58,12 +58,12 @@ Five features describe the level and the shape of each series of per-token value
 In the study of \citeauthor{grunefeldTracingUncertaintyLanguage2026}, a classifier predicts whether a trace ends in a correct answer from these profiles and from the same features computed with the final answer as the target.
 The classifier reaches an area under the ROC curve (AUROC) of up to 0.807 (Qwen-2.5 on GSM8K), and 0.801 on GSM8K when it sees only the first 300 tokens.
 
-The results of \citeauthor{grunefeldTracingUncertaintyLanguage2026} come from greedy decoding, which produces a single trace per question, whereas the models are released with sampling as their default.
+The results of \citeauthor{grunefeldTracingUncertaintyLanguage2026}\ come from greedy decoding, which produces a single trace per question, whereas the models are released with sampling as their default.
 Test-time methods such as Self-Certainty \cite{kangScalableBestofNSelection2025}, which ranks samples by how far their token distributions are from uniform, and DeepConf \cite{fuDeepThinkConfidence2025}, which removes or stops samples with low local confidence, already operate on sampled traces.
 \citet{grunefeldTracingUncertaintyLanguage2026} likewise propose to stop or resample a trace early when its uncertainty trace profile predicts an incorrect answer, but this relies on the profile remaining informative under sampling, which has not been tested and is not obvious.
 Temperature reshapes the next-token distribution and truncation removes its tail \cite{holtzmanCuriousCaseNeural2019,nguyenTurningHeatMinp2024}, so a sampled trace can reach states that greedy decoding never visits, and its selected token is not always the most likely one.
 
-We reproduce the greedy analysis of \citeauthor{grunefeldTracingUncertaintyLanguage2026} and extend it to sampling.
+We reproduce the greedy analysis of \citeauthor{grunefeldTracingUncertaintyLanguage2026}\ and extend it to sampling.
 With five small LMs, we generate one response to each of 500 questions of the maths benchmarks GSM8K and MATH-500 in each of six decoding settings (Table~\ref{tab:settings}), plus 64 repeated samples on a subset of 100 questions per benchmark with top-$p$ at temperature 0.6.
 Four of the models come from \citet{grunefeldTracingUncertaintyLanguage2026}, and the fifth is Granite-4.2.
 Three research questions ask how the uncertainty trace profile changes when a trace is sampled instead of decoded greedily, and whether it still predicts correctness, also among the samples of one question:
@@ -75,8 +75,8 @@ Three research questions ask how the uncertainty trace profile changes when a tr
 \end{description}
 
 Figure~\ref{fig:summary} shows our three findings.
-For RQ1, sampling raises entropy along the whole trace and lowers committal and epistemic uncertainty at its start, driven mainly by temperature rather than truncation.
-For RQ2, logistic regression trained within a sampling setting is not detectably worse than on greedy traces by AUROC in any of 40 comparisons (and preserves AUROC within the 0.05 margin on average), and is not detectably worse in 77 of 80 comparisons by precision-recall gain, with all 3 drops at temperature 1.5.
+For RQ1, sampling raises entropy along the whole trace and lowers committal and epistemic uncertainty at its start, driven by temperature rather than truncation at moderate temperature (0.6).
+For RQ2, logistic regression trained within a sampling setting is not detectably worse than on greedy traces beyond our 0.05 margin by AUROC in any of 40 comparisons (and preserves AUROC on average), and stays within that margin in 77 of 80 comparisons by precision-recall gain, with all 3 worse verdicts at temperature 1.5.
 Across questions, however, training-free Self-Certainty and DeepConf perform comparably to logistic regression, while gradient boosting scores lower.
 For RQ3, the profile mostly reflects which question is difficult rather than which sample is incorrect.
 Across questions, with one trace per question, the AUROC of logistic regression on the profile is 0.77, but within a question it is only 0.60 and close to chance early in the trace.
@@ -123,7 +123,7 @@ The three top-$p$ settings raise the temperature from 0.6 to 1.5, the setting wi
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{llL{2.5cm}}
+\begin{tabular}{lll}
 \toprule
 Temp. & Truncation & Role \\
 \midrule
@@ -167,13 +167,13 @@ Following \citet{grunefeldTracingUncertaintyLanguage2026}, we compute three unce
 \UE &= \bigl\lVert \nabla_\theta\, p(y \mid v_{<t}, \theta)\big|_{\theta=\hat\theta} \bigr\rVert^2. \label{eq:ue}
 \end{align}
 The subscripts D, C and E stand for distributional, committal and epistemic uncertainty, and we call distributional uncertainty entropy.
-Entropy $\UD$ sums over every token $v$ of the vocabulary $V$, and $p(v \mid v_{<t}, \hat\theta)$ is the probability that the model gives to $v$ as the next token.
+Entropy $\UD$ sums over every token $v$ of the vocabulary $V$ using natural logarithms (in nats), and $p(v \mid v_{<t}, \hat\theta)$ is the probability that the model gives to $v$ as the next token.
 Entropy is high when the model spreads its probability over many next tokens, and zero when the model puts all of it on one token.
 Committal uncertainty $\UC$ is the Bernoulli variance of the probability of the generated token.
 Committal uncertainty is largest when the probability of the generated token is 0.5, and falls to zero as the probability approaches 0 or 1, so it measures how undecided the model is about the token.
 Epistemic uncertainty $\UE$ is high where training has not fixed the prediction.
 The probability of the generated token then differs between parameter values that remain plausible after training.
-\citet{grunefeldIsotropicApproachEfficient2026} estimate the variance of this probability by the squared norm of its gradient with respect to $\theta$ at the trained values $\hat\theta$ (Equation~\ref{eq:ue}), assuming small parameter changes of equal size in every direction (isotropy).
+\citet{grunefeldIsotropicApproachEfficient2026} estimate the variance of this probability by the squared Euclidean ($\ell_2$) norm of its gradient over all parameters $\theta$ at the trained values $\hat\theta$ (Equation~\ref{eq:ue}), assuming small parameter changes of equal size in every direction (isotropy).
 The estimate is therefore high when a small change of the parameters moves the probability of the token a lot.
 All three uncertainty types enter RQ1 to RQ3 through the five profile features of Section~\ref{sec:profile}.
 With the generated token $y$ as the target, they form the trace channel of \citet{grunefeldTracingUncertaintyLanguage2026}.
@@ -182,8 +182,8 @@ With the generated token $y$ as the target, they form the trace channel of \cite
 To interpret RQ1, we separate two effects of sampling.
 Sampling moves the trace into other states, which can change all three types, and it can draw tokens other than the most likely one.
 Entropy $\UD$ sums over the whole vocabulary, so only the move into other states affects it.
-At a fixed state, drawing a token other than the most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma$ measures how strongly the parameters move the logits in the direction that changes the drawn token's probability.
-At a fixed state, $\gamma$ cannot exceed the largest singular value of the logit Jacobian, so low $\UC$ forces $\UE$ to be small as well, whereas across states $\UE$ and $\UC$ still differ because $\gamma$ varies from token to token (Appendix~\ref{app:correlation}).
+At a fixed state, drawing a token other than a most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma_y^2 \UC^2 \le \UE \le 2\gamma_y^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma_y$ measures how strongly the parameters move the logits in the direction that changes token $y$'s probability.
+At a fixed state, $\gamma_y$ cannot exceed the largest singular value of the logit Jacobian, so low $\UC$ forces $\UE$ to be small as well (though because $\gamma_y$ depends on $y$, this does not guarantee $\UE(y) \le \UE(y^*)$ at every state), whereas across states $\UE$ and $\UC$ still differ because $\gamma_y$ varies from token to token (Appendix~\ref{app:correlation}).
 
 \subsection{Uncertainty Trace Profile}
 \label{sec:profile}
@@ -223,26 +223,29 @@ We therefore train logistic regression and gradient boosting to predict from the
 For each model, benchmark and setting, we evaluate both classifiers with stratified five-fold cross-validation (seed 42), treating runs with fewer than 5 correct or 5 incorrect traces as not estimable.
 To test early prediction, we train separate classifiers on only the first $k$ trace tokens (with shorter traces entering whole) at the cut-offs of \citet{grunefeldTracingUncertaintyLanguage2026} from 10 to 2,000 tokens plus 3,072, alongside the full trace (up to 4,096 tokens where rerun).
 
-At each cut-off and on the full trace, we evaluate the out-of-fold predictions with two equally weighted ranking measures: AUROC (reported as the mean and standard deviation over the five folds) and precision-recall gain.
-Precision-recall gain subtracts the positive-class share from average precision, anchoring a random ranking at 0 so differences in accuracy across settings do not inflate the score.
-Because it emphasises the top of the ranking, we compute it twice, once with correct and once with incorrect traces as the positive class.
-To test whether a sampling setting matches greedy decoding on each measure (AUROC and both precision-recall gains), we form a 90\% paired bootstrap interval for the difference (setting minus greedy) by resampling the 500 questions with replacement 10,000 times and recomputing each measure on the saved out-of-fold predictions.
+At each cut-off and on the full trace, we evaluate the out-of-fold predictions with two equally weighted ranking measures, AUROC and precision-recall gain.
+All cross-method and bootstrap comparisons (Tables~\ref{tab:rq2_baselines}, \ref{tab:rq2_auroc} and \ref{tab:rq3}; Figures~\ref{fig:summary}, \ref{fig:rq2_verdicts}, \ref{fig:rq3}b and \ref{fig:gating}) compute AUROC on the pooled out-of-fold predictions across the five folds, while Appendix~\ref{app:reproduction} (Table~\ref{tab:reproduction}) also reports five-fold means and standard deviations to match \citet{grunefeldTracingUncertaintyLanguage2026}.
+Here precision-recall gain means average precision minus the positive-class share (distinct from the precision-recall gain curves of Flach and Kull, 2015), anchoring a random ranking at 0; its maximum equals $1$ minus the positive-class share, which shrinks when sampling raises the share of the positive class.
+Because average precision emphasises the top of the ranking, we compute it twice, once with correct and once with incorrect traces as the positive class.
+To test whether a sampling setting matches greedy decoding on each measure (AUROC and both precision-recall gains), we form a 90\% paired bootstrap interval for the difference (setting minus greedy) by resampling the 500 questions with replacement 10,000 times and recomputing each measure on the saved out-of-fold predictions from one fixed cross-validation fit, dropping a truncated question only from the setting where it truncated.
 A setting predicts ``as well or better'' than greedy decoding if the lower end of this interval lies above $-0.05$, the margin up to which we count a loss as equal.
 A setting predicts ``worse'' if the upper end of the interval lies below the margin, and the comparison is ``inconclusive'' otherwise.
 
 We also compare the classifiers with two training-free baseline scores.
 Mean Self-Certainty \cite{kangScalableBestofNSelection2025} measures how far each next-token distribution departs from uniform and is the only baseline of \citet{grunefeldTracingUncertaintyLanguage2026}.
-We also add the lowest group confidence of DeepConf \cite{fuDeepThinkConfidence2025}, which is built to stop traces during generation: each token's confidence is the negative mean log-probability of its 20 most likely next tokens, and the trace score is the lowest mean over any 128 consecutive tokens (shortened from DeepConf's 2,048 tokens because many of our traces are shorter, where a wider window would reduce to the trace mean).
+We also add the lowest group confidence of DeepConf \cite{fuDeepThinkConfidence2025}, which is built to stop traces during generation.
+Each token's confidence is the negative mean log-probability of its 20 most likely next tokens, and the trace score is the lowest mean over any 128 consecutive tokens (shortened from DeepConf's 2,048 tokens because many of our traces are shorter, where a wider window would reduce to the trace mean).
 As with the uncertainty types, Self-Certainty and DeepConf use the raw next-token distribution before temperature scaling and truncation, so removing the tail does not artificially inflate confidence.
-Each baseline ranks the traces on the same test folds, and we compare each classifier against it using the same paired bootstrap.
-Unlike the one-sided test against greedy decoding, this comparison uses a two-sided 95\% interval: the classifier is ``better'' if the interval lies above $+0.05$, ``worse'' if below $-0.05$, ``as well'' if inside $\pm 0.05$, and ``inconclusive'' otherwise.
+Each baseline ranks the same completed traces across all folds, and we compare each classifier against it using the same paired bootstrap.
+Unlike the one-sided test against greedy decoding, this comparison uses a two-sided 95\% interval.
+The classifier is ``better'' if the interval lies above $+0.05$, ``worse'' if below $-0.05$, ``as well'' if inside $\pm 0.05$, and ``inconclusive'' otherwise.
 
 \subsection{Repeated Samples (RQ3)}
 \label{sec:method_rq3}
 
 RQ3 asks whether the profile tells which samples of one question will be incorrect, or mostly which questions are difficult.
-To compare samples of one question, we draw 100 of the 500 questions of each benchmark with a recorded seed (the same 100 for every model) and sample 64 responses to each with top-$p$ at temperature 0.6 (Table~\ref{tab:settings}); for Granite-4.2, epistemic uncertainty is scored on the first 16 completed samples per question.
-These 64 samples are used to train and evaluate the RQ3 analyses, not at test time: each held-out trace is scored on its own, as a stopping rule during generation must do.
+To compare samples of one question, we analyse a random subset of 100 of the 500 questions of each benchmark selected with a recorded seed (the same 100 for every model) and sample 64 responses to each with top-$p$ at temperature 0.6 (Table~\ref{tab:settings}); for Granite-4.2, epistemic uncertainty is scored on the first 16 completed samples per question.
+These 64 samples are used to train and evaluate the RQ3 analyses, not at test time, because each held-out trace is scored on its own as a stopping rule during generation must do.
 As in RQ1 and RQ2, we evaluate completed samples only, because truncated samples have no final answer to label.
 For each model and benchmark, we run two analyses to separate question-level variation from sample-level variation.
 
@@ -255,7 +258,7 @@ A high ICC means that the samples of one question have similar values, so the fe
 To test RQ3 directly, we measure how well a score separates correct from incorrect samples of the same question.
 For each model and benchmark, we train two logistic regression classifiers (RQ2 hyperparameters) on the completed samples of the 100 questions using five-fold cross-validation grouped by question, so held-out questions are unseen.
 The RQ2 classifier trains on raw features and can therefore rely on question difficulty, whereas the centred classifier trains on each feature minus its question mean so only within-question differences remain.
-At test time, the centred classifier scores a single trace's raw features directly: for a linear model, omitting the question mean shifts all samples of a question by a constant and leaves their within-question ranking unchanged.
+At test time, the centred classifier scores a single trace's raw features directly, because omitting the question mean in a linear model shifts all samples of a question by a constant and leaves their within-question ranking unchanged.
 We evaluate both classifiers alongside Self-Certainty and DeepConf by within-question AUROC, defined as the share of same-question pairs of one correct and one incorrect sample in which the correct sample scores higher (ties half; requiring at least 5 samples of each label, with 95\% intervals from 2,000 question resamples).
 Comparing this with RQ2's across-question AUROC at top-$p$ and temperature 0.6 (Table~\ref{tab:rq2_baselines}) isolates how much prediction comes from ranking questions rather than samples.
 We evaluate both the full trace and every RQ2 cut-off, on all completed traces (shorter traces entering whole) and restricted to samples still running at the cut-off (Appendix~\ref{app:results}).
@@ -294,7 +297,7 @@ Before answering the three research questions, we summarise how many generated r
 The six settings yield 30,000 responses, of which 22,573 have a completed trace and a label, while 7,004 reach the token limit and the remaining 423 lack a final answer or a label (Figure~\ref{fig:outcomes} in Appendix~\ref{app:results}).
 Most truncations occur under top-$p$ at temperature 1.5 and for the three reasoning models on MATH-500.
 Because only completed, labelled traces enter the analysis, differences between settings can partly reflect which traces finish rather than decoding alone.
-This is most severe under top-$p$ at temperature 1.5, where only 6 to 43 of the 500 responses per benchmark remain for Llama-3.2, Qwen-2.5 and DeepSeek-R1-Distill.
+Survivorship bias is most severe under top-$p$ at temperature 1.5, where only 6 to 43 of the 500 responses per benchmark remain for Llama-3.2, Qwen-2.5 and DeepSeek-R1-Distill.
 
 \subsection{RQ1: How the Profile Shifts}
 \label{sec:results_rq1}
@@ -308,7 +311,7 @@ The early entropy mean (dark blue) rises less, so the entropy slope (orange) ris
 Entropy does not depend on which token is drawn (Section~\ref{sec:uncertainty}), so its rise means that sampled traces reach states where the model spreads its probability more widely.
 
 Second, sampling lowers the level of committal uncertainty $\UC$ (middle panel) and epistemic uncertainty $\UE$ (right panel) at the start of the trace (dark blue below zero).
-By the definitions in Section~\ref{sec:uncertainty}, a drawn token that is not the most likely one never has a higher $\UC$ at a fixed state than the most likely token, and $\UE$ is at most $2\gamma^2 \UC^2$, so less likely drawn tokens can lower both types even where the states become less certain.
+By the definitions in Section~\ref{sec:uncertainty}, a drawn token that is not a most likely one never has a higher $\UC$ at a fixed state than a most likely token, and $\UE$ is at most $2\gamma_y^2 \UC^2$, so less likely drawn tokens can lower both types even where the states become less certain.
 To separate token choice from state change, we also compute Cohen's $d$ for the committal uncertainty of the most likely token, which depends on the state alone (Figure~\ref{fig:toptoken} in Appendix~\ref{app:results}).
 Except under top-$p$ at temperature 1.5, this state-only committal uncertainty rises throughout the trace, showing that sampled traces reach less certain states from the start and that only drawing less likely tokens makes $\UC$ fall early.
 Because the token-choice effect is stronger early than late, less certain states outweigh it late in the trace, where $\UC$ rises slightly and $\UE$ stays near zero.
@@ -317,10 +320,10 @@ The slope (orange) of committal and epistemic uncertainty therefore rises, as fo
 Third, sampled series follow their trend less steadily, as $r^2$ (grey) falls for all three types.
 Because sampling occasionally draws less likely tokens along the trace, the per-token uncertainty fluctuates more around its linear trend rather than changing smoothly.
 
-Fourth, the shift grows with the temperature and hardly depends on the truncation.
+Fourth, the shift grows with temperature and hardly depends on truncation at moderate temperature (0.6).
 In Figure~\ref{fig:rq1_shift}, the shifts with top-$p$ and without truncation at temperature 0.6 are nearly the same, whereas at temperature 1.0 almost every feature lies further from zero.
-Top-$p$ at temperature 1.5 keeps only the traces short enough to finish, so its difference from min-$p$ may reflect which traces finish rather than the truncation rule.
-Temperature, rather than truncation, is therefore the main driver of how strongly sampling reshapes the profile.
+At temperature 1.5, top-$p$ and min-$p$ diverge (median $|d|$ difference 0.40 across common cells), but 68\% of responses hit the token limit under top-$p$ against 15\% under min-$p$, so that contrast reflects which traces finish rather than the truncation rule alone.
+At moderate temperature, temperature rather than truncation is therefore the main driver of how strongly sampling reshapes the profile.
 
 The four patterns above describe correct traces; incorrect traces shift in the same directions and often by more, although we do not test the difference (Figure~\ref{fig:rq1_shift}, grey bands).
 Because both groups shift in the same directions rather than towards each other, a gap between correct and incorrect traces can still remain even though the raw values move; RQ2 tests this directly.
@@ -328,7 +331,7 @@ Because both groups shift in the same directions rather than towards each other,
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-rq2.pdf}
-\caption{Left and middle: AUROC of logistic regression in each sampling setting minus that under greedy decoding, with 90\% intervals, one marker per model. A filled marker is ``as well or better'', because its interval lies above the dashed margin of $-0.05$, and a hollow marker is inconclusive. The grey band gives the same verdict by precision-recall gain with incorrect or correct traces as the positive class. Right: AUROC from the first $k$ trace tokens on GSM8K, mean of the four shared models.}
+\caption{Left and middle: pooled AUROC of logistic regression in each sampling setting minus that under greedy decoding, with 90\% intervals (upward arrowheads mark upper bounds clipped at the grey band), one marker per model. A filled marker is ``as well or better'', because its interval lies above the dashed margin of $-0.05$, and a hollow marker is inconclusive. The grey band gives the same verdict by precision-recall gain with incorrect or correct traces as the positive class. Right: AUROC from the first $k$ trace tokens on GSM8K, mean of the four shared models (omitting T 0.6 no cut and T 1.5 top-$p$).}
 \label{fig:rq2_verdicts}
 \end{figure*}
 
@@ -336,48 +339,50 @@ Because both groups shift in the same directions rather than towards each other,
 \centering
 \small
 \input{\figdir/tab-rq2-baselines}
-\caption{AUROC on the full trace of logistic regression (LR) and gradient boosting (GB) on the profile, Self-Certainty (SC) and DeepConf (DC), under greedy decoding and with top-$p$ at temperature 0.6. Bold marks the highest of the four, and the last row is the mean over the rows above. Granite-4.2 has no incorrect trace on MATH-500 in either setting.}
+\caption{Full-trace AUROC, pooled over the five folds, of logistic regression (LR) and gradient boosting (GB) on the profile, Self-Certainty (SC) and DeepConf (DC), under greedy decoding and with top-$p$ at temperature 0.6. Bold marks the highest of the four, and the last row is the mean over the rows above. Granite-4.2 has no incorrect trace on MATH-500 in either setting.}
 \label{tab:rq2_baselines}
 \end{table*}
 
 Because correct greedy and correct sampled traces come from partly different questions, an across-question shift could in principle reflect a change in which questions finish correctly.
-Controlling for the exact same question using the 64 repeated samples at temperature 0.6 (Section~\ref{sec:method_rq3}) rules out a pure question-mix effect at that setting: the median shift within a question matches RQ1 in direction for all 15 features on correct traces and 14 of 15 on incorrect traces (Figure~\ref{fig:rq1_within} in Appendix~\ref{app:results}).
+Controlling for the exact same question using the 64 repeated samples at temperature 0.6 (Section~\ref{sec:method_rq3}) rules out a pure question-mix effect at that setting.
+Over the 10 estimable runs for correct traces and 6 for incorrect traces, the median within-question shift matches RQ1 in direction for all 15 features on correct traces and 14 of 15 on incorrect traces (Figure~\ref{fig:rq1_within} in Appendix~\ref{app:results}).
 
 For RQ1, the answer is that a sampled profile is not a noisy copy of the greedy profile but a shifted one, for correct and incorrect traces alike, and more so at higher temperature.
 Because these shifts alter the level and shape of the profile, a classifier fitted on greedy traces cannot be applied directly to sampled traces; RQ2 therefore trains within each setting to test whether the shifted profile still predicts correctness.
 
 \subsection{RQ2: Correctness Prediction}
 \label{sec:results_rq2}
-\paragraph{Logistic regression is never detectably worse than on greedy traces by AUROC, and neither is it by precision-recall gain up to temperature 1.0.}
+\paragraph{Logistic regression is never detectably worse than on greedy traces beyond our 0.05 margin by AUROC, and stays within that margin by precision-recall gain up to temperature 1.0.}
 RQ2 asks whether the profile still predicts correctness under sampling as well as under greedy decoding.
 As shown in Table~\ref{tab:rq2_baselines} (and Figure~\ref{fig:rq2_gb} in Appendix~\ref{app:results}), logistic regression achieves better results than gradient boosting, so we report the main comparisons for logistic regression here.
-By AUROC, logistic regression is not detectably worse than on greedy traces in any of the 40 comparisons, one for each estimable model, benchmark and sampling setting (Figure~\ref{fig:rq2_verdicts}, left and middle).
-Of the 40, 12 are ``as well or better'' (filled markers) and 28 are inconclusive (hollow markers).
-The 28 inconclusive comparisons reflect sample size rather than a drop under sampling: 500 questions per benchmark leave single-setting intervals too wide to settle a 0.05 margin (and under the stricter planned rule, all 40 are inconclusive; Appendix~\ref{app:results}).
-Pooling all 40 comparisons settles the average effect: the pooled 90\% interval lies wholly above the $-0.05$ margin (Figure~\ref{fig:rq2_sensitivity}, right, in Appendix~\ref{app:results}).
-Overall, sampling therefore preserves AUROC within the margin, though larger benchmarks would be needed to rule out a drop in every individual setting.
-The same holds for precision-recall gain (Figure~\ref{fig:rq2_verdicts}, grey band; full intervals and early-token curves in Figure~\ref{fig:rq2_pr} in Appendix~\ref{app:results}).
-Evaluating both correct and incorrect traces as the positive class yields 80 comparisons (two for each of the 40).
-Logistic regression is not detectably worse in 77 of the 80, and all 3 worse cases occur at temperature 1.5.
-Sampling therefore weakens the profile detectably only at the highest temperature, and only by precision-recall gain rather than AUROC.
+By AUROC, logistic regression is not detectably worse than on greedy traces beyond the $-0.05$ margin in any of the 40 comparisons, one for each estimable model, benchmark and sampling setting (Figure~\ref{fig:rq2_verdicts}, left and middle).
+Of the 40, 12 are ``as well or better'' (filled markers) and 28 are inconclusive (hollow markers); relative to zero rather than the margin, 2 intervals lie entirely below 0 (both under min-$p$ at temperature 1.5, for Qwen-3 on GSM8K at $-0.132$ and Qwen-2.5 on MATH-500 at $-0.059$), balanced by 2 entirely above 0.
+The 28 inconclusive comparisons reflect sample size rather than a drop under sampling, because 500 questions per benchmark leave single-setting intervals too wide to settle a 0.05 margin (and under the stricter planned rule, all 40 are inconclusive; Appendix~\ref{app:results}).
+Pooling all 40 comparisons settles the average effect, giving a mean AUROC difference of $+0.011$ (90\% interval $-0.018$ to $+0.040$), which lies entirely above the $-0.05$ margin (Figure~\ref{fig:rq2_sensitivity}, right, in Appendix~\ref{app:results}).
+Overall, sampling therefore preserves AUROC within the margin on average, though larger benchmarks would be needed to rule out a drop in every individual setting.
+The same holds by our margin rule for precision-recall gain (Figure~\ref{fig:rq2_verdicts}, grey band; full intervals and early-token curves in Figure~\ref{fig:rq2_pr} in Appendix~\ref{app:results}).
+Evaluating both correct and incorrect traces as the positive class yields 80 comparisons (two for each of the 40), with pooled mean differences of $+0.007$ ($-0.007$ to $+0.020$) for correct traces positive and $-0.009$ ($-0.037$ to $+0.018$) for incorrect traces positive.
+Logistic regression is not detectably worse beyond $-0.05$ in 77 of the 80 comparisons, and all 3 worse verdicts occur at temperature 1.5.
+Relative to zero, however, 9 of the 40 incorrect-positive intervals lie entirely below 0 (5 at temperatures 0.6 and 1.0, where top-$p$ at temperature 0.6 has a per-setting pooled difference of $-0.036$, interval $-0.066$ to $-0.010$), reflecting in part that the ceiling of this gain shrinks as sampling raises the error rate (Section~\ref{sec:method_rq2}).
 
 The comparisons above use full traces, whereas early stopping or resampling must judge a trace before it finishes, which is the second part of RQ2.
 On GSM8K, this signal is already available early in the trace (Figure~\ref{fig:rq2_verdicts}, right).
-As \citet{grunefeldTracingUncertaintyLanguage2026} also report, under greedy decoding the mean AUROC after 300 tokens is already close to that of the full trace (0.76 against 0.78), and top-$p$ at temperatures 0.6 and 1.0 reaches about the same AUROC after 300 tokens, whereas min-$p$ at temperature 1.5 is lower.
+As \citet{grunefeldTracingUncertaintyLanguage2026} also report, under greedy decoding the mean AUROC after 300 tokens is already close to that of the full trace (0.76 against 0.78), and top-$p$ at temperatures 0.6 and 1.0 reaches about the same AUROC after 300 tokens (0.77 and 0.76), whereas min-$p$ at temperature 1.5 is lower (0.73).
+However, this cut-off includes shorter traces that have already finished (at 300 tokens on greedy GSM8K, only 12\% of Llama-3.2 traces and 36\% of Qwen-2.5 traces are still running); restricting strictly to still-running traces lowers the four-model mean AUROC to 0.69 under greedy decoding and 0.66 under top-$p$ at temperature 0.6 (0.63 pooled).
 At 300 tokens, logistic regression still has 0 of 40 worse verdicts by AUROC and 3 of 80 by precision-recall gain (Figure~\ref{fig:rq2_sensitivity} in Appendix~\ref{app:results}), though one precision-recall drop now occurs at temperature 1.0 (Qwen-2.5 on MATH-500, incorrect traces positive).
 A rule that reads only the first 300 tokens therefore preserves AUROC up to temperature 1.0, with only one precision-recall drop before temperature 1.5.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-rq3.pdf}
-\caption{Repeated samples with top-$p$ at temperature 0.6. (a) Share of the variance of each feature that lies between the questions (ICC), one marker per model and benchmark (filled: GSM8K, hollow: MATH-500). (b) AUROC across questions (from RQ2) and within a question by cut-off on all traces (shorter traces entering whole), median over the four shared models on both benchmarks; the dashed vertical line marks 300 tokens.}
+\caption{Repeated samples with top-$p$ at temperature 0.6. (a) Share of the variance of each feature that lies between the questions (ICC), one marker per model and benchmark (filled: GSM8K, hollow: MATH-500). (b) Pooled AUROC across questions (from RQ2; the centred classifier has no across-question curve because it subtracts question means during training) and within a question by cut-off on all traces (shorter traces entering whole), median over the four shared models on both benchmarks; the dashed vertical line marks 300 tokens.}
 \label{fig:rq3}
 \end{figure*}
 
 In \citet{grunefeldTracingUncertaintyLanguage2026}, the two-channel profile beat Self-Certainty on 8 of 10 model-benchmark pairs under greedy decoding.
 To test whether that advantage holds for our trace-channel profile under sampling, we compare logistic regression with two training-free baselines, Self-Certainty and DeepConf (Table~\ref{tab:rq2_baselines}).
 Under both greedy decoding and top-$p$ sampling at temperature 0.6, Self-Certainty or DeepConf scores highest on most rows (bold in Table~\ref{tab:rq2_baselines}), and the mean AUROC of logistic regression stays within 0.01 of Self-Certainty.
-Across all five sampling settings and greedy decoding (Table~\ref{tab:rq2_auroc} in Appendix~\ref{app:results}), logistic regression is never ``better'' than both Self-Certainty and DeepConf on the same combination.
+Across all five sampling settings and greedy decoding (Table~\ref{tab:rq2_auroc} in Appendix~\ref{app:results}), two-sided 95\% comparisons over the 49 estimable cells yield ``as well'' in 6 cells against Self-Certainty and 10 against DeepConf, ``better'' in 2 against each, 0 ``worse'', and ``inconclusive'' in the remaining 41 and 37, with logistic regression never ``better'' than both baselines on the same cell.
 Under sampling as well as greedy decoding, Self-Certainty and DeepConf therefore perform comparably to logistic regression across questions.
 
 For RQ2, a classifier trained within each setting preserves correctness prediction on average up to temperature 1.0 and weakens mainly at temperature 1.5, while matching training-free Self-Certainty and DeepConf.
@@ -392,14 +397,15 @@ RQ3 asks whether the profile tells which samples of one question will be incorre
 First, the question itself explains a large share of each feature's variance (Figure~\ref{fig:rq3}a, median ICC 0.43 across the 15 features and 10 pairs of model and benchmark).
 Early in the trace, this question share is highest, with most markers for early entropy and committal uncertainty sitting between 0.50 and 0.70.
 For all three uncertainty types, the ICC then falls from the early to the middle to the late mean, and is lower for the shape features (slope and $r^2$) and for epistemic uncertainty than for entropy and committal uncertainty.
-This pattern reflects how stochastic sampling unfolds within a question.
+This early-to-late drop in ICC reflects how stochastic sampling unfolds within a question.
 Samples of the same question start from the same prompt and often share similar opening steps, so early uncertainty is anchored by the question rather than the draw.
 As sampling branches into different reasoning paths, sample-to-sample variation grows, shifting the variance towards the individual sample late in the trace.
-For RQ3, this means that early in the trace, where a stopping rule would need to act, the profile mostly tracks question difficulty, whereas sample-specific differences emerge only later once traces have diverged.
+Early in the trace, where a stopping rule would need to act, the profile therefore tracks question difficulty most strongly, whereas sample-specific differences emerge only later once traces have diverged.
 
 Second, we test correctness prediction directly within a question, because high AUROC across questions can come from ranking difficult questions rather than spotting incorrect samples.
 Using the 64 samples per question of the four shared models (Granite-4.2 has too few incorrect samples in most questions), we evaluate logistic regression trained on raw features (RQ2 classifier) and on question-centred features (centred classifier) strictly on correct and incorrect samples of the same question (Figure~\ref{fig:rq3}b).
 On the full trace (right of Figure~\ref{fig:rq3}b; per-model values in Table~\ref{tab:rq3} in Appendix~\ref{app:results}), median AUROC drops from 0.77 across questions in RQ2 to 0.60 within a question, falling below RQ2 for all 8 pairs of model and benchmark.
+Scoring the same RQ3 classifier across questions on one drawn sample per question from the 100-question set gives a median AUROC of 0.79, confirming that the drop is not an artefact of comparing across different question subsets.
 Across cut-offs, within-question AUROC stays well below the across-question curves throughout the trace (dashed against solid lines in Figure~\ref{fig:rq3}b), staying near chance up to 100 tokens and reaching 0.58 at 300 tokens (against 0.77 across questions), and remaining closer to 0.5 when restricted to samples still running (Appendix~\ref{app:results}).
 The centred classifier (blue dashed) improves only slightly (median full-trace AUROC 0.63, still well below 0.77 across questions), showing that removing between-question variation during training does not recover within-question accuracy and that the limit lies in the profile features themselves.
 Self-Certainty (orange) and DeepConf (green) follow the same pattern across cut-offs and on the full trace.
@@ -421,15 +427,17 @@ We now discuss what these findings imply for measuring uncertainty under samplin
 
 \paragraph{What per-token uncertainty measures under sampling.}
 In Section~\ref{sec:results_rq1}, sampling raises entropy along the trace but lowers $\UC$ and $\UE$ at its start (Figure~\ref{fig:rq1_shift}), even though top-token committal uncertainty rises throughout (Figure~\ref{fig:toptoken} in Appendix~\ref{app:results}).
-This happens because $\UC = p(1-p)$ is symmetric around 0.5, so drawing an unlikely token ($p = 0.05$) gives the same small $\UC$ as a confident one ($p = 0.95$) and pulls $\UE$ down too.
+The early drop occurs because $\UC = p(1-p)$ is symmetric around 0.5, so drawing an unlikely token ($p = 0.05$) gives the same small $\UC$ as a confident one ($p = 0.95$) and pulls $\UE$ down too.
 Although a classifier fitted within each sampling setting still predicts correctness at temperatures 0.6 and 1.0 (Section~\ref{sec:results_rq2}), raw $\UC$ and $\UE$ values under sampling cannot be read directly as confidence or compared against greedy thresholds.
-Evaluating $\UC$ and $\UE$ at the most likely token instead of the drawn token keeps the exact greedy definition under greedy decoding, removes this drop under sampling, and costs the same single backward pass per token.
+Evaluating $\UC$ at the most likely token instead of the drawn token keeps the exact greedy definition under greedy decoding and removes this early drop under sampling (Figure~\ref{fig:toptoken}); applying the same change to $\UE$ is a natural extension at the same single backward pass per token, expected to behave similarly via the $\UC$ bound though not yet measured directly.
 
 \paragraph{Consequences for test-time methods.}
-At standard sampling temperatures (0.6 and 1.0), profile-based ranking remains usable even from the first 300 tokens, whereas at temperature 1.5 heavy truncation removes most traces and the only detectable drops appear (by precision-recall gain; Figure~\ref{fig:rq2_pr} in Appendix~\ref{app:results}).
+At standard sampling temperatures (0.6 and 1.0), full-trace profile ranking stays within our margin on average (and after 300 tokens on all traces, though still-running GSM8K traces drop to 0.66--0.69), whereas at temperature 1.5 heavy truncation removes most traces and all full-trace ``worse'' verdicts appear (by precision-recall gain; Figure~\ref{fig:rq2_pr} in Appendix~\ref{app:results}).
 \citet{grunefeldTracingUncertaintyLanguage2026} treated the profile as a proof of concept under greedy decoding and compared it only with Self-Certainty, where the two-channel profile beat Self-Certainty on most models, without benchmarking DeepConf or weighing the per-token backward-pass cost of $\UE$.
 In our trace-channel setting under sampling (Section~\ref{sec:results_rq2}, Table~\ref{tab:rq2_baselines}), Self-Certainty and DeepConf achieve comparable AUROC across questions using only a forward pass and no training.
-When $\UE$ is needed, either for large-scale trace analysis or when scoring new traces at inference time with a fixed classifier fitted offline, the upper bound $\UE \le 2\gamma^2 \UC^2$ allows skipping most backward passes without retraining: computing $\UE$ only at tokens with $\UC \ge 0.05$ (or $\UC \ge 0.10$) and zero-filling skipped tokens cuts backward passes by about 66\% (73\%) with negligible drop-in AUROC loss, and outperforms stride skipping at equal compute (Appendix~\ref{app:gating}).
+Omitting all five epistemic features lowers mean pooled AUROC across the 49 estimable cells by only 0.009, from 0.752 to 0.743 (Appendix~\ref{app:gating}).
+When $\UE$ is still needed, either for large-scale trace analysis or when scoring new traces at inference time with a fixed classifier fitted offline, the upper bound $\UE \le 2\gamma_y^2 \UC^2$ allows skipping most backward passes without retraining.
+Computing $\UE$ only at tokens with $\UC \ge 0.05$ (or $\UC \ge 0.10$) and zero-filling skipped tokens cuts backward passes by about 66\% (73\%) with negligible drop-in AUROC loss, and outperforms stride skipping at equal compute (Appendix~\ref{app:gating}).
 Even with gating, however, whether the remaining gradient cost and classifier training pay off for online ranking remains open; on current evidence, the main advantage of separating $\UD$, $\UC$ and $\UE$ lies in diagnosing how traces behave rather than outperforming training-free scores across questions.
 
 \paragraph{Difficult questions or incorrect samples.}
@@ -451,9 +459,9 @@ Finally, because Granite-4.2 solves nearly every GSM8K and MATH-500 question, ev
 
 We extended the greedy uncertainty trace profile analysis to five sampling settings across five small LMs on GSM8K and MATH-500.
 \textbf{RQ1}: sampling shifts the profile systematically rather than adding pure noise, raising entropy along the trace and lowering committal and epistemic uncertainty at its start, for both correct and incorrect traces, and also within a single question at temperature 0.6.
-Temperature, rather than truncation, drives the size of these shifts.
-\textbf{RQ2}: logistic regression trained within each sampling setting is never detectably worse than on greedy traces by AUROC and preserves AUROC within the 0.05 margin on average, though most single-setting comparisons are inconclusive with 500 questions.
-By precision-recall gain, it likewise holds up to temperature 1.0 on the full trace, weakening at temperature 1.5 (and in one MATH-500 comparison at temperature 1.0 after 300 tokens).
+At moderate temperature (0.6), temperature rather than truncation drives the size of these shifts.
+\textbf{RQ2}: logistic regression trained within each sampling setting is never detectably worse than on greedy traces beyond our 0.05 margin by AUROC and preserves AUROC on average, though most single-setting comparisons are inconclusive with 500 questions.
+By precision-recall gain, it likewise stays within that margin up to temperature 1.0 on the full trace, weakening beyond the margin at temperature 1.5 (and in one MATH-500 comparison at temperature 1.0 after 300 tokens), while individual incorrect-positive gains already dip below zero at temperatures 0.6 and 1.0.
 Across questions, however, training-free Self-Certainty and DeepConf perform comparably to logistic regression, while gradient boosting scores lower.
 \textbf{RQ3}: the question accounts for a median of 43\% of each feature's variance (highest early in the trace).
 Within a question, however, the profile, Self-Certainty and DeepConf separate correct from incorrect samples only weakly on the full trace (median AUROC 0.60 against 0.77 across questions) and near chance early in the trace.
@@ -468,9 +476,9 @@ The six decoding settings cover two truncation rules and three temperatures rath
 
 The uncertainty types are approximations, most of all the epistemic estimate, which assumes isotropy and small changes of the parameters \cite{grunefeldIsotropicApproachEfficient2026}.
 We use only the trace channel of \citet{grunefeldTracingUncertaintyLanguage2026}, so the results say nothing about uncertainty with the final answer as the target.
-The correctness labels depend on an LM judge for answers that the parser cannot match.
+The correctness labels depend on an LM judge for 41\% of labelled responses, and our two 100-response agreement checks cover only the final-text step rather than the parsed-equivalence step (Appendix~\ref{app:labels}).
 
-RQ1 and RQ2 draw only one sampled trace per question and setting, so the bootstrap intervals in RQ2 capture variation across questions rather than across repeated sampling runs.
+RQ1 and RQ2 draw only one sampled trace per question and setting, and the paired bootstrap resamples out-of-fold predictions from one fixed fit (which can underestimate variance at small class counts), while the upper bound of our baseline-adjusted average precision falls when sampling raises the error rate.
 After the first results, we relaxed the rule for the RQ2 comparison with greedy decoding (Appendix~\ref{app:results}).
 The analysis keeps only completed traces, and the share of truncated traces rises at high temperature, so in the high-temperature settings a difference from greedy decoding may partly reflect which traces finish rather than the decoding itself.
 
@@ -508,9 +516,9 @@ Second, where the parsed answer and the reference answer differ, the judge decid
 Third, where no answer could be parsed, the judge reads the final text of the response and either labels it or reports that it has no final answer.
 Fourth, for 45 MATH-500 responses in which the parser had kept the last of several boxed answers, the judge read the final text again.
 The judge is the pinned model \texttt{openai/gpt-6-luna-20260922} with its default settings.
-The judge labelled 8,990 answers in the six-setting runs, and all judge calls of the project cost about 2.85 US dollars.
+The judge labelled 9,266 answers in the six-setting runs (41\% of the 22,573 labelled responses, plus 422 responses judged as having no final answer), and all judge calls of the project cost about 2.85 US dollars.
 
-We validated the judge on two 100-response subsets against existing labels (99\% and 94\% agreement; manual inspection confirmed half of the disagreements were parser errors).
+We validated the final-text step on two 100-response subsets against existing labels (99\% agreement on Llama-3.2 and Qwen-3, and 94\% on DeepSeek-R1-Distill, just below our planned 95\% threshold and accepted after inspecting the 6 disagreements, of which 3 were parser errors, 2 judge errors and 1 garbled output).
 
 \section{Models, Benchmarks and Licences}
 \label{app:artefacts}
@@ -542,8 +550,9 @@ Hugging Face identifier & Licence \\
 \section{Compute and Software}
 \label{app:compute}
 Generation and scoring ran on NVIDIA B200 GPUs and on 23 GB slices of them on the UCloud platform, with the gradient pass for epistemic uncertainty accounting for most of the compute.
-Generation used vLLM 0.31.0, and the code requires PyTorch 2.4, transformers 4.51 and scikit-learn 1.4 or later.
-The six-setting runs use the generation seed 1234, and the classifiers use seed 42.
+Scoring ran in bfloat16 precision with float32 accumulation for the uncertainty metrics and gradient norms.
+Generation used vLLM 0.31.0 (with a local thinking-budget patch for the reasoning models), and the code requires PyTorch 2.4, transformers 4.51 and scikit-learn 1.4 or later (pinned to 1.9.1 for exact gradient-boosting reproduction).
+The six-setting runs use generation seed 1234, the classifiers use seed 42, and the RQ3 repeats draw questions with seeds 20261118 (GSM8K) and 20261119 (MATH-500) using per-sample seeds starting at 1,000,000 and 3,000,000.
 
 \section{Predictive Modelling}
 \label{app:classifiers}
@@ -595,17 +604,21 @@ At a cut-off of 300 tokens, logistic regression reaches 0.794 for Llama-3.2, 0.8
 \subsection{Response Outcomes}
 \label{app:outcomes}
 Figure~\ref{fig:outcomes} gives the outcome counts across all 60 combinations of model, benchmark and setting; only completed traces with a label enter RQ1 and RQ2.
+The 4,096-token rerun (Section~\ref{sec:settings}) applied to all six settings on MATH-500 for Qwen-3, DeepSeek-R1-Distill and Granite-4.2, and to top-$p$ at temperature 1.5 for every model and benchmark except Qwen-3 on GSM8K.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-outcomes.pdf}
-\caption{Outcome of the 500 responses of each model, benchmark and setting after any rerun (T: temperature). Only the correct and incorrect responses enter the analysis, and a number inside a part gives its count where it fits.}
+\caption{Outcome of the 500 responses of each model, benchmark and setting after any rerun (T: temperature; DeepSeek-R1 on GSM8K under T 1.5 top-$p$ totals 499 after 1 unlabelled response is excluded). Only the correct and incorrect responses enter the analysis, and a number inside a part gives its count where it fits.}
 \label{fig:outcomes}
 \end{figure*}
 
 \FloatBarrier
 \subsection{RQ1: Token Choice and Question-Mix Control}
 \label{app:rq1}
+
+\paragraph{Chance check.}
+Across all 1,335 estimable combinations of model, benchmark, setting, correctness and feature in RQ1, 740 (55\%) have a 95\% interval excluding zero, against about 67 (5\%) expected by chance.
 
 \paragraph{Token choice and states in the committal shift.}
 At every trace token, each scored response stores the committal uncertainty of the drawn token ($\UC$) and of the most likely token at the same state ($p_{\max}(1-p_{\max})$, where $p_{\max}$ is the top-token probability), both from the same forward pass.
@@ -626,12 +639,12 @@ To control for the question, we use the 64 repeated samples at temperature 0.6 w
 For each question, we compute the net percentage of those samples above minus below the greedy trace (ties contribute zero).
 Under no shift this difference averages 0; we mark a shift as detectable when a 95\% question-bootstrap interval (2,000 resamples) excludes 0.
 In Figure~\ref{fig:rq1_within}, most samples exceed the greedy trace on entropy and fall below it on early and middle epistemic uncertainty.
-Across models and benchmarks, the median within-question shift matches RQ1's direction on all 15 features for correct traces and 14 of 15 for incorrect traces, confirming at temperature 0.6 that sampling shifts the profile of the same question rather than merely changing the mix of questions.
+Across the 10 estimable runs for correct traces and 6 for incorrect traces, the median within-question shift matches RQ1's direction on all 15 features for correct traces and 14 of 15 for incorrect traces, confirming at temperature 0.6 that sampling shifts the profile of the same question rather than merely changing the mix of questions.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{\figdir/fig-rq1-within.pdf}
-\caption{Within-question shift control for RQ1 (top-$p$ at temperature 0.6, 64 samples per question). Mean net percentage of same-correctness samples of a question above minus below the greedy trace, with correct traces in the upper and incorrect traces in the lower half of each row (filled: GSM8K, hollow: MATH-500). Above 0, sampling raises the feature; faded markers have a 95\% interval that includes 0. The RQ1 column marks whether the median within-question shift matches RQ1's direction ($\checkmark$) or not ($\times$).}
+\caption{Within-question shift control for RQ1 (top-$p$ at temperature 0.6, 64 samples per question; 10 estimable runs for correct traces and 6 for incorrect traces). Mean net percentage of same-correctness samples of a question above minus below the greedy trace, with correct traces in the upper and incorrect traces in the lower half of each row (filled: GSM8K, hollow: MATH-500). Above 0, sampling raises the feature; faded markers have a 95\% interval that includes 0. The RQ1 column marks whether the median within-question shift matches RQ1's direction ($\checkmark$) or not ($\times$).}
 \label{fig:rq1_within}
 \end{figure}
 
@@ -643,10 +656,11 @@ Across models and benchmarks, the median within-question shift matches RQ1's dir
 We had originally planned the two-sided 95\% rule that Section~\ref{sec:method_rq2} uses for Self-Certainty and DeepConf (requiring the full 95\% interval to lie inside $\pm 0.05$).
 With 500 questions per benchmark, all 40 estimable AUROC comparisons of logistic regression are inconclusive under that rule, so we relaxed it to the one-sided 90\% rule of Section~\ref{sec:method_rq2}.
 Figure~\ref{fig:rq2_sensitivity} (left) shows how the verdicts vary across interval widths (80\%, 90\%, 95\%) in a shared-question bootstrap, alongside gradient boosting and the 300-token cut-off.
-To estimate the average effect after inspecting the per-setting intervals, we averaged the 40 sampling-minus-greedy differences within each of 10,000 question resamples; for all three measures, the pooled 90\% interval lies wholly above $-0.05$ (Figure~\ref{fig:rq2_sensitivity}, right).
+To estimate the average effect after inspecting the per-setting intervals, we averaged the 40 sampling-minus-greedy differences within each of 10,000 question resamples; for all three measures, the pooled 90\% interval lies entirely above $-0.05$ (Figure~\ref{fig:rq2_sensitivity}, right).
 
 \paragraph{Precision-recall gain and all-setting AUROC table.}
-Figure~\ref{fig:rq2_pr} mirrors Figure~\ref{fig:rq2_verdicts} using precision-recall gain with incorrect traces as the positive class, showing that intervals stay near or above the $-0.05$ margin up to temperature 1.0 and drop clearly below it only at temperature 1.5 (red-filled markers for Qwen-3 on GSM8K and Qwen-2.5 on MATH-500 under min-$p$; the grey band marks the third full-trace drop, Qwen-2.5 on GSM8K under top-$p$ with correct traces positive).
+Figure~\ref{fig:rq2_pr} mirrors Figure~\ref{fig:rq2_verdicts} using precision-recall gain with incorrect traces as the positive class, showing that no interval lies entirely below the $-0.05$ margin up to temperature 1.0 (even where two point estimates at temperature 0.6 reach $-0.16$ and $-0.15$ with wide intervals, and 5 of 9 intervals below zero occur at temperatures 0.6 and 1.0, giving a per-setting pooled difference of $-0.036$, interval $-0.066$ to $-0.010$, under top-$p$ at temperature 0.6).
+The two ``worse'' verdicts beyond the margin occur at temperature 1.5 (red-filled markers for Qwen-3 on GSM8K and Qwen-2.5 on MATH-500 under min-$p$; the grey band marks the third full-trace drop, Qwen-2.5 on GSM8K under top-$p$ with correct traces positive).
 On GSM8K (Figure~\ref{fig:rq2_pr}, right), early precision-recall gain tracks the greedy curve closely at temperatures 0.6 and 1.0 and trails it under min-$p$ at temperature 1.5; the 300-token verdict bars in Figure~\ref{fig:rq2_sensitivity} (left) likewise show 0 worse verdicts by AUROC and 3 by precision-recall gain (including Qwen-2.5 on MATH-500 at temperature 1.0).
 Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six settings, comparing the full-trace AUROC of logistic regression directly against the higher of Self-Certainty and DeepConf (with the training-free baseline scoring higher in 31 of 49 estimable cells) and reporting the correct and incorrect counts of the 11 non-estimable cells.
 
@@ -660,7 +674,7 @@ Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six s
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-rq2-pr.pdf}
-\caption{As Figure~\ref{fig:rq2_verdicts}, showing precision-recall gain of logistic regression with incorrect traces as the positive class (red-filled marker: ``worse'', interval wholly below $-0.05$). The grey band gives the AUROC verdicts and the precision-recall gain verdicts with correct traces as the positive class.}
+\caption{As Figure~\ref{fig:rq2_verdicts}, showing precision-recall gain of logistic regression with incorrect traces as the positive class (red-filled marker: ``worse'', interval entirely below $-0.05$; upward arrowheads mark clipped upper bounds; right panel omits T 0.6 no cut and T 1.5 top-$p$). The grey band gives the AUROC verdicts and the precision-recall gain verdicts with correct traces as the positive class.}
 \label{fig:rq2_pr}
 \end{figure*}
 
@@ -676,7 +690,7 @@ Table~\ref{tab:rq2_auroc} extends Table~\ref{tab:rq2_baselines} across all six s
 \clearpage
 \paragraph{Gradient boosting.}
 Figure~\ref{fig:rq2_gb} repeats Figure~\ref{fig:rq2_verdicts} for gradient boosting, which leads to the same answer to RQ2 but with lower overall AUROC than logistic regression.
-Across all 49 estimable combinations of model, benchmark and setting, logistic regression beats gradient boosting in 38 of 49 (mean advantage 0.044), and Self-Certainty or DeepConf scores at least as high as gradient boosting in 42 of 49.
+Across all 49 estimable combinations of model, benchmark and setting (pooled over the five folds), logistic regression beats gradient boosting in 37 of 49 (mean advantage 0.045), and Self-Certainty or DeepConf scores at least as high as gradient boosting in 42 of 49.
 Under greedy decoding and top-$p$ at temperature 0.6, gradient boosting averages 0.696 and 0.679 against 0.743 and 0.744 for logistic regression, and never scores highest among the four methods (Table~\ref{tab:rq2_baselines}).
 Relative to greedy decoding, gradient boosting is not detectably worse except for Qwen-2.5 on GSM8K with top-$p$ at temperature 1.5, by AUROC (0.40) and by precision-recall gain with either class as the positive one, where 91\% of responses reach the token limit (Figure~\ref{fig:outcomes}).
 Compared with logistic regression, gradient boosting has more ``as well or better'' verdicts (Figure~\ref{fig:rq2_sensitivity}, GB bars), but starts from a lower greedy AUROC and stays below logistic regression at every cut-off on GSM8K (Figure~\ref{fig:rq2_gb}, right, against Figure~\ref{fig:rq2_verdicts}, right).
@@ -684,7 +698,7 @@ Compared with logistic regression, gradient boosting has more ``as well or bette
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{\figdir/fig-rq2-gb.pdf}
-\caption{As Figure~\ref{fig:rq2_verdicts}, for gradient boosting (red-filled marker: ``worse'', interval wholly below $-0.05$).}
+\caption{As Figure~\ref{fig:rq2_verdicts}, for gradient boosting (red-filled marker: ``worse'', interval entirely below $-0.05$; upward arrowheads mark clipped upper bounds; right panel omits T 0.6 no cut and T 1.5 top-$p$).}
 \label{fig:rq2_gb}
 \end{figure*}
 
@@ -693,7 +707,8 @@ Compared with logistic regression, gradient boosting has more ``as well or bette
 
 \paragraph{Per-model results, single features and still-running traces.}
 Table~\ref{tab:rq3} reports the per-model accuracy, mixed-question count, median ICC, and full-trace AUROC across and within questions for the repeated samples at temperature 0.6.
-We also computed the within-question AUROC of each single feature on the full trace, oriented in the direction of incorrect minus correct traces under top-$p$ at temperature 0.6 in RQ1: 60 of the 135 estimable combinations of feature, model and benchmark have a 95\% interval above 0.5 (maximum AUROC 0.65), with late means separating samples best and early means least.
+We also computed the within-question AUROC of each single feature on the full trace, oriented in the direction of incorrect minus correct traces under top-$p$ at temperature 0.6 in RQ1.
+Of the 135 estimable combinations of feature, model and benchmark, 60 have a 95\% interval above 0.5 (maximum AUROC 0.65), with late means separating samples best and early means least.
 Because Figure~\ref{fig:rq3}b includes shorter completed traces whole at each cut-off, the rise towards the full-trace value from 300 tokens on partly reflects traces that have already finished (a median of 80\% of samples are still running at 300 tokens and 36\% at 500 tokens).
 Restricting each cut-off strictly to still-running samples gives median within-question AUROCs at 300 tokens of 0.55 for the RQ2 classifier, 0.57 for the centred classifier, 0.59 for Self-Certainty and 0.56 for DeepConf, falling to 0.52, 0.53, 0.57 and 0.51 at 500 tokens.
 
@@ -731,9 +746,10 @@ Proposition~\ref{prop:committal} shows that no token has a higher $\UC$ than the
 Because the state is fixed, we write $p(v)$ for $p(v \mid v_{<t}, \hat\theta)$ and $p$ for the vector of all next-token probabilities.
 The logits are finite and $V$ has at least two tokens, so $0 < p(v) < 1$ for every token $v$.
 
-\begin{proposition}[$\UC$ is highest for the most likely token]
+\begin{proposition}[$\UC$ is highest for a most likely token]
 \label{prop:committal}
-Let $y^*$ be the most likely token. Every token $y \in V$ satisfies
+Let $y^*$ be a most likely token.
+Every token $y \in V$ satisfies
 \begin{equation*}
 \UC(y) \le \UC(y^*).
 \end{equation*}
@@ -745,7 +761,7 @@ For $y \ne y^*$, the difference factors as
 &\UC(y^*) - \UC(y) \\
 &\quad = \bigl(p(y^*) - p(y)\bigr)\bigl(1 - p(y^*) - p(y)\bigr).
 \end{align*}
-The first factor is not negative because $y^*$ is the most likely token.
+The first factor is not negative because $y^*$ is a most likely token.
 The second factor is not negative because the probabilities of two different tokens sum to at most 1.
 \end{proof}
 
@@ -753,23 +769,23 @@ The second factor is not negative because the probabilities of two different tok
 Let $z$ be the logits with $p = \operatorname{softmax}(z)$, let $J = \partial z / \partial\theta$ be the Jacobian of the logits at $\hat\theta$, and let $e_y$ be the vector with 1 at token $y$ and 0 elsewhere.
 Two quantities describe the state and the drawn token $y$:
 \begin{equation*}
-\gamma = \frac{\lVert J^\top (e_y - p) \rVert}{\lVert e_y - p \rVert},
+\gamma_y = \frac{\lVert J^\top (e_y - p) \rVert}{\lVert e_y - p \rVert},
 \qquad
 \rho = \sum_{v \ne y} \Bigl(\frac{p(v)}{1 - p(y)}\Bigr)^{2}.
 \end{equation*}
-The sensitivity $\gamma$ measures how strongly the parameters move the logits in the direction that changes $p(y)$, and at a fixed state it is bounded by the largest singular value of $J$.
+The sensitivity $\gamma_y$ measures how strongly the parameters move the logits in the direction that changes $p(y)$, and at a fixed state it is bounded by the largest singular value of $J$.
 The concentration $\rho$ is 1 if one other token holds all the remaining probability, and near 0 if the remaining probability is spread evenly over many tokens.
 
 \begin{proposition}[Exact relation between $\UE$ and $\UC$]
 \label{prop:epistemic}
 For every token $y \in V$,
 \begin{equation*}
-\UE = (1 + \rho)\,\gamma^2\,\UC^2
+\UE = (1 + \rho)\,\gamma_y^2\,\UC^2
 \quad\text{with}\quad 0 < \rho \le 1,
 \end{equation*}
 and therefore
 \begin{equation*}
-\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2.
+\gamma_y^2 \UC^2 \le \UE \le 2\gamma_y^2 \UC^2.
 \end{equation*}
 \end{proposition}
 \begin{proof}
@@ -790,8 +806,8 @@ Entry $y$ of $e_y - p$ is $1 - p(y)$ and every other entry is $-p(v)$, so
 Inserting the gradient and the length into Equation~\ref{eq:ue} gives
 \begin{align*}
 \UE &= p(y)^2\, \lVert J^\top (e_y - p) \rVert^2 \\
-    &= p(y)^2\, \gamma^2\, \lVert e_y - p \rVert^2 \\
-    &= (1 + \rho)\, \gamma^2\, \underbrace{p(y)^2 (1 - p(y))^2}_{\UC^2}.
+    &= p(y)^2\, \gamma_y^2\, \lVert e_y - p \rVert^2 \\
+    &= (1 + \rho)\, \gamma_y^2\, \underbrace{p(y)^2 (1 - p(y))^2}_{\UC^2}.
 \end{align*}
 
 \emph{Bounds.}
@@ -807,11 +823,11 @@ Writing $q_v = p(v)/(1 - p(y))$ for the other tokens' shares, each $q_v \in (0, 
 
 \subsection{Correlation between the Types}
 \label{app:correlation}
-The bounds tie $\UE$ to $\UC$ only up to the factor $\gamma$, which changes from token to token, so the bounds do not show how closely the profile features of the two types agree on real traces.
+The bounds tie $\UE$ to $\UC$ only up to the factor $\gamma_y$, which changes from token to token, so the bounds do not show how closely the profile features of the two types agree on real traces.
 We measure the agreement in the 57 combinations of model, benchmark and setting that have at least 30 completed traces, which hold 22,540 traces.
 In each combination, the Pearson correlation of the same feature of two types is taken over the traces, with correct and incorrect traces together.
 Committal and epistemic uncertainty agree only in part (Table~\ref{tab:type_correlation}), as the median correlation lies between 0.60 and 0.75, so a committal feature accounts for about 37 to 56\% of the variance of the matching epistemic feature.
-The agreement differs between models, and for Granite-4.2 the median correlation of the three means lies between $-0.30$ and 0.11, so its committal and epistemic means hardly agree.
+The agreement differs between models, and for Granite-4.2 the median correlation of the three means lies between $-0.30$ and 0.11, showing that trace-level sensitivity $\gamma_y$ varies inversely with $\UC$ across Granite-4.2 traces so its committal and epistemic means hardly agree.
 Rank correlations give similar medians, from 0.63 to 0.78, so a few extreme traces do not drive the result.
 A profile of committal uncertainty therefore does not stand in for a profile of epistemic uncertainty, and both types enter the analyses.
 Entropy and committal uncertainty agree more closely, with medians of 0.90 to 0.96, as both come from the next-token distribution at the same state, and most of the combinations where they agree less use top-$p$ at temperature 1.5.
@@ -838,13 +854,12 @@ $r^2$ & \begin{tabular}[t]{@{}c@{}}0.69\\{\footnotesize (0.58 to 0.78)}\end{tabu
 \subsection{Committal-Gated Epistemic Computation}
 \label{app:gating}
 
-Computing $\UE$ requires a backward pass at every token, whereas $\UC = p(1 - p)$ comes directly from the forward pass.
-Because $\UE \le 2\gamma^2 \UC^2$ (Proposition~\ref{prop:epistemic}) and low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means, we test a simple gate for scoring traces (at inference time or in offline analysis): compute $\UE$ only where $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
-Across all 49 estimable RQ2 cells (Section~\ref{sec:method_rq2}), we keep each fold's exact-trained logistic regression fixed and evaluate it drop-in at 300 tokens (Figure~\ref{fig:gating}) and on the full trace, comparing against uniform stride skipping (every $k$-th token), band gating ($\tau_{\mathrm{lo}} \le \UC \le \tau_{\mathrm{hi}}$), and omitting $\UE$ ($\UD + \UC$).
+Because $\UE \le 2\gamma_y^2 \UC^2$ (Proposition~\ref{prop:epistemic}) and $\UC = p(1 - p)$ comes free from the forward pass, we test a gate for scoring traces (offline or at inference time) that computes $\UE$ only where $\UC \ge \tau$ and sets $\UE = 0$ on skipped tokens.
+Across all 49 estimable RQ2 cells, we evaluate each fold's exact-trained logistic regression drop-in at 300 tokens (Figure~\ref{fig:gating}) and on the full trace, against stride skipping (every $k$-th token), band gating ($\tau_{\mathrm{lo}} \le \UC \le \tau_{\mathrm{hi}}$), and omitting $\UE$.
 
-In Figure~\ref{fig:gating}, committal gating with zero-filling (blue) stays flat near $r = 1$ (panel a) and tracks the exact all-token AUROC line (panel b) down to $\tau = 0.05$ and $\tau = 0.10$, cutting backward passes by about two-thirds to nearly three-quarters before dropping off above $\tau = 0.15$; full-trace and precision-recall results behave the same way, and retraining on gated features does not change the conclusion.
-Uniform stride skipping (orange) degrades much faster because it misses isolated high-uncertainty tokens, with even $k = 2$ (half of tokens) falling slightly below omitting $\UE$ altogether.
-Band gating (pink triangles) collapses both correlation and AUROC even when scoring most tokens, showing that the highest-$\UC$ tail carries most of the epistemic signal; omitting skipped tokens rather than zero-filling them likewise degrades drop-in AUROC by shifting the feature scale.
-When $\UE$ is needed, we therefore recommend committal gating with zero-filling at $\tau = 0.05$ (about 66\% fewer backward passes) or $\tau = 0.10$ (about 73\% fewer), without capping the upper tail; realising the speedup requires computing gradients selectively on gated tokens.
+In Figure~\ref{fig:gating}, zero-fill committal gating (blue) stays near $r = 1$ (panel a) and tracks exact AUROC (panel b) at $\tau = 0.05$ and $0.10$, cutting backward passes by 66\% and 73\% before dropping above $\tau = 0.15$; on the full trace, omitting $\UE$ lowers mean pooled AUROC by 0.009 (0.752 to 0.743), while zero-fill gating holds 0.752.
+Stride skipping (orange) degrades faster because it misses isolated high-uncertainty tokens, falling below omitting $\UE$ drop-in at $k = 2$; retraining keeps zero-fill gating ahead of stride (0.722 against 0.709 at 300 tokens; 0.752 against 0.748 full).
+Band gating (pink) collapses because the highest-$\UC$ tail carries most of the signal, while dropping skipped tokens shifts the feature scale drop-in (0.644 at 300 tokens; 0.666 full at $\tau = 0.05$) and still trails zero-filling at 300 tokens after retraining (0.710 against 0.722), even though retraining recovers full-trace AUROC (0.753).
+We therefore recommend zero-fill committal gating at $\tau = 0.05$ or $0.10$ whenever $\UE$ is needed; realising the speedup requires computing gradients selectively on gated tokens.
 
 \end{document}
