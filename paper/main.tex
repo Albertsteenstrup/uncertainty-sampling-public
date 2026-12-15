@@ -813,6 +813,13 @@ Rank correlations give similar medians, from 0.63 to 0.78, so a few extreme trac
 A profile of committal uncertainty therefore does not stand in for a profile of epistemic uncertainty, and both types enter the analyses.
 Entropy and committal uncertainty agree more closely, with medians of 0.90 to 0.96, as both come from the next-token distribution at the same state, and most of the combinations where they agree less use top-$p$ at temperature 1.5.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\figdir/fig-gating.pdf}
+\caption{Committal-gated $\UE$ computation against uniform stride skipping (averaged over all $k$ phase offsets) and band gating at the 300-token cut-off, mean over all 49 estimable RQ2 cells. (a) Mean Pearson correlation $r$ with exact all-token $\UE$ segment means. (b) Full 15-feature drop-in AUROC of the exact-trained logistic regression classifier; dashed and dotted lines mark exact all-token scoring (0.722) and omitting $\UE$ altogether (0.709).}
+\label{fig:gating}
+\end{figure*}
+
 \begin{table}[ht]
 \centering
 \small
@@ -832,18 +839,11 @@ $r^2$ & \begin{tabular}[t]{@{}c@{}}0.69\\{\footnotesize (0.58 to 0.78)}\end{tabu
 \label{tab:type_correlation}
 \end{table}
 
-\FloatBarrier
 \subsection{Committal-Gated Epistemic Computation}
 \label{app:gating}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{\figdir/fig-gating.pdf}
-\caption{Committal-gated $\UE$ computation against uniform stride skipping (averaged over all $k$ phase offsets) and band gating at the 300-token cut-off, mean over all 49 estimable RQ2 cells. (a) Mean Pearson correlation $r$ with exact all-token $\UE$ segment means. (b) Full 15-feature drop-in AUROC of the exact-trained logistic regression classifier; dashed and dotted lines mark exact all-token scoring (0.722) and omitting $\UE$ altogether (0.709).}
-\label{fig:gating}
-\end{figure*}
 
 Computing $\UE$ requires a backward pass at every token, whereas $\UC = p(1 - p)$ comes directly from the forward pass.
-Because $\UE \le 2\sigma^2 \UC^2$ (Proposition 2) and low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means, we test a simple test-time gate: compute $\UE$ only where $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
+Because $\UE \le 2\sigma^2 \UC^2$ (Proposition~\ref{prop:epistemic}) and low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means, we test a simple test-time gate: compute $\UE$ only where $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
 Across all 49 estimable RQ2 combinations of model, benchmark and setting (Section~\ref{sec:method_rq2}), we evaluate each fold's exact-trained logistic regression classifier drop-in on the approximated test features at 300 tokens (Figure~\ref{fig:gating}) and on the full trace, comparing against uniform stride skipping (every $k$-th token), band gating ($\tau_{\mathrm{lo}} \le \UC \le \tau_{\mathrm{hi}}$), and omitting $\UE$ ($\UD + \UC$ only).
 
 In Figure~\ref{fig:gating}, committal gating with zero-filling (blue) stays flat near $r = 1$ (panel a) and tracks the exact all-token AUROC line (panel b) down to $\tau = 0.05$ and $\tau = 0.10$, cutting backward passes by about two-thirds to nearly three-quarters before dropping off above $\tau = 0.15$; full-trace and precision-recall results behave the same way, and retraining on gated features does not change the conclusion.
