@@ -480,7 +480,6 @@ Finally, while the ICC and per-feature within-question AUROC were planned from t
 
 \section*{Ethical Considerations}
 This work uses public benchmarks and open-weight models under their licences (Appendix~\ref{app:artefacts}) and involves no human participants.
-The experiments used 1,141 GPU-hours, counted as reserved and including failed runs (Appendix~\ref{app:compute}).
 
 \section*{Acknowledgments}
 We used generative AI tools as writing and programming assistance during this work.
@@ -542,10 +541,7 @@ Hugging Face identifier & Licence \\
 
 \section{Compute and Software}
 \label{app:compute}
-Generation and scoring ran on NVIDIA B200 GPUs and on 23 GB slices of them on the UCloud platform.
-The experiments used 1,141 reserved GPU-hours, including failed and repeated runs.
-Of the 1,141 GPU-hours, 797 went to the six-setting runs, 326 to the repeated samples of RQ3 (160 of them for epistemic uncertainty on all samples of four models) and 18 to checks and side studies.
-The gradient pass for epistemic uncertainty accounts for most of the 1,141 GPU-hours, which do not include an earlier pilot in October 2026.
+Generation and scoring ran on NVIDIA B200 GPUs and on 23 GB slices of them on the UCloud platform, with the gradient pass for epistemic uncertainty accounting for most of the compute.
 Generation used vLLM 0.31.0, and the code requires PyTorch 2.4, transformers 4.51 and scikit-learn 1.4 or later.
 The six-setting runs use the generation seed 1234, and the classifiers use seed 42.
 
