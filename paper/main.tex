@@ -801,6 +801,13 @@ Inserting the gradient and the length into Equation~\ref{eq:ue} gives
 Writing $q_v = p(v)/(1 - p(y))$ for the other tokens' shares, each $q_v \in (0, 1]$ satisfies $0 < q_v^2 \le q_v$ and $\sum_{v \ne y} q_v = 1$, so $0 < \rho = \sum_{v \ne y} q_v^2 \le 1$.
 \end{proof}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\figdir/fig-gating.pdf}
+\caption{Committal-gated $\UE$ computation against uniform stride skipping (averaged over all $k$ phase offsets) and band gating at the 300-token cut-off, mean over all 49 estimable RQ2 cells. (a) Mean Pearson correlation $r$ with exact all-token $\UE$ segment means. (b) Full 15-feature drop-in AUROC of the exact-trained logistic regression classifier; dashed and dotted lines mark exact all-token scoring (0.722) and omitting $\UE$ altogether (0.709).}
+\label{fig:gating}
+\end{figure*}
+
 \subsection{Correlation between the Types}
 \label{app:correlation}
 The bounds tie $\UE$ to $\UC$ only up to the factor $\gamma$, which changes from token to token, so the bounds do not show how closely the profile features of the two types agree on real traces.
@@ -811,13 +818,6 @@ The agreement differs between models, and for Granite-4.2 the median correlation
 Rank correlations give similar medians, from 0.63 to 0.78, so a few extreme traces do not drive the result.
 A profile of committal uncertainty therefore does not stand in for a profile of epistemic uncertainty, and both types enter the analyses.
 Entropy and committal uncertainty agree more closely, with medians of 0.90 to 0.96, as both come from the next-token distribution at the same state, and most of the combinations where they agree less use top-$p$ at temperature 1.5.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{\figdir/fig-gating.pdf}
-\caption{Committal-gated $\UE$ computation against uniform stride skipping (averaged over all $k$ phase offsets) and band gating at the 300-token cut-off, mean over all 49 estimable RQ2 cells. (a) Mean Pearson correlation $r$ with exact all-token $\UE$ segment means. (b) Full 15-feature drop-in AUROC of the exact-trained logistic regression classifier; dashed and dotted lines mark exact all-token scoring (0.722) and omitting $\UE$ altogether (0.709).}
-\label{fig:gating}
-\end{figure*}
 
 \begin{table}[ht]
 \centering
