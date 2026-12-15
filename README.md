@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="paper/main.pdf">
+    <img src="paper/page1.png" alt="First page of Uncertainty Trace Profiles under Stochastic Decoding" width="700">
+  </a>
+</p>
+
 # Uncertainty Trace Profiles under Stochastic Decoding
 
 Code, aggregated results, and LaTeX source for *Uncertainty Trace Profiles under Stochastic Decoding*.
