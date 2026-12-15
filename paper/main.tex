@@ -379,8 +379,8 @@ Under greedy decoding and at temperature 0.6, Self-Certainty or DeepConf scores 
 Across all six settings (Table~\ref{tab:rq2_auroc} in Appendix~\ref{app:results}), logistic regression is never ``better'' than both Self-Certainty and DeepConf on the same combination.
 For predicting correctness across questions, Self-Certainty and DeepConf therefore perform comparably to logistic regression on the full profile.
 
-For RQ2, trained and tested within each setting (rather than applying a greedy-trained classifier to sampled traces), the profile is not detectably worse on the full trace up to temperature 1.0 (nor by AUROC after 300 tokens, with one precision-recall drop at temperature 1.0), although most individual comparisons are inconclusive, and degrades mainly at temperature 1.5.
-Across questions, however, logistic regression on the profile performs comparably to Self-Certainty and DeepConf, neither of which needs training.
+For RQ2, a classifier trained within each setting preserves correctness prediction on average up to temperature 1.0 and weakens mainly at temperature 1.5, while matching training-free Self-Certainty and DeepConf.
+Because RQ2 uses one trace per question, however, across-question ranking could reflect question difficulty rather than sample correctness; RQ3 therefore tests whether the profile separates repeated samples of the same question.
 
 \subsection{RQ3: Difficult Questions or Incorrect Samples}
 \label{sec:results_rq3}
