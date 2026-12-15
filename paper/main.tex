@@ -80,6 +80,7 @@ For RQ2, logistic regression trained within a sampling setting is not detectably
 Across questions, however, training-free Self-Certainty and DeepConf perform comparably to logistic regression, while gradient boosting scores lower.
 For RQ3, the profile mostly reflects which question is difficult rather than which sample is incorrect.
 Across questions, with one trace per question, the AUROC of logistic regression on the profile is 0.77, but within a question it is only 0.60 and close to chance early in the trace.
+Code and aggregated results are available on GitHub.\footnote{\url{https://github.com/Albertsteenstrup/uncertainty-sampling-public}}
 
 \section{Related Work}
 \label{sec:related_work}
@@ -143,7 +144,7 @@ Temp. & Truncation & Role \\
 \label{sec:pipeline}
 
 RQ1 and RQ2 compare uncertainty values between decoding settings, so the values must be computed in the same way in every setting.
-We generate each response once with vLLM \cite{kwonEfficientMemoryManagement2023} and store it.
+We generate each response once with vLLM \mbox{\cite{kwonEfficientMemoryManagement2023}} and store it.
 Entropy needs the full next-token distribution and epistemic uncertainty needs a gradient, but vLLM returns neither.
 A second pass therefore feeds the stored response back into the model token by token (teacher forcing) and computes the uncertainty at each token that the model actually generated.
 For epistemic uncertainty, this needs one backward pass at every trace token, which takes most of the compute (Appendix~\ref{app:compute}).
