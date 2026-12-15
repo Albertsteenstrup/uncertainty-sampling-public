@@ -1147,59 +1147,11 @@ def epistemic_gating():
     fig.savefig(OUT / "fig-gating.pdf", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
-    rows_spec = [
-        ("exact", "Exact (all tokens)"),
-        ("gate>=0.05", "$\\UC \\ge 0.05$ (zero-fill)"),
-        ("gate>=0.10", "$\\UC \\ge 0.10$ (zero-fill)"),
-        ("gate>=0.15", "$\\UC \\ge 0.15$ (zero-fill)"),
-        ("gate>=0.20", "$\\UC \\ge 0.20$ (zero-fill)"),
-        ("stride=2", "Stride $k=2$"),
-        ("stride=3", "Stride $k=3$"),
-        ("stride=4", "Stride $k=4$"),
-        ("stride=5", "Stride $k=5$"),
-        ("band[0.05,0.20]", "Band $[0.05, 0.20]$"),
-        ("band[0.00,0.20]", "Band $[0.00, 0.20]$"),
-        ("cond>=0.05", "$\\UC \\ge 0.05$ (no zero-fill)"),
-        ("no_epistemic", "No $\\UE$ ($\\UD+\\UC$)"),
-    ]
-
-    def fmt_delta(v):
-        if abs(v) < 0.0005:
-            return "$0.000$"
-        return f"${v:+.3f}$"
-
-    def fmt_row(s, k, is_none=False):
-        r = s.loc[k]
-        bwd = f"{r['bwd']:.1f}"
-        rm = "---" if is_none else f"{r['r']:.3f}"
-        ue = "---" if is_none else f"{r['ue_di']:.3f}"
-        al = f"{r['all_di']:.3f} ({fmt_delta(r['d_all_di'])})" if k != "exact" else f"{r['all_di']:.3f}"
-        pg = f"{r['prg_di']:.3f}"
-        return f"{bwd} & {rm} & {ue} & {al} & {pg}"
-
-    hdr_cols = (
-        "\\begin{tabular}[c]{@{}c@{}}Bwd.\\\\(\\%)\\end{tabular} & "
-        "$r$ & "
-        "$\\UE$ & "
-        "\\begin{tabular}[c]{@{}c@{}}Full\\\\($\\Delta$)\\end{tabular} & "
-        "\\begin{tabular}[c]{@{}c@{}}Precision-\\\\recall\\end{tabular}"
-    )
-    lines = [
-        "\\begin{tabular}{lccccc|ccccc}",
-        "\\toprule",
-        " & \\multicolumn{5}{c|}{First 300 tokens} & \\multicolumn{5}{c}{Full trace} \\\\",
-        f"Strategy & {hdr_cols} & {hdr_cols} \\\\",
-        "\\midrule",
-    ]
-    for i, (k, lab) in enumerate(rows_spec):
-        if k in ("stride=2", "band[0.05,0.20]", "no_epistemic"):
-            lines.append("\\midrule")
-        is_none = (k == "no_epistemic")
-        lines.append(f"{lab} & {fmt_row(s300, k, is_none)} & {fmt_row(sfull, k, is_none)} \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}"]
-    (OUT / "tab-gating.tex").write_text("\n".join(lines) + "\n")
-    NUM["gating_300"] = {k: {c: round(float(s300.loc[k, c]), 4) for c in s300.columns} for k, _ in rows_spec}
-    NUM["gating_full"] = {k: {c: round(float(sfull.loc[k, c]), 4) for c in sfull.columns} for k, _ in rows_spec}
+    keys = ["exact", "gate>=0.05", "gate>=0.10", "gate>=0.15", "gate>=0.20",
+            "stride=2", "stride=3", "stride=4", "stride=5",
+            "band[0.05,0.20]", "band[0.00,0.20]", "cond>=0.05", "no_epistemic"]
+    NUM["gating_300"] = {k: {c: round(float(s300.loc[k, c]), 4) for c in s300.columns} for k in keys}
+    NUM["gating_full"] = {k: {c: round(float(sfull.loc[k, c]), 4) for c in sfull.columns} for k in keys}
 
 
 def main():

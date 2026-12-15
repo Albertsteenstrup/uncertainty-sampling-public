@@ -834,34 +834,13 @@ $r^2$ & \begin{tabular}[t]{@{}c@{}}0.69\\{\footnotesize (0.58 to 0.78)}\end{tabu
 \label{fig:gating}
 \end{figure*}
 
-Computing $\UE$ requires a backward pass at each token, whereas $\UC = p(1 - p)$ is already available from the forward pass.
-Because $\UE \le 2\sigma^2 \UC^2$ at each state (Section~\ref{sec:uncertainty}) and empirically the Jacobian scale varies far less than $\UC^2$ across tokens (tokens with $\UC < 0.05$ carry under 2\% of total $\UE$ mass), low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means.
-This suggests a test-time gating rule: compute $\UE$ only at tokens with $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
+Computing $\UE$ requires a backward pass at every token, whereas $\UC = p(1 - p)$ comes directly from the forward pass.
+Because $\UE \le 2\sigma^2 \UC^2$ (Proposition 2) and low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means, we test a simple test-time gate: compute $\UE$ only where $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
+Across all 49 estimable RQ2 combinations of model, benchmark and setting (Section~\ref{sec:method_rq2}), we evaluate each fold's exact-trained logistic regression classifier drop-in on the approximated test features at 300 tokens (Figure~\ref{fig:gating}) and on the full trace, comparing against uniform stride skipping (every $k$-th token), band gating ($\tau_{\mathrm{lo}} \le \UC \le \tau_{\mathrm{hi}}$), and omitting $\UE$ ($\UD + \UC$ only).
 
-We test this committal gate across all 49 estimable RQ2 combinations of model, benchmark and setting, using the exact RQ2 five-fold splits and regularised logistic regression (Section~\ref{sec:method_rq2}) at both the 300-token cut-off and the full trace.
-We compare against uniform stride skipping (computing $\UE$ on every $k$-th token, averaged over all $k$ phase offsets), band gating ($\tau_{\mathrm{lo}} \le \UC \le \tau_{\mathrm{hi}}$, which skips the highest-$\UC$ tokens as well), dropping skipped tokens instead of zero-filling them, and omitting $\UE$ altogether ($\UD + \UC$ only).
-To match online deployment without retraining, each fold's classifier is fitted on exact all-token features and evaluated drop-in on the approximated test features; retraining on gated features yields nearly identical AUROC (within 0.001 at $\tau \le 0.10$).
-
-Committal gating with zero-filling preserves the epistemic features and classifier performance while removing most backward passes (Figure~\ref{fig:gating}, Table~\ref{tab:gating}).
-At $\tau = 0.05$, backward passes drop to a mean of 34.5\% of tokens at the 300-token cut-off (range 19.7\% to 42.3\% across cells, from 25.3\% on Qwen-2.5 to 40.9\% on Granite-4.2) and 33.6\% on the full trace, while mean Pearson correlation with the exact $\UE$ segment means remains $r = 0.9999$ (minimum 0.9997 at 300 tokens).
-Full-profile drop-in AUROC changes by less than 0.001 (0.722 against 0.722 at 300 tokens; 0.752 against 0.752 on the full trace), and precision-recall gain with incorrect traces as the positive class stays unchanged at 0.179 and 0.205.
-Raising the threshold to $\tau = 0.10$ cuts backward passes further to 27.2\% at 300 tokens and 26.6\% on the full trace with $r = 0.995$ and $0.996$ and drop-in AUROC within 0.001 of exact; above $\tau = 0.15$, accuracy drops noticeably ($\Delta = -0.014$ at $\tau = 0.20$).
-
-Uniform stride skipping degrades much faster because it misses isolated high-uncertainty tokens (Table~\ref{tab:gating}).
-Even stride $k = 2$ (50.0\% of backward passes) lowers 300-token drop-in AUROC to 0.707, slightly below omitting $\UE$ altogether (0.709).
-At 300 tokens, $\UC \ge 0.05$ beats stride $k = 3$ on all 49 cells by $r$, 45 of 49 by drop-in AUROC and 46 of 49 by precision-recall gain; $\UC \ge 0.10$ beats stride $k = 2$ on 43 of 49 cells by drop-in AUROC using nearly half as many backward passes.
-Two controls confirm why the upper tail and zero-filling both matter: capping $\UC \le 0.20$ loses most epistemic signal even at 85.4\% backward passes ($r = 0.619$, AUROC 0.691) because the few highest-$\UC$ tokens carry most of the epistemic mass, and omitting skipped tokens instead of zero-filling them collapses drop-in AUROC to 0.644 because averaging only over uncertain tokens shifts the feature scale relative to training.
-
-For test-time use with a trained profile classifier, we therefore recommend committal gating with zero-filling at $\tau = 0.05$ as a nearly lossless default (about 66\% fewer backward passes) or $\tau = 0.10$ under tighter compute budgets (about 73\% fewer backward passes), without capping the upper tail.
-These figures count avoided backward passes rather than wall-clock runtime; realising the speedup in deployment requires computing gradients selectively on gated tokens rather than differentiating every generation step.
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.2pt}
-\input{\figdir/tab-gating}
-\caption{Test-time $\UE$ approximation strategies averaged over all 49 estimable RQ2 cells at the 300-token cut-off and on the full trace. Bwd.\ (\%): mean share of tokens receiving a backward pass. $r$: mean Pearson correlation with exact $\UE$ segment means. $\UE$ and Full ($\Delta$ vs exact) report drop-in AUROC of the exact-trained fold classifier using $\UE$ features only or the full 15-feature profile; Precision-recall reports full-profile drop-in precision-recall gain with incorrect traces as the positive class. Strides average over all $k$ phase offsets.}
-\label{tab:gating}
-\end{table*}
+In Figure~\ref{fig:gating}, committal gating with zero-filling (blue) stays flat near $r = 1$ (panel a) and tracks the exact all-token AUROC line (panel b) down to $\tau = 0.05$ and $\tau = 0.10$, cutting backward passes by about two-thirds to nearly three-quarters before dropping off above $\tau = 0.15$; full-trace and precision-recall results behave the same way, and retraining on gated features does not change the conclusion.
+Uniform stride skipping (orange) degrades much faster because it misses isolated high-uncertainty tokens, with even $k = 2$ (half of all tokens) falling slightly below omitting $\UE$ altogether.
+Band gating (pink triangles) collapses both correlation and AUROC even when scoring most tokens, showing that the highest-$\UC$ tail carries most of the epistemic signal; omitting skipped tokens rather than zero-filling them likewise degrades drop-in AUROC by shifting the feature scale relative to training.
+For test-time use with a trained profile classifier, we therefore recommend committal gating with zero-filling at $\tau = 0.05$ (about 66\% fewer backward passes) or $\tau = 0.10$ (about 73\% fewer), without capping the upper tail, noting that realising the speedup in deployment requires computing gradients selectively on gated tokens rather than differentiating every step.
 
 \end{document}
