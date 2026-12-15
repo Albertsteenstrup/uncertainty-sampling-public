@@ -182,7 +182,7 @@ With the generated token $y$ as the target, they form the trace channel of \cite
 To interpret RQ1, we separate two effects of sampling.
 Sampling moves the trace into other states, which can change all three types, and it can draw tokens other than the most likely one.
 Entropy $\UD$ sums over the whole vocabulary, so only the move into other states affects it.
-At a fixed state, drawing a token other than the most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2 \le 2\sigma^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma$ measures how strongly the parameters move the logits in the direction that changes the drawn token's probability, and $\sigma$ is the largest singular value of the logit Jacobian.
+At a fixed state, drawing a token other than the most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma$ measures how strongly the parameters move the logits in the direction that changes the drawn token's probability.
 At a fixed state, low $\UC$ therefore forces $\UE$ to be small as well, whereas across states $\UE$ and $\UC$ still differ because $\gamma$ varies from token to token (Appendix~\ref{app:correlation}).
 
 \subsection{Uncertainty Trace Profile}
@@ -308,7 +308,7 @@ The early entropy mean (dark blue) rises less, so the entropy slope (orange) ris
 Entropy does not depend on which token is drawn (Section~\ref{sec:uncertainty}), so its rise means that sampled traces reach states where the model spreads its probability more widely.
 
 Second, sampling lowers the level of committal uncertainty $\UC$ (middle panel) and epistemic uncertainty $\UE$ (right panel) at the start of the trace (dark blue below zero).
-By the definitions in Section~\ref{sec:uncertainty}, a drawn token that is not the most likely one never has a higher $\UC$ at a fixed state than the most likely token, and $\UE$ is at most $2\sigma^2 \UC^2$, so less likely drawn tokens can lower both types even where the states become less certain.
+By the definitions in Section~\ref{sec:uncertainty}, a drawn token that is not the most likely one never has a higher $\UC$ at a fixed state than the most likely token, and $\UE$ is at most $2\gamma^2 \UC^2$, so less likely drawn tokens can lower both types even where the states become less certain.
 To separate token choice from state change, we also compute Cohen's $d$ for the committal uncertainty of the most likely token, which depends on the state alone (Figure~\ref{fig:toptoken} in Appendix~\ref{app:results}).
 Except under top-$p$ at temperature 1.5, this state-only committal uncertainty rises throughout the trace, showing that sampled traces reach less certain states from the start and that only drawing less likely tokens makes $\UC$ fall early.
 Because the token-choice effect is stronger early than late, less certain states outweigh it late in the trace, where $\UC$ rises slightly and $\UE$ stays near zero.
@@ -428,7 +428,7 @@ Evaluating $\UC$ and $\UE$ at the most likely token instead of the drawn token k
 At standard sampling temperatures (0.6 and 1.0), profile-based ranking remains usable even from the first 300 tokens, whereas at temperature 1.5 heavy truncation removes most traces and the only detectable drops appear (by precision-recall gain; Figure~\ref{fig:rq2_pr} in Appendix~\ref{app:results}).
 \citet{grunefeldTracingUncertaintyLanguage2026} treated the profile as a proof of concept under greedy decoding and compared it only with Self-Certainty, where the two-channel profile beat Self-Certainty on most models, without benchmarking DeepConf or weighing the per-token backward-pass cost of $\UE$.
 In our trace-channel setting under sampling (Section~\ref{sec:results_rq2}, Table~\ref{tab:rq2_baselines}), Self-Certainty and DeepConf achieve comparable AUROC across questions using only a forward pass and no training.
-When $\UE$ is needed at test time, the upper bound $\UE \le 2\sigma^2 \UC^2$ allows skipping most backward passes without retraining: computing $\UE$ only at tokens with $\UC \ge 0.05$ (or $\UC \ge 0.10$) and zero-filling skipped tokens cuts backward passes by about 66\% (73\%) with negligible drop-in AUROC loss, and outperforms stride skipping at equal compute (Appendix~\ref{app:gating}).
+When $\UE$ is needed at test time, the upper bound $\UE \le 2\gamma^2 \UC^2$ allows skipping most backward passes without retraining: computing $\UE$ only at tokens with $\UC \ge 0.05$ (or $\UC \ge 0.10$) and zero-filling skipped tokens cuts backward passes by about 66\% (73\%) with negligible drop-in AUROC loss, and outperforms stride skipping at equal compute (Appendix~\ref{app:gating}).
 Even with gating, however, whether the remaining gradient cost and classifier training pay off for online ranking remains open; on current evidence, the main advantage of separating $\UD$, $\UC$ and $\UE$ lies in diagnosing how traces behave rather than outperforming training-free scores across questions.
 
 \paragraph{Difficult questions or incorrect samples.}
@@ -760,7 +760,7 @@ Two quantities describe the state and the drawn token $y$:
 \qquad
 \rho = \sum_{v \ne y} \Bigl(\frac{p(v)}{1 - p(y)}\Bigr)^{2}.
 \end{equation*}
-The sensitivity $\gamma$ measures how strongly the parameters move the logits in the direction that changes $p(y)$, and it is at most the largest singular value $\sigma$ of $J$.
+The sensitivity $\gamma$ measures how strongly the parameters move the logits in the direction that changes $p(y)$, and at a fixed state it is bounded by the largest singular value of $J$.
 The concentration $\rho$ is 1 if one other token holds all the remaining probability, and near 0 if the remaining probability is spread evenly over many tokens.
 
 \begin{proposition}[Exact relation between $\UE$ and $\UC$]
@@ -772,7 +772,7 @@ For every token $y \in V$,
 \end{equation*}
 and therefore
 \begin{equation*}
-\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2 \le 2\sigma^2 \UC^2.
+\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2.
 \end{equation*}
 \end{proposition}
 \begin{proof}
@@ -799,7 +799,6 @@ Inserting the gradient and the length into Equation~\ref{eq:ue} gives
 
 \emph{Bounds.}
 The shares $p(v) / (1 - p(y))$ of the other tokens are positive and sum to 1, so the sum of their squares satisfies $0 < \rho \le 1$.
-The last bound follows from $\gamma \le \sigma$.
 \end{proof}
 
 \subsection{Correlation between the Types}
@@ -843,7 +842,7 @@ $r^2$ & \begin{tabular}[t]{@{}c@{}}0.69\\{\footnotesize (0.58 to 0.78)}\end{tabu
 \label{app:gating}
 
 Computing $\UE$ requires a backward pass at every token, whereas $\UC = p(1 - p)$ comes directly from the forward pass.
-Because $\UE \le 2\sigma^2 \UC^2$ (Proposition~\ref{prop:epistemic}) and low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means, we test a simple test-time gate: compute $\UE$ only where $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
+Because $\UE \le 2\gamma^2 \UC^2$ (Proposition~\ref{prop:epistemic}) and low-$\UC$ tokens contribute almost nothing to the $\UE$ segment means, we test a simple test-time gate: compute $\UE$ only where $\UC \ge \tau$ and set $\UE = 0$ on skipped tokens.
 Across all 49 estimable RQ2 combinations of model, benchmark and setting (Section~\ref{sec:method_rq2}), we evaluate each fold's exact-trained logistic regression classifier drop-in on the approximated test features at 300 tokens (Figure~\ref{fig:gating}) and on the full trace, comparing against uniform stride skipping (every $k$-th token), band gating ($\tau_{\mathrm{lo}} \le \UC \le \tau_{\mathrm{hi}}$), and omitting $\UE$ ($\UD + \UC$ only).
 
 In Figure~\ref{fig:gating}, committal gating with zero-filling (blue) stays flat near $r = 1$ (panel a) and tracks the exact all-token AUROC line (panel b) down to $\tau = 0.05$ and $\tau = 0.10$, cutting backward passes by about two-thirds to nearly three-quarters before dropping off above $\tau = 0.15$; full-trace and precision-recall results behave the same way, and retraining on gated features does not change the conclusion.
