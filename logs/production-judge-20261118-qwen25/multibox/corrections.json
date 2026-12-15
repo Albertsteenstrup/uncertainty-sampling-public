@@ -1,0 +1,124 @@
+{
+ "protocol": "multibox_label_correction_v1",
+ "judge_protocol": "final_answer_judgment_v1",
+ "pinned_model": "openai/gpt-6-luna-20260922",
+ "rule": "wrong -> correct only when the judge finds one stated final answer equivalent to the reference; otherwise the v2 label stays",
+ "label_files": {
+  "logs/production-judge-20261118-qwen25/final-labels.json": "438acb26e21d4b4e646cc86515b203f4e8c095193356e4923c9d81b170643634"
+ },
+ "plan_sha256": "950d37783fb5827ffde78fcc773ae806fdfc3a0ad18999f8373bae9920abc74d",
+ "written_at": "2026-11-18T12:46:14.427075+00:00",
+ "counts": {
+  "kept_wrong": 6
+ },
+ "rows": [
+  {
+   "id": "03f74ed3bc9752001072dc69ac024eb4b58a3437ef7ddd106dc21dc850653084",
+   "source_key": "qwen2.5-0.5b_math-500_minp0.1-t1.5",
+   "question_id": 44,
+   "reference_answer": "1.25",
+   "boxed_answers": [
+    "-0.75",
+    "0.75"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "-0.75 miles (that is, 0.75 miles north of the starting point)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "b8533f155ea40ad72aeefdf8c353e48982c681990699acb688d4d7490386d446",
+   "source_key": "qwen2.5-0.5b_math-500_minp0.1-t1.5",
+   "question_id": 433,
+   "reference_answer": ".35625",
+   "boxed_answers": [
+    "0.35",
+    "0.353535...\\)"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "0.353535...",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "5e81d1b5a4d2ad1f24539cd7bece67efbb840725b3e057309df918dc40455cf3",
+   "source_key": "qwen2.5-0.5b_math-500_nocut-t0.6",
+   "question_id": 277,
+   "reference_answer": "\\sqrt{53}",
+   "boxed_answers": [
+    "\\sqrt{7} \\text{ or } \\sqrt{8}",
+    "\\sqrt{7}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "a0ef12abe1b5c35102d6fe3857793725ff1ec35b7f70e0664db512e6dd39499a",
+   "source_key": "qwen2.5-0.5b_math-500_topp0.95-t0.6",
+   "question_id": 277,
+   "reference_answer": "\\sqrt{53}",
+   "boxed_answers": [
+    "\\sqrt{7} \\text{ or } \\sqrt{8}",
+    "\\sqrt{7}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "\\(\\sqrt{7}\\)",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "16b380742aeb4c96090e1ff7874d6162dc5305942a3705f47214b2a605ea5309",
+   "source_key": "qwen2.5-0.5b_math-500_topp0.95-t0.6",
+   "question_id": 363,
+   "reference_answer": "2",
+   "boxed_answers": [
+    "\\frac{\\sqrt{7}}{2}",
+    "-\\frac{\\sqrt{7}}{2}"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": true,
+   "stated_answer": "The number is \\(\\frac{\\sqrt{7}}{2}\\) or \\(-\\frac{\\sqrt{7}}{2}\\).",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  },
+  {
+   "id": "ceaead7fef179e17a740a7e7b89ab6eec7c421dc826212e77fa141479fdca758",
+   "source_key": "qwen2.5-0.5b_math-500_topp0.95-t1.0",
+   "question_id": 342,
+   "reference_answer": "2",
+   "boxed_answers": [
+    "2",
+    "3"
+   ],
+   "judge_state": "complete",
+   "final_answer_stated": false,
+   "stated_answer": "2 or 3",
+   "equivalent": false,
+   "old_status": "judged",
+   "old_is_correct": false,
+   "new_status": "judged",
+   "new_is_correct": false
+  }
+ ]
+}

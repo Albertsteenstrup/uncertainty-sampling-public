@@ -1,0 +1,13 @@
+{
+ "protocol": "multibox_label_correction_v1",
+ "judge_protocol": "final_answer_judgment_v1",
+ "pinned_model": "openai/gpt-6-luna-20260922",
+ "rule": "wrong -> correct only when the judge finds one stated final answer equivalent to the reference; otherwise the v2 label stays",
+ "label_files": {
+  "logs/production-judge-20261118-granite/final-labels.json": "e66ee3539b52741f4b43a6df8c8398d7503441672e59e1fa672e9f108e2ddaf3"
+ },
+ "plan_sha256": "eed7c6f5b6ef6588ae043766915e2b973370e94c0bf125824877db8c9b80d1be",
+ "written_at": "2026-11-18T15:11:26.892893+00:00",
+ "counts": {},
+ "rows": []
+}

@@ -5,7 +5,14 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/
-logs/
+logs/**
+!logs/**/
+!logs/**/*.py
+!logs/**/final-labels.json
+!logs/**/corrections.json
+!logs/**/agreement-check.json
+!logs/**/agreement-override.json
+logs/**/v1/
 output/
 tmp/
 paper/*.aux

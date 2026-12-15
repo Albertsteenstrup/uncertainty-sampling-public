@@ -99,7 +99,7 @@ def generate(args, prompts, sampler, model_name, model_path, model_type):
             hf_token=args.hf_token,
             enforce_eager=args.eager,
             gpu_memory_utilization=args.gpu_memory_utilization,
-            max_model_len=args.max_model_len,
+            max_model_len=args.max_model_len or (8192 if model_name.startswith("granite-4.2") else None),
         )
 
     from utils.hf_generation import generate_hf_responses

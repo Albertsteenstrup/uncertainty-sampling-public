@@ -12,7 +12,7 @@ from utils.production_locks import directory_lease
 from utils.production_lineage import code_matches
 
 MODELS = ("qwen2.5-0.5b", "qwen3-0.6b", "llama-3.2-1b",
-          "deepseek-r1-distill-qwen-1.5b")
+          "deepseek-r1-distill-qwen-1.5b", "granite-4.2-3b")
 DATASETS = {"gsm8k": 1319, "math-500": 500}
 SAMPLERS = ("greedy", "topp0.95-t0.6", "topp0.95-t1.0", "topp0.95-t1.5",
             "nocut-t0.6", "minp0.1-t1.5")

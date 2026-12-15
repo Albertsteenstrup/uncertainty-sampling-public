@@ -69,9 +69,9 @@ class PredictionWithinTest(unittest.TestCase):
         y = (rng.random(len(q)) < p).astype(int)
         s = p.copy()
         r = W.across_within(y, s, q, draws=200, n_resamples=200)
-        self.assertGreater(r["across"], 0.75)
+        self.assertGreater(r["across_repeats"], 0.75)
         self.assertAlmostEqual(r["within"], 0.5)
-        self.assertGreater(r["gap_lo"], 0)
+        self.assertGreater(r["gap_repeats_lo"], 0)
 
     def test_sample_signal_is_perfect_within(self):
         q = np.repeat(np.arange(30), 10)
