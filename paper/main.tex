@@ -182,7 +182,7 @@ With the generated token $y$ as the target, they form the trace channel of \cite
 To interpret RQ1, we separate two effects of sampling.
 Sampling moves the trace into other states, which can change all three types, and it can draw tokens other than the most likely one.
 Entropy $\UD$ sums over the whole vocabulary, so only the move into other states affects it.
-At a fixed state, drawing a token other than the most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2 \le 2\sigma^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma$ is the parameter sensitivity of the drawn token's logit and $\sigma$ is the largest singular value of the logit Jacobian.
+At a fixed state, drawing a token other than the most likely one can never raise $\UC$ above the most likely token's value, and $\UE$ obeys $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2 \le 2\sigma^2 \UC^2$ (both derived in Appendix~\ref{app:bounds}), where $\gamma$ measures how strongly the parameters move the logits in the direction that changes the drawn token's probability, and $\sigma$ is the largest singular value of the logit Jacobian.
 At a fixed state, low $\UC$ therefore forces $\UE$ to be small as well, whereas across states $\UE$ and $\UC$ still differ because $\gamma$ varies from token to token (Appendix~\ref{app:correlation}).
 
 \subsection{Uncertainty Trace Profile}
@@ -729,69 +729,77 @@ The second sample counts five people and obtains 4.8, and its entropy peaks at 2
 \label{app:bounds}
 
 \subsection{Derivation of the Bounds}
+Section~\ref{sec:uncertainty} uses two bounds that hold at a fixed state.
+Proposition~\ref{prop:committal} shows that no token has a higher $\UC$ than the most likely token, and Proposition~\ref{prop:epistemic} shows how $\UC$ limits $\UE$.
+Because the state is fixed, we write $p(v)$ for $p(v \mid v_{<t}, \hat\theta)$ and $p$ for the vector of all next-token probabilities.
+The logits are finite and $V$ has at least two tokens, so $0 < p(v) < 1$ for every token $v$.
 
-\begin{proposition}[Committal uncertainty at a fixed state]
-At a fixed state with next-token distribution $p$ over vocabulary $V$ and maximum probability $p_{\max} = \max_{v \in V} p(v)$, every token $y \in V$ satisfies
+\begin{proposition}[$\UC$ is highest for the most likely token]
+\label{prop:committal}
+Let $y^*$ be the most likely token. Every token $y \in V$ satisfies
 \begin{equation*}
-\UC(y) \le p_{\max}(1 - p_{\max}).
+\UC(y) \le \UC(y^*).
 \end{equation*}
 \end{proposition}
 \begin{proof}
-Let $f(q) = q(1 - q)$ on $[0, 1]$, and let $y^* \in \arg\max_{v \in V} p(v)$ so that $p(y^*) = p_{\max}$.
-Because $f'(q) = 1 - 2q$, $f$ increases on $[0, 0.5]$ and is symmetric around $0.5$, meaning $f(1 - q) = f(q)$.
-We consider two cases.
-If $p_{\max} \le 0.5$, every token has $p(y) \le p_{\max} \le 0.5$, so monotonicity on $[0, 0.5]$ gives $f(p(y)) \le f(p_{\max})$.
-If $p_{\max} > 0.5$, equality holds for $y = y^*$; for any other token $y \ne y^*$, non-negativity and $\sum_{v \in V} p(v) = 1$ give
-\begin{equation*}
-p(y) \le \sum_{w \ne y^*} p(w) = 1 - p_{\max} < 0.5.
-\end{equation*}
-Monotonicity on $[0, 0.5]$ and symmetry around $0.5$ then yield $f(p(y)) \le f(1 - p_{\max}) = f(p_{\max})$.
-Hence $\UC(y) = f(p(y)) \le p_{\max}(1 - p_{\max})$.
+For $y = y^*$ the two sides are equal.
+For $y \ne y^*$, the difference factors as
+\begin{align*}
+&\UC(y^*) - \UC(y) \\
+&\quad = \bigl(p(y^*) - p(y)\bigr)\bigl(1 - p(y^*) - p(y)\bigr).
+\end{align*}
+The first factor is not negative because $y^*$ is the most likely token.
+The second factor is not negative because the probabilities of two different tokens sum to at most 1.
 \end{proof}
 
-\begin{proposition}[Two-sided bound linking $\UE$ and $\UC$]
-Let $z(\theta) \in \mathbb{R}^{|V|}$ be the next-token logits for parameters $\theta \in \mathbb{R}^P$, with $p = \operatorname{softmax}(z)$, Jacobian $J = \partial z / \partial \theta\big|_{\theta=\hat\theta} \in \mathbb{R}^{|V| \times P}$ and largest singular value $\sigma = \lVert J \rVert_2$.
-For any drawn token $y \in V$ with standard basis vector $e_y \in \mathbb{R}^{|V|}$, define the directional Jacobian gain
+\paragraph{Notation for Proposition~\ref{prop:epistemic}.}
+Let $z$ be the logits with $p = \operatorname{softmax}(z)$, let $J = \partial z / \partial\theta$ be the Jacobian of the logits at $\hat\theta$, and let $e_y$ be the vector with 1 at token $y$ and 0 elsewhere.
+Two quantities describe the state and the drawn token $y$:
 \begin{equation*}
-\gamma = \frac{\lVert J^\top (e_y - p) \rVert_2}{\lVert e_y - p \rVert_2} \le \sigma.
+\gamma = \frac{\lVert J^\top (e_y - p) \rVert}{\lVert e_y - p \rVert},
+\qquad
+\rho = \sum_{v \ne y} \Bigl(\frac{p(v)}{1 - p(y)}\Bigr)^{2}.
 \end{equation*}
-Then
+The sensitivity $\gamma$ measures how strongly the parameters move the logits in the direction that changes $p(y)$, and it is at most the largest singular value $\sigma$ of $J$.
+The concentration $\rho$ is 1 if one other token holds all the remaining probability, and near 0 if the remaining probability is spread evenly over many tokens.
+
+\begin{proposition}[Exact relation between $\UE$ and $\UC$]
+\label{prop:epistemic}
+For every token $y \in V$,
+\begin{equation*}
+\UE = (1 + \rho)\,\gamma^2\,\UC^2
+\quad\text{with}\quad 0 < \rho \le 1,
+\end{equation*}
+and therefore
 \begin{equation*}
 \gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2 \le 2\sigma^2 \UC^2.
 \end{equation*}
 \end{proposition}
 \begin{proof}
-We proceed in three steps.
-
-\emph{Step 1: Chain rule through softmax.}
-Differentiating $p(y) = e^{z_y} / \sum_{v \in V} e^{z_v}$ with respect to the logits gives $\partial p(y)/\partial z_y = p(y)(1 - p(y))$ and $\partial p(y)/\partial z_v = -p(y)p(v)$ for $v \ne y$, or in vector form $\nabla_z p(y) = p(y)(e_y - p)$.
-Applying the chain rule at $\hat\theta$ gives the parameter gradient
+\emph{Gradient.}
+The gradient of $\log p(y)$ with respect to the logits is $e_y - p$, so the chain rule gives
 \begin{equation*}
-\nabla_\theta p(y) = J^\top \nabla_z p(y) = p(y)\, J^\top (e_y - p).
+\nabla_\theta\, p(y) = p(y)\, \nabla_\theta \log p(y) = p(y)\, J^\top (e_y - p).
 \end{equation*}
 
-\emph{Step 2: Factor out $\gamma$.}
-For finite logits, softmax assigns strictly positive probability to every token, so $0 < p(y) < 1$ and $\lVert e_y - p \rVert_2 > 0$.
-By Equation~\ref{eq:ue} and the definition of $\gamma$,
-\begin{equation*}
-\UE = \lVert \nabla_\theta p(y) \rVert_2^2 = \gamma^2\, p(y)^2\, \lVert e_y - p \rVert_2^2,
-\end{equation*}
-where $\gamma \le \lVert J^\top \rVert_2 = \lVert J \rVert_2 = \sigma$.
+\emph{Length of $e_y - p$.}
+Entry $y$ of $e_y - p$ is $1 - p(y)$ and every other entry is $-p(v)$, so
+\begin{align*}
+\lVert e_y - p \rVert^2 &= (1 - p(y))^2 + \sum_{v \ne y} p(v)^2 \\
+ &= (1 + \rho)\,(1 - p(y))^2.
+\end{align*}
 
-\emph{Step 3: Bound $\lVert e_y - p \rVert_2^2$.}
-Separating coordinate $y$ from the remaining vocabulary terms gives
-\begin{equation*}
-\lVert e_y - p \rVert_2^2 = (1 - p(y))^2 + \sum_{v \ne y} p(v)^2.
-\end{equation*}
-Because every $p(v) \ge 0$, the remaining sum is non-negative and cannot exceed the square of its sum:
-\begin{equation*}
-0 \le \sum_{v \ne y} p(v)^2 \le \Bigl(\sum_{v \ne y} p(v)\Bigr)^2 = (1 - p(y))^2.
-\end{equation*}
-Adding $(1 - p(y))^2$ yields
-\begin{equation*}
-(1 - p(y))^2 \le \lVert e_y - p \rVert_2^2 \le 2\,(1 - p(y))^2.
-\end{equation*}
-Multiplying by $\gamma^2 p(y)^2$ and substituting $\UC = p(y)(1 - p(y))$ gives $\gamma^2 \UC^2 \le \UE \le 2\gamma^2 \UC^2$, and $\gamma \le \sigma$ gives the final upper bound $2\sigma^2 \UC^2$.
+\emph{Result.}
+Inserting the gradient and the length into Equation~\ref{eq:ue} gives
+\begin{align*}
+\UE &= p(y)^2\, \lVert J^\top (e_y - p) \rVert^2 \\
+    &= p(y)^2\, \gamma^2\, \lVert e_y - p \rVert^2 \\
+    &= (1 + \rho)\, \gamma^2\, \underbrace{p(y)^2 (1 - p(y))^2}_{\UC^2}.
+\end{align*}
+
+\emph{Bounds.}
+The shares $p(v) / (1 - p(y))$ of the other tokens are positive and sum to 1, so the sum of their squares satisfies $0 < \rho \le 1$.
+The last bound follows from $\gamma \le \sigma$.
 \end{proof}
 
 \subsection{Correlation between the Types}
